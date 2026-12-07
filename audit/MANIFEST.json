@@ -1,10 +1,10 @@
 {
   "projet": "B01 - Groupe 2 - Analyse d'inference hors genre (MultiNLI)",
-  "genere_le": "2026-12-07T16:35:18",
-  "nb_artefacts": 211,
+  "genere_le": "2026-12-07T16:40:55",
+  "nb_artefacts": 214,
   "empreinte_metriques": "6c1d8fdb8b6d52a064f31d1e2ef99ca9b65e7aa745ea39f4398d632c89c1d3b4",
   "environnement": {
-    "date": "2026-12-07T16:35:18",
+    "date": "2026-12-07T16:40:55",
     "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
     "plateforme": "Windows-10-10.0.26300-SP0",
     "machine": "AMD64",
@@ -21,8 +21,9 @@
     },
     "git": {
       "depot": true,
-      "commit": "8b518c2b6bbd90f1bd9984ddc29497b4a86b390f",
+      "commit": "cae2bacedf3f1c26241fd05a72fd77788496f7c7",
       "historique": [
+        "cae2bac Rapport LaTeX du rendu B01 (template PFA, 24 pages) et controle automatique du rapport",
         "8b518c2 Tableau des figures lisible : noms courts, colonnes elargies, chemins absolus retires",
         "1acb666 Journaux d'execution, README a jour et .gitignore du rapport",
         "2fce1dd Livrable auditable : rapport LaTeX 31 p., 25 tableaux generes, chaine en 8 etapes",
@@ -34,67 +35,7 @@
         "87ee8eb chore: initialisation du depot et reprise des scripts de la seance precedente"
       ],
       "fichiers_modifies": [
-        "M .gitignore",
-        " M 04_figures.py",
-        " M 06_audit.py",
-        " M 07_tables.py",
-        " M 08_compile_report.py",
-        " M RAPPORT.pdf",
-        " M RAPPORT.tex",
-        " M audit/ENVIRONMENT.txt",
-        " M audit/HISTORY.jsonl",
-        " M audit/MANIFEST.json",
-        " M figures/capture_01_genres_labels.png",
-        " M figures/capture_02_cinq_exemples.png",
-        " M figures/capture_03_pretraitement.png",
-        " M figures/capture_04_avant_apres_exemples.png",
-        " M figures/capture_05_metriques_v1.png",
-        " M figures/capture_06_ecart_et_5_exemples.png",
-        " M figures/capture_07_figures.png",
-        " M figures/captures_manifest.json",
-        " M figures/fig1_labels_par_genre.pdf",
-        " M figures/fig1_labels_par_genre.png",
-        " M figures/fig2_longueurs_par_genre.pdf",
-        " M figures/fig2_longueurs_par_genre.png",
-        " M figures/fig3_artefact_longueur_hypothese.pdf",
-        " M figures/fig4_effet_pretraitement.pdf",
-        " M figures/fig4_effet_pretraitement.png",
-        " M figures/fig5_macro_f1_par_genre.pdf",
-        " M figures/fig5_macro_f1_par_genre.png",
-        " M figures/fig6_risque_couverture.pdf",
-        " M figures/fig6_risque_couverture.png",
-        " M figures/fig7_matrices_confusion.pdf",
-        " M figures/fig7_matrices_confusion.png",
-        " M figures/fig8_jaccard_par_label.pdf",
-        " M figures/fig8_jaccard_par_label.png",
-        " M run_all.py",
-        " M tables/run_summary.txt",
-        " M tables/tab_audit_resume.tex",
-        " M tables/tab_derniere_execution.tex",
-        " M tables/tab_historique.tex",
-        " M tables/tab_inventaire_figures.tex",
-        " M tables/tab_manifest.tex",
-        " M tables/tab_qualite.tex",
-        "?? _dump.py",
-        "?? _dump2.py",
-        "?? _dump3.py",
-        "?? _dump4.py",
-        "?? _dump5.py",
-        "?? _dump6.py",
-        "?? _k.py",
-        "?? _pages.py",
-        "?? _pdf.py",
-        "?? _pdf2.py",
-        "?? _pt.py",
-        "?? _run.py",
-        "?? audit/VERIF_RAPPORT.txt",
-        "?? bibliography.bib",
-        "?? contenu/",
-        "?? logos/",
-        "?? logs/20261207-162818/",
-        "?? logs/20261207-163448/",
-        "?? preambule.tex",
-        "?? rapportCS.cls"
+        "M audit/VERIF_RAPPORT.txt"
       ]
     }
   },
@@ -167,33 +108,33 @@
     },
     {
       "chemin": "audit/ENVIRONMENT.txt",
-      "octets": 3199,
-      "modifie_le": "2026-12-07T16:35:13",
-      "sha256": "22893e21a741c37a59c25bdc4dcd4d8938c31fcc172ad032c926a7c0c0d8a13b"
+      "octets": 3239,
+      "modifie_le": "2026-12-07T16:35:18",
+      "sha256": "06405d7632ac6ac8cd8ed854a4a630a30d8883fd72760c46a106b7fe01862793"
     },
     {
       "chemin": "audit/FINGERPRINT.txt",
       "octets": 66,
-      "modifie_le": "2026-12-07T16:35:13",
+      "modifie_le": "2026-12-07T16:35:18",
       "sha256": "e73f4e5cfd2702872c5c1765463fd3375c0df45b24cc1d9d74dc5d6091ca8018"
     },
     {
       "chemin": "audit/HISTORY.jsonl",
-      "octets": 15717,
-      "modifie_le": "2026-12-07T16:33:13",
-      "sha256": "8239c902f68aee85280a7a585f3b8041ba16036a6a374c53b0feaa3b80d232ac"
+      "octets": 17443,
+      "modifie_le": "2026-12-07T16:35:18",
+      "sha256": "048692490fe0f49eefb4c1716ae46ee1dd19558984e100a2102ced5195327352"
     },
     {
       "chemin": "audit/MANIFEST.json",
-      "octets": 49591,
-      "modifie_le": "2026-12-07T16:35:13",
-      "sha256": "6f85365ccd82499161cf8f2de4c8eecf7c0df7fac4d76ac479841b4ff8fae06b"
+      "octets": 50310,
+      "modifie_le": "2026-12-07T16:35:18",
+      "sha256": "acca108a2b4791948e82231c098f18e8cb6029cbe6104c2c3dddc7e95d4cedec"
     },
     {
       "chemin": "audit/VERIF_RAPPORT.txt",
       "octets": 1443,
-      "modifie_le": "2026-12-07T16:35:18",
-      "sha256": "9650c93dd85c13f7e3a9fa7cb9b27797d51f484d00fd1ebf71543f6583f72453"
+      "modifie_le": "2026-12-07T16:40:55",
+      "sha256": "2a3b3c353c447ed8bde81b7c0fd40dc1de960e219a61e069b50d1a965935c4ce"
     },
     {
       "chemin": "bibliography.bib",
@@ -1162,6 +1103,12 @@
       "sha256": "58c1bca90aca50dca20433bde58ad031321648c0ceb6e25ae57b7fe29d2e3256"
     },
     {
+      "chemin": "logs/20261207-163448/06_audit_final.log",
+      "octets": 439,
+      "modifie_le": "2026-12-07T16:35:18",
+      "sha256": "fad2a813aa22c8e73726e73406cee8ac86bdd4272492bbc6c86555a3893c916b"
+    },
+    {
       "chemin": "logs/20261207-163448/07_tables.log",
       "octets": 1050,
       "modifie_le": "2026-12-07T16:35:13",
@@ -1174,10 +1121,22 @@
       "sha256": "8f6248d0b45c9e4ae2b411bb2bdafb1a395123a8fca1286c0986257e1974b994"
     },
     {
-      "chemin": "logs/20261207-163448/steps.jsonl",
-      "octets": 1338,
+      "chemin": "logs/20261207-163448/run.json",
+      "octets": 2185,
       "modifie_le": "2026-12-07T16:35:18",
-      "sha256": "3bba82cf35a03bc8f7c130843f6df9f196d080f74d91e3363c5b61bc097717d2"
+      "sha256": "4d0becbe97198a3c421b82e9c060eb347653a84534c017effd0e70c5de2a6b18"
+    },
+    {
+      "chemin": "logs/20261207-163448/steps.jsonl",
+      "octets": 1543,
+      "modifie_le": "2026-12-07T16:35:18",
+      "sha256": "788fff698d29fe5fe189a8555171d742c7ac87c28e017718005fc7329f3395fe"
+    },
+    {
+      "chemin": "logs/20261207-163448/summary.txt",
+      "octets": 778,
+      "modifie_le": "2026-12-07T16:35:18",
+      "sha256": "d75b398644b91b587375cdb360c6a8986ec88a9fd085d8f2d49524860141f01c"
     },
     {
       "chemin": "metrics.json",

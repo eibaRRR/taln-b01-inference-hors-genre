@@ -1,4 +1,4 @@
-Verification du rapport LaTeX - 2026-12-07T16:35:18
+Verification du rapport LaTeX - 2026-12-07T16:40:55
 
 OK    lignes d'entrainement            392\,702
 OK    lignes matched                   9\,815
