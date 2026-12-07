@@ -1,0 +1,125 @@
+{
+  "dataset": "nyu-mll/multi_nli",
+  "variantes": {
+    "v1_minimal": {
+      "validation_matched": {
+        "avant": {
+          "lignes": 9815,
+          "caracteres": 1647131,
+          "mots": 286426,
+          "mots_moyens": 29.18,
+          "vocabulaire": 20607
+        },
+        "apres": {
+          "lignes": 9815,
+          "caracteres": 1644699,
+          "mots": 286426,
+          "mots_moyens": 29.18,
+          "vocabulaire": 20601
+        },
+        "lignes_modifiees": 2093,
+        "pct_lignes_modifiees": 21.3,
+        "lignes_avec_quantite_avant": 2509,
+        "lignes_avec_quantite_apres": 2509,
+        "lignes_quantite_deformee": 0,
+        "lignes_avec_negation_avant": 3307,
+        "lignes_avec_negation_apres": 3307,
+        "lignes_ou_le_nombre_de_mots_augmente": 0,
+        "signalements_qualite": {
+          "trait_union_conditionnel": 45,
+          "mojibake_probable": 56,
+          "point_sans_espace": 19
+        }
+      },
+      "validation_mismatched": {
+        "avant": {
+          "lignes": 9832,
+          "caracteres": 1762403,
+          "mots": 299566,
+          "mots_moyens": 30.47,
+          "vocabulaire": 19290
+        },
+        "apres": {
+          "lignes": 9832,
+          "caracteres": 1758762,
+          "mots": 299566,
+          "mots_moyens": 30.47,
+          "vocabulaire": 19290
+        },
+        "lignes_modifiees": 2345,
+        "pct_lignes_modifiees": 23.9,
+        "lignes_avec_quantite_avant": 2762,
+        "lignes_avec_quantite_apres": 2762,
+        "lignes_quantite_deformee": 0,
+        "lignes_avec_negation_avant": 3238,
+        "lignes_avec_negation_apres": 3238,
+        "lignes_ou_le_nombre_de_mots_augmente": 0,
+        "signalements_qualite": {
+          "trait_union_conditionnel": 0,
+          "mojibake_probable": 28,
+          "point_sans_espace": 3
+        }
+      }
+    },
+    "v2_agressif": {
+      "validation_matched": {
+        "avant": {
+          "lignes": 9815,
+          "caracteres": 1647131,
+          "mots": 286426,
+          "mots_moyens": 29.18,
+          "vocabulaire": 20607
+        },
+        "apres": {
+          "lignes": 9815,
+          "caracteres": 1601616,
+          "mots": 284741,
+          "mots_moyens": 29.01,
+          "vocabulaire": 14382
+        },
+        "lignes_modifiees": 9794,
+        "pct_lignes_modifiees": 99.8,
+        "lignes_avec_quantite_avant": 2509,
+        "lignes_avec_quantite_apres": 2512,
+        "lignes_quantite_deformee": 1242,
+        "lignes_avec_negation_avant": 3307,
+        "lignes_avec_negation_apres": 3307,
+        "lignes_ou_le_nombre_de_mots_augmente": 537,
+        "signalements_qualite": {
+          "trait_union_conditionnel": 45,
+          "mojibake_probable": 56,
+          "point_sans_espace": 19
+        }
+      },
+      "validation_mismatched": {
+        "avant": {
+          "lignes": 9832,
+          "caracteres": 1762403,
+          "mots": 299566,
+          "mots_moyens": 30.47,
+          "vocabulaire": 19290
+        },
+        "apres": {
+          "lignes": 9832,
+          "caracteres": 1716663,
+          "mots": 300018,
+          "mots_moyens": 30.51,
+          "vocabulaire": 13004
+        },
+        "lignes_modifiees": 9832,
+        "pct_lignes_modifiees": 100.0,
+        "lignes_avec_quantite_avant": 2762,
+        "lignes_avec_quantite_apres": 2762,
+        "lignes_quantite_deformee": 1362,
+        "lignes_avec_negation_avant": 3238,
+        "lignes_avec_negation_apres": 3238,
+        "lignes_ou_le_nombre_de_mots_augmente": 821,
+        "signalements_qualite": {
+          "trait_union_conditionnel": 0,
+          "mojibake_probable": 28,
+          "point_sans_espace": 3
+        }
+      }
+    }
+  }
+}
