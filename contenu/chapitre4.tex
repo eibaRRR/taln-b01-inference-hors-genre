@@ -1,0 +1,107 @@
+\chapter{Limites, audit et prochaine étape}
+
+Un rapport de première séance ne prouve pas qu'un système fonctionne. Il prouve
+qu'on sait ce qu'on mesure, et qu'on peut le refaire. Ce chapitre sépare les
+limites du travail de celles du dispositif, puis désigne l'obstacle suivant.
+
+\section{Ce que cette séance ne montre pas}
+
+Quatre limites bornent la portée des chiffres.
+
+\paragraph{La sonde n'apprend rien.} Elle applique trois règles. Ses scores disent
+ce qu'un recouvrement lexical peut faire seul, pas ce qu'un modèle d'inférence
+peut faire. Les comparer plus tard à un modèle entraîné sera utile ; les prendre
+pour une référence de l'état de l'art serait faux.
+
+\paragraph{Les moyennes par split cachent le genre.} Nous l'avons mesuré : l'écart
+entre genres (0,118) dépasse l'écart entre splits (0,034). Toute conclusion tirée
+d'une seule moyenne annulerait le bénéfice de MultiNLI.
+
+\paragraph{Le prétraitement n'a pas été testé sur l'entraînement.} Les mesures
+portent sur les deux splits de validation. Appliquer la variante agressive à
+392\,702 lignes d'entraînement demanderait une passe complète et un contrôle de
+qualité que la séance n'a pas prévu.
+
+\paragraph{La qualité du corpus reste partielle.} Nous comptons les doublons et le
+mojibake, nous ne les corrigeons pas. Une prémisse tronquée comme 50830c reste
+tronquée. Ces défauts pèseront sur les mesures d'apprentissage, pas sur celles
+d'aujourd'hui.
+
+Le tableau suivant rassemble les risques et la parade retenue.
+
+\begin{table}[H]
+  \centering
+  \caption{Risques identifiés et réponses apportées.}
+  \begin{tabular}{p{3.8cm}p{5.3cm}p{4.5cm}}
+    \toprule
+    Risque & Effet attendu & Réponse \\
+    \midrule
+    Fuite de données & Scores gonflés & splits de validation seuls, aucun réglage
+    sur le test \\
+    Doublons d'entraînement & Mémorisation, gain illusoire & 125 doublons
+    comptés, à retirer avant le premier entraînement \\
+    Biais de genre & Moyenne trompeuse & macro-F1 par genre, intervalles
+    bootstrap \\
+    Confiance non calibrée & Rejet inefficace & courbe risque-couverture,
+    AURC \\
+    Prétraitement destructeur & Indices logiques perdus & variante minimale
+    retenue, variante agressive en test \\
+    Environnement non figé & Résultats non reproductibles & versions figées,
+    manifeste SHA-256 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Une chaîne d'audit}
+
+Chaque exécution laisse une trace complète. Les journaux sont dans
+\code{logs/<identifiant>/}, un fichier par étape, plus un résumé
+\texttt{run.json} et un historique cumulé dans
+\code{audit/HISTORY.jsonl}. Le manifeste \code{audit/MANIFEST.json} donne la
+taille, la date et l'empreinte SHA-256 de chaque artefact produit.
+
+Cette chaîne a un intérêt pratique : elle a déjà attrapé une erreur. Une
+compilation du 7 décembre 2026 a échoué sur une séquence UTF-8 invalide dans un
+tableau. L'échec est resté dans l'historique, avec son journal, et la correction
+est datée. Un rapport qui ne garde que les succès n'est pas auditable.
+
+L'empreinte des métriques vaut
+\texttt{6c1d8fdb8b6d52a064f31d1e\ldots}. Elle ne dépend que du contenu des trois
+fichiers de résultats. Si une exécution ultérieure la change sans qu'aucun
+paramètre n'ait bougé, c'est qu'un calcul a dérivé.
+
+L'audit vérifie aussi le rapport lui-même. Un contrôle relit les sources LaTeX et
+cherche les valeurs clés calculées dans les fichiers JSON : tailles de splits,
+macro-F1, intervalles, quantités déformées, écarts entre genres. Si une valeur du
+texte ne correspond plus aux données, l'exécution s'arrête en erreur. Le principe
+est simple : aucun chiffre du PDF ne doit venir d'une saisie manuelle.
+
+\section{Le prochain obstacle}
+
+La séance 1 s'arrête sur un constat net : la confiance de la sonde ne trie pas les
+exemples. Or sans score de confiance fiable, ni le rejet, ni la courbe
+risque-couverture, ni le choix d'un seuil ne peuvent être défendus. C'est
+l'obstacle à lever avant de comparer deux approches d'inférence.
+
+Trois chantiers en découlent.
+
+\begin{enumerate}
+  \item Construire un score calibré. La méthode standard est de réserver une
+        partie des données pour ajuster une probabilité (calibration de Platt ou
+        température), puis de mesurer l'écart entre confiance annoncée et
+        exactitude observée. Sans modèle entraîné, on peut au minimum transformer
+        le Jaccard en probabilité par une régression logistique sur un jeu de
+        développement.
+  \item Choisir deux approches d'inférence à comparer. La première est un
+        classifieur NLI entraîné, de type Transformer. La seconde est une ligne de
+        base symbolique enrichie : négations, antonymes, quantités, rôles
+        syntaxiques.
+  \item Étendre les tests de style et de quantité. Le corpus contient des paires
+        qui ne diffèrent que par un nombre ou par un temps verbal. Une sonde qui
+        les rate ne peut pas être considérée comme une base sérieuse.
+\end{enumerate}
+
+Un obstacle matériel double le premier. La machine ne dispose ni de
+transformers, ni de torch. Installer ces bibliothèques suppose
+un choix d'environnement (CPU ou GPU) et une connexion, deux décisions qui
+dépassent la séance 1 et qu'il faut prendre explicitement.

@@ -1,0 +1,33 @@
+Verification du rapport LaTeX - 2026-12-07T16:35:18
+
+OK    lignes d'entrainement            392\,702
+OK    lignes matched                   9\,815
+OK    lignes mismatched                9\,832
+OK    doublons d'entrainement          125
+OK    traits conditionnels             1\,248
+OK    mojibake                         1\,753
+OK    lignes modifiees v1 matched      21,3
+OK    lignes modifiees v1 mismatched   23,9
+OK    quantites deformees v2 matched   1\,242
+OK    quantites deformees v2 mismatched 1\,362
+OK    vocabulaire v2 matched           14\,382
+OK    lignes allongees v2              821
+OK    macro-F1 v1 matched              0,401
+OK    macro-F1 v2 matched              0,411
+OK    macro-F1 v1 mismatched           0,435
+OK    macro-F1 v2 mismatched           0,444
+OK    AURC v1 matched                  0,542
+OK    AURC v1 mismatched               0,510
+OK    risque a couverture totale       0,566
+OK    risque a 50 pourcent             0,537
+OK    ecart entre splits               0,034
+OK    ecart entre genres               0,118
+OK    neutres predits                  7\,542
+OK    exemple typique_entailment       522e
+OK    exemple typique_neutral          117487n
+OK    exemple typique_contradiction    9616c
+OK    exemple difficile_piege_lexical  142643c
+OK    exemple difficile_oral_coreference 50830c
+OK    limite de 25 pages               24
+
+29 valeurs verifiees, aucune divergence.

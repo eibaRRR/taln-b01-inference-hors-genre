@@ -1,0 +1,8 @@
+{"etape": "02_preprocess.py", "description": "Pretraitement V1/V2, avant/apres", "code_sortie": 0, "duree_s": 17.08, "journal": "logs/20261207-163448/02_preprocess.log", "octets_journal": 9392}
+{"etape": "03_compare_variants.py", "description": "Metriques, sonde, risque-couverture", "code_sortie": 0, "duree_s": 3.07, "journal": "logs/20261207-163448/03_compare_variants.log", "octets_journal": 4906}
+{"etape": "04_figures.py", "description": "Figures du rapport", "code_sortie": 0, "duree_s": 3.57, "journal": "logs/20261207-163448/04_figures.log", "octets_journal": 494}
+{"etape": "05_captures.py", "description": "Captures d'ecran des journaux", "code_sortie": 0, "duree_s": 0.3, "journal": "logs/20261207-163448/05_captures.log", "octets_journal": 598}
+{"etape": "06_audit.py", "description": "Manifeste d'audit (avant tableaux)", "code_sortie": 0, "duree_s": 0.91, "journal": "logs/20261207-163448/06_audit.log", "octets_journal": 425}
+{"etape": "07_tables.py", "description": "Tableaux LaTeX generes depuis les donnees", "code_sortie": 0, "duree_s": 0.12, "journal": "logs/20261207-163448/07_tables.log", "octets_journal": 1050}
+{"etape": "08_compile_report.py", "description": "Compilation du rapport PDF", "code_sortie": 0, "duree_s": 4.44, "journal": "logs/20261207-163448/08_compile_report.log", "octets_journal": 4641}
+{"etape": "06_audit.py", "description": "Manifeste d'audit final (couvre tableaux et PDF)", "code_sortie": 0, "duree_s": 0.66, "journal": "logs/20261207-163448/06_audit_final.log", "octets_journal": 439}

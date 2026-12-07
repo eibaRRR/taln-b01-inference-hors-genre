@@ -1,0 +1,99 @@
+# 08_compile_report.py — Compilation du rapport PDF
+# debut : 2026-12-07T16:35:18
+# duree : 4.44 s
+# code de sortie : 0
+
+ght}{46.51pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-3.83087pt}.
+
+[15 <./figures/fig6_risque_couverture.pdf>]) (contenu/chapitre4.tex
+
+Package fancyhdr Warning: \headheight is too small (42.67912pt): 
+(fancyhdr)                Make it at least 46.51pt, for example:
+(fancyhdr)                \setlength{\headheight}{46.51pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-3.83087pt}.
+
+[16]
+Chapitre 4.
+
+Underfull \hbox (badness 2538) in paragraph at lines 45--45
+[]|\T1/lmr/m/n/12 Confiance non ca-li-
+
+Underfull \hbox (badness 10000) in paragraph at lines 47--47
+[]|\T1/lmr/m/n/12 Prétraitement des-
+
+Underfull \hbox (badness 1946) in paragraph at lines 47--49
+[]|\T1/lmr/m/n/12 variante mi-ni-male re-te-
+
+Underfull \hbox (badness 4765) in paragraph at lines 49--49
+[]|\T1/lmr/m/n/12 Environnement non
+[17]
+
+Package fancyhdr Warning: \headheight is too small (42.67912pt): 
+(fancyhdr)                Make it at least 46.51pt, for example:
+(fancyhdr)                \setlength{\headheight}{46.51pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-3.83087pt}.
+
+[18]) (contenu/conclusion.tex
+
+Package fancyhdr Warning: \headheight is too small (42.67912pt): 
+(fancyhdr)                Make it at least 46.51pt, for example:
+(fancyhdr)                \setlength{\headheight}{46.51pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-3.83087pt}.
+
+[19]) (contenu/annexe.tex [20]
+Annexe A.
+(C:\Users\eibar\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty)
+(C:\Users\eibar\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty)
+(tables/run_summary.txt) (tables/tab_audit_resume.tex) [21]) (RAPPORT.bbl
+
+Package fancyhdr Warning: \headheight is too small (42.67912pt): 
+(fancyhdr)                Make it at least 46.51pt, for example:
+(fancyhdr)                \setlength{\headheight}{46.51pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-3.83087pt}.
+
+[22])
+
+Package caption Warning: Unused \captionsetup[sub] on input line 50.
+See the caption package documentation for explanation.
+
+[23] (RAPPORT.aux) )
+(see the transcript file for additional information)<C:/Users/eibar/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/eibar/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/eibar/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/eibar/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/eibar/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/eibar/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/eibar/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/eibar/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/eibar/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/eibar/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/eibar/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/eibar/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/eibar/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/eibar/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb>
+Output written on RAPPORT.pdf (24 pages, 979248 bytes).
+Transcript written on RAPPORT.log.
+Latexmk: Getting log file 'RAPPORT.log'
+Latexmk: Examining 'RAPPORT.fls'
+Latexmk: Examining 'RAPPORT.log'
+Latexmk: Found input bbl file 'RAPPORT.bbl'
+Latexmk: Log file says output to 'RAPPORT.pdf'
+  ===Source file 'RAPPORT.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./bibliography.bib
+Latexmk: All targets (RAPPORT.pdf) are up-to-date
+
+pdflatex: major issue: So far, you have not checked for MiKTeX updates.
+Latexmk: Using bibtex to make bibliography file(s).
+kpsewhich: major issue: So far, you have not checked for MiKTeX updates.
+kpsewhich: major issue: So far, you have not checked for MiKTeX updates.
+latexmk: major issue: So far, you have not checked for MiKTeX updates.
+PDF : RAPPORT.pdf, 24 pages, 979,248 octets
+Debordements (overfull hbox) : 0

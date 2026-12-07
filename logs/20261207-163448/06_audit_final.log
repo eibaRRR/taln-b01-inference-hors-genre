@@ -1,0 +1,10 @@
+# 06_audit.py — Manifeste d'audit final (couvre tableaux et PDF)
+# debut : 2026-12-07T16:35:18
+# duree : 0.66 s
+# code de sortie : 0
+
+Verification du rapport : 29 valeurs, 0 ecart(s) -> audit/VERIF_RAPPORT.txt
+Manifeste : 211 artefacts -> audit/MANIFEST.json
+Environnement -> audit/ENVIRONMENT.txt
+Empreinte des metriques : 6c1d8fdb8b6d52a064f31d1e2ef99ca9b65e7aa745ea39f4398d632c89c1d3b4
+Commit Git : 8b518c2b6bbd (9 commits)

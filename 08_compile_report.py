@@ -45,6 +45,14 @@ def main():
     size = os.path.getsize("RAPPORT.pdf")
     print(f"PDF : RAPPORT.pdf, {pages} pages, {size:,} octets")
     print(f"Debordements (overfull hbox) : {overfull}")
+    if pages == "?":
+        print("Nombre de pages illisible dans RAPPORT.log")
+        return 1
+    if int(pages) > 25:
+        print(f"Le PDF depasse la limite de 25 pages ({pages})")
+        return 1
+    if overfull:
+        print("Attention : des debordements de ligne subsistent")
     return 0
 
 

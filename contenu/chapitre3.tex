@@ -1,0 +1,149 @@
+\chapter{Comparer les deux variantes}
+
+Une comparaison n'a de sens que si l'instrument de mesure est fixe. Nous utilisons
+la même sonde, le même seuil et le même tirage bootstrap pour les deux variantes et
+pour les deux splits. Seuls les textes changent.
+
+\section{La sonde lexicale}
+
+La sonde tient en trois règles.
+
+\begin{enumerate}
+  \item Si l'hypothèse contient une négation absente de la prémisse, répondre
+        \emph{contradiction} avec la confiance maximale.
+  \item Sinon, calculer le Jaccard des mots de contenu (les mots vides sont
+        retirés). Si le score atteint 0,5, répondre \emph{entailment}.
+  \item Sinon, répondre \emph{neutral}.
+\end{enumerate}
+
+Le seuil de 0,5 est fixé avant toute mesure. Il n'est jamais ajusté sur les
+résultats. La confiance vaut le Jaccard pour un entailment et son complément pour
+un neutral : ce n'est donc qu'une transformation linéaire du score lexical, et
+c'est précisément ce que la section 3.5 met à l'épreuve.
+
+Les intervalles de confiance viennent d'un bootstrap à 2\,000 tirages
+\cite{efron1979bootstrap}, avec une graine fixe (20261020). Deux exécutions donnent donc les mêmes bornes, ce qui rend
+les écarts comparables.
+
+\section{Résultats globaux}
+
+\begin{table}[H]
+  \centering
+  \caption{Exactitude, macro-F1 avec intervalle bootstrap à 95 \%, et aire sous la
+  courbe risque-couverture (AURC), plus basse est meilleure.}
+  \tabfit{tables/tab_metriques_globales.tex}
+\end{table}
+
+Trois lectures. La variante agressive gagne un point de macro-F1 sur les deux
+splits (0,411 contre 0,401, puis 0,444 contre 0,435). Le split \emph{mismatched}
+est mieux réussi que le \emph{matched}, ce qui surprend : la sonde n'apprend rien,
+donc elle ne peut pas perdre un apprentissage qui n'existe pas, et les genres
+oraux lui offrent des phrases plus longues, donc plus de mots communs.
+
+Enfin, les intervalles se recouvrent. Pour le split \emph{matched}, la variante
+minimale donne [0,391 ; 0,411] et la variante agressive [0,401 ; 0,421]. Le gain
+d'un point n'est pas établi par cette expérience. Il faudrait un test apparié sur
+les mêmes lignes pour trancher, et ce test n'est pas dans le périmètre de la
+séance.
+
+\section{Le genre pèse plus que le split}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_macro_f1_par_genre.pdf}
+  \caption{Macro-F1 par genre et par variante, avec intervalle bootstrap à 95 \%.
+  À gauche le split \emph{matched}, à droite le \emph{mismatched}.}
+\end{figure}
+
+Les moyennes cachent l'essentiel. À l'intérieur du split \emph{matched}, la
+macro-F1 va de 0,379 (telephone) à 0,456 (government). À l'intérieur du
+\emph{mismatched}, elle va de 0,369 (verbatim) à 0,487 (letters). L'écart entre le
+genre le plus facile et le plus difficile atteint donc 0,118, alors que l'écart
+entre les deux splits n'est que de 0,034.
+
+Autrement dit, la moyenne par split masque des écarts de genre trois fois et demie
+plus grands. C'est l'argument central de la mission : évaluer « hors genre » par
+une seule moyenne ne dit presque rien de la difficulté réelle.
+
+\begin{table}[H]
+  \centering
+  \caption{Macro-F1 par genre, split \emph{matched}.}
+  \tabfit{tables/tab_macro_f1_genre_matched.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Macro-F1 par genre, split \emph{mismatched}.}
+  \tabfit{tables/tab_macro_f1_genre_mismatched.tex}
+\end{table}
+
+Deux effets se cumulent. Les genres longs et bien formés (letters, government)
+donnent beaucoup de mots de contenu, donc un Jaccard plus stable. Les genres oraux
+(telephone, verbatim) répètent des mots mais changent de référent en cours de
+phrase, ce qui fait grimper le recouvrement sans que la relation logique suive.
+
+\section{Où la sonde se trompe}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/fig7_matrices_confusion.pdf}
+  \caption{Matrices de confusion des deux variantes, en nombre de lignes.
+  Lignes : vérité ; colonnes : prédiction.}
+\end{figure}
+
+Sur le split \emph{matched}, la sonde prédit \emph{neutral} 7\,542 fois sur
+9\,815, soit 77 \% des cas. Le rappel de \emph{neutral} atteint 86 \%, celui de
+\emph{entailment} 17 \%, celui de \emph{contradiction} 30 \%. La classe
+\emph{neutral} sert de refuge : elle absorbe 2\,731 entailments et 2\,117
+contradictions.
+
+Ce comportement n'est pas un défaut d'implémentation. C'est la conséquence directe
+d'un seuil unique appliqué à un score de recouvrement dont la distribution dépend
+du genre et de la longueur. Les trois classes ont des distributions largement
+superposées : la médiane du Jaccard vaut 0,25 pour \emph{entailment}, 0,14 pour
+\emph{neutral} et 0,16 pour \emph{contradiction}.
+
+\section{La confiance ne permet pas de rejeter}
+
+Un système utile doit savoir dire « je ne sais pas ». On mesure cette capacité
+avec la courbe risque-couverture : on trie les exemples par confiance décroissante,
+on ne garde que les plus sûrs et on regarde le risque moyen sur la partie gardée.
+
+\begin{table}[H]
+  \centering
+  \caption{Risque conditionnel pour différentes couvertures.}
+  \tabfit{tables/tab_risque_couverture.tex}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{figures/fig6_risque_couverture.pdf}
+  \caption{Risque conditionnel en fonction de la couverture, pour les deux
+  variantes. Une courbe plate signifie que la confiance ne trie rien.}
+\end{figure}
+
+Le résultat est net. Sur le split \emph{matched}, le risque passe de 0,566 à
+couverture totale à 0,537 quand on abandonne la moitié des exemples. Quarante
+points de couverture en moins pour trois points de risque en moins : le tri ne
+fonctionne pas. L'AURC le confirme, à 0,542 et 0,510, soit à peine mieux qu'un
+tri aléatoire.
+
+Le cas 142643c explique pourquoi. La sonde lui donne la confiance maximale (1,00)
+parce que le Jaccard vaut 0,75. C'est pourtant le seul exemple du lot où elle se
+trompe lourdement. La confiance mesure la densité lexicale, pas la certitude
+logique.
+
+\section{Ce que la comparaison établit}
+
+Quatre résultats tiennent.
+
+\begin{itemize}
+  \item La variante minimale est la seule qui préserve les indices utiles
+        (quantités, négations) tout en normalisant la surface.
+  \item Le gain de la variante agressive est faible et non séparé statistiquement.
+        Il ne justifie pas la perte d'information.
+  \item L'écart entre genres est plus grand que l'écart entre splits, ce qui
+        déplace l'analyse vers le genre et non vers la moyenne.
+  \item La confiance heuristique n'est pas un score de rejet. Il faut un modèle
+        calibré, ou au minimum une probabilité estimée.
+\end{itemize}

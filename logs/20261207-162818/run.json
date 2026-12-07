@@ -1,0 +1,82 @@
+{
+  "run_id": "20261207-162818",
+  "debut": "2026-12-07T16:33:13",
+  "duree_totale_s": 295.45,
+  "python": "3.11.9",
+  "plateforme": "Windows-10-10.0.26300-SP0",
+  "etapes": [
+    {
+      "etape": "01_exploration.py",
+      "description": "Exploration du corpus, 5 exemples",
+      "code_sortie": 0,
+      "duree_s": 249.05,
+      "journal": "logs/20261207-162818/01_exploration.log",
+      "octets_journal": 7772
+    },
+    {
+      "etape": "02_preprocess.py",
+      "description": "Pretraitement V1/V2, avant/apres",
+      "code_sortie": 0,
+      "duree_s": 29.93,
+      "journal": "logs/20261207-162818/02_preprocess.log",
+      "octets_journal": 9392
+    },
+    {
+      "etape": "03_compare_variants.py",
+      "description": "Metriques, sonde, risque-couverture",
+      "code_sortie": 0,
+      "duree_s": 3.09,
+      "journal": "logs/20261207-162818/03_compare_variants.log",
+      "octets_journal": 4906
+    },
+    {
+      "etape": "04_figures.py",
+      "description": "Figures du rapport",
+      "code_sortie": 0,
+      "duree_s": 5.49,
+      "journal": "logs/20261207-162818/04_figures.log",
+      "octets_journal": 494
+    },
+    {
+      "etape": "05_captures.py",
+      "description": "Captures d'ecran des journaux",
+      "code_sortie": 0,
+      "duree_s": 0.41,
+      "journal": "logs/20261207-162818/05_captures.log",
+      "octets_journal": 564
+    },
+    {
+      "etape": "06_audit.py",
+      "description": "Manifeste d'audit (avant tableaux)",
+      "code_sortie": 0,
+      "duree_s": 1.03,
+      "journal": "logs/20261207-162818/06_audit.log",
+      "octets_journal": 425
+    },
+    {
+      "etape": "07_tables.py",
+      "description": "Tableaux LaTeX generes depuis les donnees",
+      "code_sortie": 0,
+      "duree_s": 0.12,
+      "journal": "logs/20261207-162818/07_tables.log",
+      "octets_journal": 1050
+    },
+    {
+      "etape": "08_compile_report.py",
+      "description": "Compilation du rapport PDF",
+      "code_sortie": 0,
+      "duree_s": 5.36,
+      "journal": "logs/20261207-162818/08_compile_report.log",
+      "octets_journal": 4641
+    },
+    {
+      "etape": "06_audit.py",
+      "description": "Manifeste d'audit final (couvre tableaux et PDF)",
+      "code_sortie": 0,
+      "duree_s": 0.96,
+      "journal": "logs/20261207-162818/06_audit_final.log",
+      "octets_journal": 439
+    }
+  ],
+  "statut": "succes"
+}

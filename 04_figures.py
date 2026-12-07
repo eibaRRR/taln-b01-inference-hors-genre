@@ -51,7 +51,7 @@ def save(fig, name, title, sources):
 
 
 def fig_labels_genre(explo):
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.4))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0))
     for ax, split, titre in zip(axes, ["validation_matched", "validation_mismatched"],
                                 ["matched", "mismatched"]):
         cross = explo["splits"][split]["croisement_genre_label"]
@@ -79,7 +79,7 @@ def fig_labels_genre(explo):
 
 
 def fig_longueurs(explo):
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
     for ax, split, titre in zip(axes, ["validation_matched", "validation_mismatched"],
                                 ["matched", "mismatched"]):
         lg = explo["splits"][split]["longueurs_par_genre"]
@@ -123,7 +123,7 @@ def fig_artefact(explo):
 
 
 def fig_pretraitement(prep):
-    fig, axes = plt.subplots(2, 2, figsize=(9.6, 5.4))
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 4.6))
     splits = ["validation_matched", "validation_mismatched"]
     labels = ["matched", "mismatched"]
     variants = ["v1_minimal", "v2_agressif"]
@@ -181,7 +181,7 @@ def fig_pretraitement(prep):
 
 
 def fig_macro_f1(metrics):
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.4), sharey=True)
     for ax, split, titre in zip(axes, ["validation_matched", "validation_mismatched"],
                                 ["matched", "mismatched"]):
         genres = sorted(metrics["variantes"]["v1_minimal"][split]["par_genre"])
@@ -204,7 +204,7 @@ def fig_macro_f1(metrics):
 
 
 def fig_risque_couverture(metrics):
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
     for ax, split, titre in zip(axes, ["validation_matched", "validation_mismatched"],
                                 ["matched", "mismatched"]):
         for v in ["v1_minimal", "v2_agressif"]:
@@ -227,7 +227,7 @@ def fig_risque_couverture(metrics):
 
 
 def fig_confusion(metrics):
-    fig, axes = plt.subplots(2, 2, figsize=(8.2, 6.6))
+    fig, axes = plt.subplots(2, 2, figsize=(6.8, 5.6))
     for i, v in enumerate(["v1_minimal", "v2_agressif"]):
         for j, (split, titre) in enumerate(zip(
                 ["validation_matched", "validation_mismatched"], ["matched", "mismatched"])):
@@ -252,7 +252,7 @@ def fig_confusion(metrics):
 
 
 def fig_jaccard():
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
     for ax, split, titre in zip(axes, ["validation_matched", "validation_mismatched"],
                                 ["matched", "mismatched"]):
         rows = list(csv.DictReader(open(f"diagnostics_jaccard_{split}.csv",

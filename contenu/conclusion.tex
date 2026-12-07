@@ -1,0 +1,22 @@
+﻿\chapter*{Conclusion générale}
+\label{chapter:conclusion}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+
+Cette première séance a produit une base de comparaison, pas un système. Le
+corpus est décrit, ses défauts sont comptés, le prétraitement est mesuré et la
+sonde est évaluée par genre. Les chiffres tiennent en trois lignes.
+
+La variante minimale conserve l'information et sert de référence. La variante
+agressive gagne un point de macro-F1, un gain que les intervalles de confiance ne
+séparent pas, au prix de 1\,242 et 1\,362 lignes de quantités déformées. L'écart
+entre genres (0,118) domine l'écart entre splits (0,034), ce qui confirme que
+l'analyse doit se faire genre par genre.
+
+Le résultat le plus utile est négatif. La confiance heuristique ne permet pas de
+rejeter : le risque baisse de trois points quand on abandonne la moitié des
+exemples. Un score calibré devient donc le prérequis de la séance suivante, avant
+même le choix d'une méthode d'inférence.
+
+Le travail reste reproductible. Huit étapes journalisées, un manifeste qui couvre
+chaque artefact produit, un historique qui garde aussi les échecs, et un contrôle
+automatique qui relit le rapport pour vérifier ses chiffres.

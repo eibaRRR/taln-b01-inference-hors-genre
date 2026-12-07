@@ -1,0 +1,32 @@
+# 07_tables.py — Tableaux LaTeX generes depuis les donnees
+# debut : 2026-12-07T16:35:13
+# duree : 0.12 s
+# code de sortie : 0
+
+  tables/tab_splits.tex
+  tables/tab_genre_labels_matched.tex
+  tables/tab_genre_labels_mismatched.tex
+  tables/tab_longueurs.tex
+  tables/tab_qualite.tex
+  tables/tab_artefact.tex
+  tables/tab_pretraitement.tex
+  tables/tab_metriques_globales.tex
+  tables/tab_par_classe_v1_minimal.tex
+  tables/tab_par_classe_v2_agressif.tex
+  tables/tab_macro_f1_genre_matched.tex
+  tables/tab_macro_f1_genre_mismatched.tex
+  tables/tab_risque_couverture.tex
+  tables/tab_confusion_v1_minimal.tex
+  tables/tab_confusion_v2_agressif.tex
+  tables/tab_cinq_exemples.tex
+  tables/tab_textes_exemples.tex
+  tables/tab_exemples_quantite.tex
+  tables/tab_exemples_style.tex
+  tables/tab_inventaire_figures.tex
+  tables/tab_manifest.tex
+  tables/tab_audit_resume.tex
+  tables/tab_historique.tex
+  tables/tab_derniere_execution.tex
+  tables/run_summary.txt
+  tables/tab_date.tex
+>> tableaux ecrits dans tables/

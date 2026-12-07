@@ -1,0 +1,105 @@
+﻿\chapter{Pipeline et prétraitement}
+
+Le prétraitement est la seule étape de cette séance où nous prenons une décision
+qui engage la suite. Ce chapitre décrit la chaîne, les deux variantes testées et
+ce que chacune change réellement dans les textes.
+
+\section{Une chaîne en huit étapes}
+
+Le travail est découpé en huit étapes exécutables séparément. Chacune écrit un
+journal horodaté, et l'orchestrateur refuse de continuer si une étape échoue. Ce
+découpage n'est pas décoratif : il permet de rejouer une seule étape, de comparer
+deux exécutions et de retrouver quel fichier a produit quel chiffre.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=0.26cm]
+    \tikzset{
+      etape/.style={draw, rounded corners=2pt, fill=black!4, minimum width=9.2cm,
+                    minimum height=0.72cm, align=center, font=\small},
+      fleche/.style={-{Latex[length=1.8mm]}, semithick, black!55}
+    }
+    \node[etape] (e1) {\textbf{1}. Acquisition et exploration \texttt{01\_exploration.py}};
+    \node[etape, below=of e1] (e2) {\textbf{2}. Prétraitement \texttt{02\_preprocess.py} (v1, v2)};
+    \node[etape, below=of e2] (e3) {\textbf{3}. Sonde et métriques \texttt{03\_compare\_variants.py}};
+    \node[etape, below=of e3] (e4) {\textbf{4}. Figures \texttt{04\_figures.py}};
+    \node[etape, below=of e4] (e5) {\textbf{5}. Captures des journaux \texttt{05\_captures.py}};
+    \node[etape, below=of e5] (e6) {\textbf{6}. Audit et manifeste \texttt{06\_audit.py}};
+    \node[etape, below=of e6] (e7) {\textbf{7}. Tableaux LaTeX \texttt{07\_tables.py}};
+    \node[etape, below=of e7] (e8) {\textbf{8}. Compilation du PDF \texttt{08\_compile\_report.py}};
+    \foreach \a/\b in {e1/e2,e2/e3,e3/e4,e4/e5,e5/e6,e6/e7,e7/e8}
+      \draw[fleche] (\a) -- (\b);
+    \begin{scope}[on background layer]
+      \node[draw, dashed, rounded corners=4pt, inner sep=6pt,
+            fit=(e2)(e3)(e4)(e5)(e6)(e7)(e8)] {};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Chaîne d'exécution. Le cadre en pointillés marque les étapes qui
+  écrivent dans le même journal d'audit.}
+\end{figure}
+
+Les trois premières étapes portent le raisonnement. L'exploration compte, décrit
+et sélectionne. Le prétraitement produit deux jeux de fichiers à partir du même
+corpus. La comparaison applique la même sonde aux deux jeux. Les cinq suivantes
+produisent les preuves : figures, captures, manifeste, tableaux et PDF.
+
+\section{Deux variantes, deux philosophies}
+
+La variante \texttt{v1\_minimal} corrige ce qui relève de la typographie et de
+l'encodage, rien de plus. Elle normalise les espaces, remplace les apostrophes
+typographiques par des apostrophes droites et supprime les caractères invisibles
+(traits d'union conditionnels, espaces de largeur nulle). Aucun mot n'est
+supprimé, aucune quantité n'est réécrite, aucune négation ne disparaît.
+
+La variante \texttt{v2\_agressif} applique la recette classique des didacticiels
+de classification de texte : minuscules, ponctuation supprimée, nombres écrits en
+chiffres (\emph{three} devient 3), hésitations de l'oral retirées. Sur le papier,
+elle réduit le bruit. En pratique, elle détruit des informations dont l'inférence a
+besoin.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig4_effet_pretraitement.pdf}
+  \caption{Part de lignes modifiées et de quantités déformées, par variante et par
+  split.}
+\end{figure}
+\begin{table}[H]
+  \centering
+  \caption{Effet mesuré des deux variantes sur les splits de validation. Un
+  $\Delta$ négatif de vocabulaire signale des formes fusionnées ou supprimées.}
+  \tabfit{tables/tab_pretraitement.tex}
+\end{table}
+
+Les chiffres sont sans ambiguïté. La variante minimale touche 21,3 \% des lignes
+du split \emph{matched} et 23,9 \% de celles du \emph{mismatched}, sans modifier un
+seul mot de contenu : elle ne change que la surface. La variante agressive touche
+presque toutes les lignes (99,8 \% et 100 \%) et déforme 1\,242 puis 1\,362
+lignes de quantités.
+
+
+Le détail le plus gênant n'est pas le nombre de lignes touchées, mais la forme du
+dégât. Dans le split \emph{mismatched}, 821 lignes voient leur nombre de mots
+\emph{augmenter} après un prétraitement censé simplifier. La raison est
+mécanique : \emph{U.S.} devient \emph{u s}, \emph{one of three gates} devient
+\emph{1 of 3 gates}, et les abréviations se coupent en morceaux. Le vocabulaire
+perd 30 \% de ses formes (20\,607 à 14\,382 en \emph{matched}).
+
+\section{Quelle variante garder}
+
+Nous gardons \texttt{v1\_minimal} comme variante de référence, et
+\texttt{v2\_agressif} comme test de résistance. Ce choix se justifie par trois
+observations.
+
+La variante minimale est réversible. Ses transformations se décrivent en une
+phrase, et un humain peut vérifier ligne par ligne qu'aucun mot de contenu n'a
+bougé. La variante agressive, elle, demande de relire 9\,815 lignes pour savoir ce
+qui a été perdu.
+
+La variante minimale préserve les négations et les quantités. Or ce sont
+précisément les indices qui distinguent \emph{entailment} et
+\emph{contradiction} dans des cas comme 142643c ou 9616c.
+
+La variante agressive n'apporte qu'un gain marginal, analysé au chapitre suivant.
+Un gain d'un point de macro-F1 ne compense pas la perte d'information, surtout
+quand il est obtenu en écrasant les différences de genre que la mission veut
+justement étudier.

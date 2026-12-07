@@ -1,0 +1,167 @@
+\chapter{Comprendre la mission et le corpus}
+
+Avant de nettoyer quoi que ce soit, il faut savoir ce qu'on mesure. Ce chapitre
+reformule la demande, fixe le périmètre de la séance et décrit le corpus avec ses
+défauts. Les cinq entrées examinées servent de fil rouge : on les retrouvera au
+chapitre 3, quand les deux prétraitements seront comparés.
+
+\section{Un problème d'inférence}
+
+Un système d'inférence en langage naturel reçoit deux phrases. La première est la
+prémisse, la seconde l'hypothèse. Il doit décider si l'hypothèse découle de la
+prémisse (\emph{entailment}), la contredit (\emph{contradiction}), ou reste
+compatible sans être démontrable (\emph{neutral}).
+
+Prenons un cas du corpus. La prémisse dit que les îles sont désormais une partie
+officielle de la France, et non des colonies comme pendant trois siècles.
+L'hypothèse dit qu'elles font partie de la France aujourd'hui, au lieu de n'être
+que des colonies. La réponse est \emph{entailment}. La même structure de surface
+peut donner \emph{neutral} si l'hypothèse ajoute un détail que la prémisse ne
+permet pas de vérifier, ou \emph{contradiction} si elle affirme l'inverse sur un
+point précis.
+
+La classe \emph{neutral} est la plus difficile à défendre. Un système prudent
+peut la prédire souvent et obtenir une exactitude correcte sans avoir rien compris
+à la relation logique. C'est exactement ce que fera la sonde du chapitre 3.
+
+\section{Ce que « hors genre » veut dire}
+
+Les textes d'un corpus ne se ressemblent pas tous. Une dépêche administrative
+n'écrit pas comme une transcription d'entretien téléphonique, et une lettre
+personnelle n'a ni le vocabulaire ni la syntaxe d'un article de presse.
+
+MultiNLI a été construit pour isoler cet effet. L'entraînement porte sur cinq
+genres : fiction, government, slate, telephone et travel. L'évaluation propose
+deux régimes. Le split \emph{matched} reprend les mêmes genres que
+l'entraînement. Le split \emph{mismatched} utilise cinq genres absents de
+l'entraînement : facetoface, letters, nineeleven, oup et verbatim. Un écart de
+performance entre les deux splits mesure donc ce que le changement de genre coûte,
+à modèle et à prétraitement identiques.
+
+La mission B01 demande d'examiner ce protocole. Elle ne demande pas encore de
+l'exploiter avec un modèle entraîné.
+
+\section{Périmètre de la séance}
+
+Le cadre est volontairement étroit, et il faut le dire clairement parce qu'il
+conditionne la lecture des chiffres.
+
+\begin{itemize}
+  \item Pas d'entraînement. Aucun modèle n'est ajusté sur le corpus pendant cette
+        séance, et aucune library de réseaux de neurones n'est installée sur la
+        machine.
+  \item Pas de méthode avancée. La seule inférence est une sonde lexicale
+        volontairement simple, décrite au chapitre 3, qui sert de point de
+        comparaison et non de solution.
+  \item Pas de réglage sur le test. Le seuil de la sonde est fixé avant toute
+        mesure. Les splits de validation ne servent jamais à choisir un paramètre.
+  \item Pas de correction silencieuse. Le prétraitement est mesuré, versionné et
+        comparé. On ne remplace pas un texte par un autre sans dire ce qui a
+        changé.
+\end{itemize}
+
+Trois indicateurs guident le travail : la macro-F1, qui traite les trois classes
+à poids égal, l'intervalle de confiance bootstrap à 95 \%, qui dit si un écart
+tient, et le risque conditionnel à la couverture, qui décrit ce qu'on gagne en
+refusant de répondre sur les exemples les moins sûrs.
+
+\section{Le corpus}
+
+Le corpus est chargé depuis la bibliothèque \texttt{datasets}, sous le nom
+\path{nyu-mll/multi_nli} \cite{williams2018multinli}. Il contient 392\,702 lignes d'entraînement et deux
+jeux de validation de taille presque égale (9\,815 et 9\,832 lignes). Les trois classes sont équilibrées à
+2 \% près, ce qui rend la macro-F1 et l'exactitude directement comparables.
+
+\begin{table}[H]
+  \centering
+  \caption{Taille, genres et distribution des classes.}
+  \tabfit{tables/tab_splits.tex}
+\end{table}
+
+La licence annoncée est \texttt{cc-by-3.0}. Nous l'avons vérifiée sur la page
+Hugging Face du jeu de données le 7 décembre 2026. Le corpus autorise donc un
+usage académique avec attribution, ce qui couvre ce rapport.
+
+Deux remarques de terrain. D'abord, deux colonnes contiennent des arbres
+syntaxiques précalculés, \texttt{premise\_\allowbreak parse} et
+\texttt{hypothesis\_\allowbreak parse}. Nous ne les utilisons pas : ils feraient
+entrer un modèle de dépendances dans une séance qui doit rester lexicale. Ensuite, le split \emph{mismatched} n'est pas seulement
+un autre tirage : ses cinq genres sont absents de l'entraînement, et deux d'entre
+eux sont oraux (telephone, verbatim) ou fortement bruités (facetoface). C'est là
+que le prétraitement agressif fera le plus de dégâts.
+
+\section{Cinq entrées, dont deux pièges}
+
+Nous avons tiré cinq exemples, un par comportement attendu, puis deux cas
+difficiles choisis à la main. Ils sont volontairement stables et ne changent pas
+d'une exécution à l'autre. La table suivante donne la vérité, le recouvrement
+lexical et les prédictions des deux variantes.
+
+\begin{table}[H]
+  \centering
+  \caption{Les cinq entrées examinées. Le recouvrement est le Jaccard des mots de
+  contenu ; la confiance est celle de la sonde.}
+  \tabfit{tables/tab_cinq_exemples.tex}
+\end{table}
+
+\paragraph{Cas 522e, un entailment typique.} La prémisse raconte que les îles
+sont devenues une partie de la France, l'hypothèse reformule la même idée avec
+\emph{instead of just colonies}. Le recouvrement est modeste (0,36) parce que les
+deux phrases partagent peu de mots de contenu, mais la relation est claire. La
+sonde répond \emph{neutral} avec une confiance de 0,79 : elle voit un trou lexical
+et le prend pour un trou logique.
+
+\paragraph{Cas 117487n, un neutral.} La prémisse pose une question rhétorique sur
+Raskolnikov, l'hypothèse parle de seigneurs du mal dans une ville. Presque aucun
+mot commun (0,06). La bonne réponse est \emph{neutral}, et la sonde la donne avec
+une confiance de 1,00. Ce succès ne prouve rien : une sonde qui répond
+\emph{neutral} dès que le recouvrement est faible réussirait ce cas sans lire la
+prémisse.
+
+\paragraph{Cas 9616c, une contradiction spatiale.} La prémisse dit que descendre
+mène à l'une des trois portes de la ville, l'hypothèse que toutes les portes
+mènent à la cathédrale. Le désaccord porte sur une direction et sur une
+quantification (\emph{one of three} contre \emph{all}). Le recouvrement est faible
+(0,12) et la sonde répond \emph{neutral} avec une confiance de 1,00.
+
+\paragraph{Cas 142643c, le piège lexical.} C'est le cas le plus instructif du lot.
+La prémisse dit que l'EIA a utilisé les hypothèses technologiques standard dans le
+développement des projections de référence. L'hypothèse dit que l'EIA a utilisé
+ces hypothèses pour éliminer ces projections. Un seul mot change de rôle
+(\emph{development} devient \emph{eliminate}), et le sens s'inverse. Le
+recouvrement est le plus élevé des cinq (0,75), et la sonde conclut
+\emph{entailment} avec une confiance maximale. La négation n'est pas en cause :
+il n'y en a aucune. C'est le recouvrement lui-même qui trompe.
+
+\paragraph{Cas 50830c, l'oral et la coréférence.} La prémisse est une
+transcription téléphonique de 84 mots, pleine d'hésitations et de répétitions, qui
+s'arrête au milieu d'une phrase. L'hypothèse affirme que le locuteur ne prête pas
+beaucoup d'argent. Il faut suivre un \emph{it's} tronqué et comprendre que le
+\emph{we} change de référent en cours de route. Le recouvrement est de 0,13 et la
+sonde répond \emph{neutral}, ce qui est juste, mais pour la mauvaise raison.
+
+Ces cinq cas disent l'essentiel. La sonde mesure la proximité des mots, pas la
+relation entre les phrases : un score élevé peut accompagner une contradiction, et
+un score faible un entailment.
+
+\section{Qualité des données}
+
+L'audit du corpus porte sur les deux splits de validation, et sur l'entraînement
+pour les doublons, seul endroit où le problème est visible.
+
+\begin{table}[H]
+  \centering
+  \caption{Contrôles de qualité sur les trois splits.}
+  \tabfit{tables/tab_qualite.tex}
+\end{table}
+
+Trois défauts méritent une décision explicite. Les 125 doublons de l'entraînement
+ne sont pas dans la validation, mais ils fausseront une mesure d'apprentissage plus
+tard : un modèle qui les mémorise paraîtra meilleur qu'il ne l'est. Les 1\,753
+séquences de mojibake de l'entraînement (56 et 28 en validation) viennent
+d'encodages anciens et touchent surtout des textes de voyage et de presse, donc des
+genres entiers. Enfin, les 1\,248 traits d'union conditionnels sont des caractères
+invisibles qui coupent des mots.
+
+Nous ne les corrigeons pas ici, mais nous vérifions que la variante minimale ne les
+aggrave pas. Les doublons et le mojibake seront traités avant le premier entraînement.

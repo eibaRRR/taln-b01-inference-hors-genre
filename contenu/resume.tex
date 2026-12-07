@@ -1,0 +1,15 @@
+﻿\thispagestyle{plain}
+\vspace*{0.2cm}
+\begin{center}
+  {\Large\bfseries Résumé}
+\end{center}
+\vspace{0.3cm}
+
+Ce rapport rend compte de la première séance du projet B01 : analyser l'inférence hors genre sur le corpus MultiNLI. Il n'y a ni entraînement de modèle ni méthode avancée. Nous reformulons le besoin, examinons cinq entrées dont deux pièges, décrivons un pipeline en huit étapes, puis comparons deux prétraitements sur les mêmes exemples. La variante minimale ne touche ni aux mots, ni aux quantités, ni aux négations. La variante agressive gagne un point de macro-F1, mais déforme 1\,242 et 1\,362 lignes de quantités et casse 821 lignes du split \emph{mismatched}. La sonde lexicale atteint 0,401 et 0,435 de macro-F1. L'écart entre genres (0,118) vaut trois fois et demie l'écart entre splits (0,034). Sur le split \emph{matched}, le risque passe de 0,566 à 0,537 quand on abandonne la moitié des exemples : la confiance heuristique ne permet pas de rejeter. Le prochain obstacle est un score de confiance calibré.
+
+\par\medskip
+\noindent\rule{\linewidth}{0.4pt}
+\par\medskip
+\begin{center}\textbf{Abstract}\end{center}
+\smallskip
+This report covers the first session of project B01: inference across genres on MultiNLI. No model is trained and no advanced method is used. We restate the need, inspect five examples including two traps, describe an eight-step pipeline, and compare two preprocessings on the same examples. The minimal variant changes no word, quantity or negation. The aggressive variant gains about one macro-F1 point, but distorts 1,242 and 1,362 quantity lines and breaks 821 lines of the mismatched split. The lexical probe reaches 0.401 and 0.435 macro-F1. The genre gap (0.118) is three and a half times the split gap (0.034). On the matched split, risk moves from 0.566 to 0.537 when half the examples are dropped, so heuristic confidence cannot support rejection. The next obstacle is a calibrated confidence score.

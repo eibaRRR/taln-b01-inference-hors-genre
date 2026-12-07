@@ -1,0 +1,50 @@
+\appendix
+\renewcommand{\chaptername}{Annexe}
+\chapter{Reproduire et vérifier}
+
+Tout le rapport se refait avec une commande. Elle enchaîne les huit étapes,
+recalcule les figures et les tableaux, compile le PDF, puis met à jour le
+manifeste d'audit.
+
+\begin{lstlisting}[language=bash]
+python run_all.py                 # chaine complete
+python run_all.py --skip 04_figures.py   # sans regenerer les figures
+\end{lstlisting}
+
+Chaque étape écrit son journal dans \texttt{logs/<identifiant>/}. Le résumé de la
+dernière exécution complète est recopié ci-dessous, sans retouche.
+
+\lstinputlisting[basicstyle=\ttfamily\scriptsize,frame=single,
+  rulecolor=\color{black!35}]{tables/run_summary.txt}
+
+\section{Le manifeste}
+
+Le manifeste couvre les scripts, les données intermédiaires, les figures, les
+tableaux, les journaux et le PDF. Chaque entrée porte un chemin, une taille, une
+date et une empreinte SHA-256.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Résumé de l'audit : date, volumétrie, empreinte et versions.}
+  \tabfit{tables/tab_audit_resume.tex}
+\end{table}
+
+L'empreinte complète des métriques est :
+
+\begin{center}
+\texttt{\seqsplit{6c1d8fdb8b6d52a064f31d1e2ef99ca9b65e7aa745ea39f4398d632c89c1d3b4}}
+\end{center}
+
+Une modification d'un seul chiffre dans \texttt{metrics.json} change cette
+empreinte. C'est le signal d'alerte le plus simple à surveiller.
+
+\section{Contrôle du rapport}
+
+La dernière étape de l'audit relit les sources LaTeX et vérifie que les valeurs
+citées existent bien dans les fichiers de résultats. Le compte rendu est écrit
+dans \texttt{audit/VERIF\_RAPPORT.txt}. Une valeur absente ou différente fait
+échouer l'exécution, ce qui évite de livrer un PDF qui ne correspond plus aux
+données.
+
+Ces contrôles ne remplacent pas une relecture humaine. Ils vérifient la
+traçabilité des chiffres, pas la justesse de l'interprétation.

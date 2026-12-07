@@ -42,6 +42,8 @@ def main():
     run_id = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     logdir = os.path.join("logs", run_id)
     os.makedirs(logdir, exist_ok=True)
+    with open(os.path.join(logdir, "steps.jsonl"), "w", encoding="utf-8"):
+        pass  # un identifiant de run ne doit jamais melanger deux executions
     os.makedirs("audit", exist_ok=True)
 
     env = dict(os.environ)

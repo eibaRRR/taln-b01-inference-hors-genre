@@ -108,7 +108,7 @@ def main():
 
     # -------------------------------------------------------------- qualite
     rows = []
-    for split, lab in SPLITS:
+    for split, lab in [("train", "train")] + SPLITS:
         q = explo["splits"][split]["qualite"]
         rows.append(f"{lab} & {q['premise_vide']} & {q['hypothese_vide']} & "
                     f"{q['doublons_premise_hypothese']} & "
@@ -379,7 +379,9 @@ def main():
         # Resume ASCII regenere depuis run.json : evite tout caractere non
         # ASCII que listings ne sait pas relire dans un \lstinputlisting.
         run = json.load(open(os.path.join(last, "run.json"), encoding="utf-8"))
-        lines = [f"Execution {run['run_id']} : {len(run['etapes'])} etapes executees"]
+        n_exec = len(run["etapes"])
+        n_etapes = len({e["etape"] for e in run["etapes"]})
+        lines = [f"Execution {run['run_id']} : {n_exec} executions, {n_etapes} etapes distinctes"]
         for e in run["etapes"]:
             flag = "OK " if e["code_sortie"] == 0 else "ECHEC"
             lines.append(f"[{flag}] {e['etape']:<28} {e['duree_s']:7.2f} s")

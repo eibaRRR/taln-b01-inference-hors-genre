@@ -18,5 +18,11 @@ __pycache__/
 RAPPORT.log
 _build.log
 pdf_pages/
+*.bbl
+*.blg
+*.nlo
+*.nls
 _block.py
 _splice.py
+_.py
+_pdf.txt

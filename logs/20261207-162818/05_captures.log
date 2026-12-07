@@ -1,0 +1,14 @@
+# 05_captures.py — Captures d'ecran des journaux
+# debut : 2026-12-07T16:33:06
+# duree : 0.41 s
+# code de sortie : 0
+
+Captures depuis logs/20261207-162818/
+  figures\capture_01_genres_labels.png  (46 lignes)
+  figures\capture_02_cinq_exemples.png  (34 lignes)
+  figures\capture_03_pretraitement.png  (59 lignes)
+  figures\capture_04_avant_apres_exemples.png  (67 lignes)
+  figures\capture_05_metriques_v1.png  (34 lignes)
+  figures\capture_06_ecart_et_5_exemples.png  (17 lignes)
+  figures\capture_07_figures.png  (15 lignes)
+>> 7 captures ecrites
