@@ -1,0 +1,17 @@
+# Donnees derivees volumineuses : regenerees par 02_preprocess.py
+cleaned/
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX (fichiers intermediaires)
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.log.bak
