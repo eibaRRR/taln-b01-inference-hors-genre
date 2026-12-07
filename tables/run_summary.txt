@@ -1,0 +1,11 @@
+Execution 20261207-115829 : 9 etapes executees
+[OK ] 01_exploration.py             270.05 s
+[OK ] 02_preprocess.py               24.37 s
+[OK ] 03_compare_variants.py          3.33 s
+[OK ] 04_figures.py                   4.42 s
+[OK ] 05_captures.py                  0.41 s
+[OK ] 06_audit.py                     0.87 s
+[OK ] 07_tables.py                    0.11 s
+[OK ] 08_compile_report.py            6.20 s
+[OK ] 06_audit.py                     0.61 s
+Termine en 310.4 s - statut : succes

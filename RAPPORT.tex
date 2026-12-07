@@ -1,0 +1,973 @@
+% =====================================================================
+%  B01 - Groupe 2 : Analyse d'inference hors genre (MultiNLI)
+%  Rapport de seance 1 : cadrage, exploration, pretraitement
+%  Compilation : latexmk -pdf RAPPORT.tex   (ou pdflatex x2)
+%  Tous les chiffres proviennent de tables/*.tex, generes par 07_tables.py
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.4cm, headheight=14pt}
+\usepackage{graphicx}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{needspace}
+\usepackage{seqsplit}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\usepackage{hyperref}
+
+\definecolor{bleu}{HTML}{2B6CB0}
+\definecolor{orange}{HTML}{C05621}
+\definecolor{gris}{HTML}{4A5568}
+\definecolor{fond}{HTML}{F7FAFC}
+
+\hypersetup{
+  colorlinks=true, linkcolor=bleu, urlcolor=bleu, citecolor=bleu,
+  pdftitle={B01 - Analyse d'inference hors genre (MultiNLI)},
+  pdfauthor={Groupe 2 - TALN}
+}
+
+\captionsetup{font=small, labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\tabcolsep}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small B01 — Inférence hors genre (MultiNLI)}
+\fancyhead[R]{\small Séance 1 — Groupe 2}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{fond},
+  frame=single,
+  rulecolor=\color{gris!40},
+  breaklines=true,
+  columns=fullflexible,
+  showstringspaces=false,
+  captionpos=b
+}
+
+\newcommand{\vun}{\texttt{v1\_minimal}}
+\newcommand{\vdeux}{\texttt{v2\_agressif}}
+\newcommand{\sou}{\textbf{Sortie attendue}}
+
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\scshape\Large Traitement automatique des langues naturelles\par}
+\vspace{0.6cm}
+{\Huge\bfseries B01 — Analyse d'inférence hors genre\par}
+\vspace{0.35cm}
+{\Large Corpus MultiNLI — Groupe 2\par}
+\vspace{1.2cm}
+\rule{\linewidth}{0.5pt}\\[0.4cm]
+{\large Rapport de séance 1 : cadrage, exploration et prétraitement\par}
+\rule{\linewidth}{0.5pt}\\[1.6cm]
+
+\begin{minipage}{0.82\linewidth}
+\small
+\textbf{Objectif de la séance.} Comprendre la mission, fixer un périmètre,
+examiner cinq exemples, proposer une architecture et exécuter un prétraitement
+justifié. \textbf{Aucun entraînement de modèle, aucune méthode avancée.}
+
+\textbf{Contenu.} Reformulation du besoin ; exploration du corpus ; cinq
+entrées examinées dont deux cas difficiles ; pipeline ; prétraitement comparé
+avant/après ; comparaison de deux variantes sur les mêmes exemples ; prochain
+obstacle.
+
+\textbf{Traçabilité.} Tous les chiffres de ce rapport sont générés
+automatiquement depuis les fichiers de données (\texttt{tables/*.tex}), eux-mêmes
+produits par la chaîne \texttt{01}–\texttt{07}. Le manifeste d'audit
+(\texttt{audit/MANIFEST.json}) contient le SHA-256 de chaque artefact.
+\end{minipage}
+
+\vfill
+\begin{minipage}{0.82\linewidth}
+\small
+\begin{tabular}{@{}ll@{}}
+Date de génération & \input{tables/tab_date.tex} \\
+Corpus & \texttt{nyu-mll/multi\_nli} (licence annoncée : cc-by-3.0) \\
+Environnement & Python 3.11.9, \texttt{datasets} 5.2.0, Windows 10 \\
+Chaîne d'exécution & \texttt{python run\_all.py} (8 étapes journalisées) \\
+\end{tabular}
+\end{minipage}
+
+\vspace{0.8cm}
+{\small Les captures d'écran et les journaux d'exécution figurent en annexe.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Résumé exécutif}
+
+\textbf{Le besoin.} Une équipe éditoriale veut vérifier si une conclusion est
+soutenue par un extrait de \emph{genre différent}. C'est une tâche d'inférence
+textuelle à trois classes, évaluée en transfert de domaine.
+
+\textbf{Ce qui a été fait.} Exploration complète de MultiNLI (392\,702 /
+9\,815 / 9\,832 lignes), sélection et analyse de cinq entrées dont deux cas
+difficiles, conception du pipeline en huit étapes, exécution de deux variantes
+de prétraitement et comparaison chiffrée avant/après.
+
+\textbf{Trois résultats qui commandent la suite.}
+
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{Le prétraitement agressif dégrade surtout les genres hors
+distribution.} La variante \vdeux{} déforme une expression de quantité sur
+1\,242 lignes de \texttt{matched} et 1\,362 de \texttt{mismatched}, et
+\emph{augmente} le nombre de mots sur 821 lignes de \texttt{mismatched} en
+cassant des unités non lexicales (\texttt{8:53} $\rightarrow$ \texttt{8 53},
+\texttt{U.S.} $\rightarrow$ \texttt{u s}). La variante \vun{} ne modifie ni le
+nombre de mots, ni aucune quantité, ni aucune négation : elle est retenue.
+
+\item \textbf{L'écart entre genres dépasse l'écart de domaine.} Avec la sonde
+sans entraînement, la macro-F1 varie de 0,369 (\texttt{verbatim}) à 0,487
+(\texttt{letters}), soit 0,118 d'écart, contre 0,034 entre \texttt{matched} et
+\texttt{mismatched}. L'analyse par genre n'est pas un supplément : c'est la
+mesure principale.
+
+\item \textbf{La confiance heuristique est inutilisable pour rejeter.} Sur le
+piège lexical (contradiction sans mot de négation, Jaccard 0,75), la sonde se
+trompe avec une confiance de 1,00. Et le risque ne baisse pratiquement pas quand
+on rejette (0,566 $\rightarrow$ 0,537 en passant de 100~\% à 50~\% de
+couverture). Un score calibré est le prochain obstacle.
+\end{enumerate}
+
+\textbf{Décisions.} Prétraitement de référence : \vun. Variante \vdeux{}
+conservée comme borne de robustesse. Seuil de la sonde fixé \emph{a priori}
+(Jaccard $\geq 0,5$), graine bootstrap fixe, aucune décision prise en regardant
+le test.
+
+% =====================================================================
+\section{Contexte, besoin et périmètre}
+
+\subsection{Reformulation du besoin}
+
+L'équipe éditoriale veut savoir si une \textbf{conclusion} — rédigée dans un
+style donné — est réellement \textbf{soutenue} par un \textbf{extrait} provenant
+d'un autre genre de texte : rapport administratif, transcription orale, guide de
+voyage, essai journalistique. Elle ne veut pas une réponse binaire opaque mais
+trois choses : la relation, sa justification, et la possibilité de s'abstenir.
+
+En termes de TALN, c'est une tâche d'\textbf{inférence textuelle} (NLI) à trois
+classes — \textit{entailment}, \textit{neutral}, \textit{contradiction} —
+évaluée en \textbf{transfert de domaine} : les genres vus à l'entraînement
+(\texttt{matched}) diffèrent des genres d'évaluation (\texttt{mismatched}). Le
+cœur du problème n'est donc pas la performance brute mais la \textbf{dégradation
+hors genre} et la \textbf{fiabilité de la confiance affichée}.
+
+\subsection{Sortie cible du système}
+
+\begin{enumerate}[leftmargin=1.4em]
+\item une étiquette parmi trois ;
+\item une \textbf{justification} : les segments qui portent la relation ;
+\item un \textbf{score d'incertitude} permettant de \textbf{rejeter} les cas
+douteux (courbe risque-couverture) ;
+\item une indication de \textbf{genre} et d'anomalie de source.
+\end{enumerate}
+
+\subsection{Périmètre de la séance}
+
+\begin{center}
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}
+\toprule
+\textbf{Dans le périmètre} & \textbf{Hors périmètre} \\
+\midrule
+Reformulation du besoin & Entraînement d'un modèle \\
+Exploration du corpus & Usage d'une méthode avancée \\
+Cinq entrées examinées & Réglage du seuil de rejet \\
+Architecture / pipeline & Transformations de quantités \\
+Prétraitement justifié, avant/après & Annotations complémentaires \\
+Comparaison de deux variantes & Évaluation finale \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Critères de réussite finaux} (rappel de la fiche) : macro-F1 par genre
+et risque-couverture, \textbf{aucune adaptation sur le test}. Cette contrainte
+est appliquée dès aujourd'hui : les seuils et règles utilisés sont fixés
+\emph{a priori} et jamais ajustés sur les données d'évaluation.
+
+% =====================================================================
+\section{Données et traçabilité}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Corpus & \texttt{nyu-mll/multi\_nli} \\
+Source & \url{https://huggingface.co/datasets/nyu-mll/multi_nli} \\
+Licence annoncée & cc-by-3.0 — attribution obligatoire, à revérifier \\
+Chargement & \texttt{datasets.load\_dataset}, version 5.2.0 \\
+Cache & \texttt{\textasciitilde/.cache/huggingface} (local) \\
+Langue & corpus en anglais, documentation en français \\
+Consultation des liens & 20 octobre 2026 (fiche) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\captionof{table}{Structure du corpus et répartition des labels.}
+\input{tables/tab_splits.tex}
+\end{center}
+
+\textbf{Remarque de conception.} Les colonnes \texttt{premise\_parse} et
+\texttt{hypothesis\_parse} (analyses syntaxiques pré-calculées) ne seront
+\textbf{pas} utilisées : elles n'existent pas pour le texte réel d'un éditeur,
+et les exploiter créerait un fossé entre l'évaluation et l'usage.
+
+% =====================================================================
+\section{Exploration du corpus}
+
+\subsection{Genres et équilibre des classes}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_labels_par_genre.pdf}
+\caption{Répartition des labels par genre. Les trois classes sont équilibrées à
+l'intérieur de chaque genre, dans les deux splits : l'exactitude globale est
+peu informative, la macro-F1 par genre est la métrique pertinente.}
+\end{figure}
+
+\begin{center}
+\captionof{table}{Genres et labels — \texttt{validation\_matched}.}
+\input{tables/tab_genre_labels_matched.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Genres et labels — \texttt{validation\_mismatched}.}
+\input{tables/tab_genre_labels_mismatched.tex}
+\end{center}
+
+\subsection{Longueurs : la longueur est un signal de genre}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_longueurs_par_genre.pdf}
+\caption{Longueurs médianes par genre. \texttt{fiction} a des prémisses deux
+fois plus courtes que \texttt{telephone} : la longueur est un raccourci de
+genre, à surveiller.}
+\end{figure}
+
+\begin{center}
+\captionof{table}{Longueurs en mots par genre et par split.}
+\footnotesize
+\input{tables/tab_longueurs.tex}
+\end{center}
+
+\subsection{Artefact connu : la longueur de l'hypothèse dépend du label}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig3_artefact_longueur_hypothese.pdf}
+\caption{Les hypothèses de contradiction sont systématiquement plus courtes.
+Un modèle peut exploiter ce biais sans comprendre la relation : c'est ce qu'il
+faudra neutraliser par des transformations contrôlées.}
+\end{figure}
+
+\begin{center}
+\captionof{table}{Longueur moyenne (écart-type) de l'hypothèse, en mots.}
+\input{tables/tab_artefact.tex}
+\end{center}
+
+\subsection{Contrôles de qualité}
+
+\begin{center}
+\captionof{table}{Contrôles de qualité et défauts de texte repérés.}
+\footnotesize
+\input{tables/tab_qualite.tex}
+\end{center}
+
+Trois défauts méritent une décision explicite :
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Trait d'union conditionnel} (\texttt{U+00AD}, invisible) : coupe
+des mots, par exemple \texttt{Crosethe Rue de Rivoli} (travel). Purement
+technique, corrigé par \vun.
+\item \textbf{Mojibake probable} : \texttt{Gruy?¨re} (verbatim),
+\texttt{R??publique} (travel), \texttt{U+02E8 U+02E0 3 minute} (nineeleven). Corrigé
+automatiquement ? \textbf{Non} : deviner l'encodage d'origine serait une
+correction non justifiée. Signalé et documenté.
+\item \textbf{Point collé au mot suivant} : \texttt{error.The},
+\texttt{eat.Most}. Signalé.
+\end{itemize}
+
+\textbf{Point important.} Ces défauts sont concentrés sur certains genres
+(\texttt{travel}, \texttt{verbatim}, \texttt{nineeleven}). Ils constituent donc
+un bruit \textbf{corrélé au genre}, c'est-à-dire exactement le type de facteur
+qui peut fausser une mesure d'écart \texttt{matched}/\texttt{mismatched}.
+
+\subsection{Capture de l'exploration}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/capture_01_genres_labels.png}
+\caption{Capture du journal d'exécution de \texttt{01\_exploration.py}
+(genres, labels, longueurs, contrôles de qualité).}
+\end{figure}
+
+% =====================================================================
+\section{Les cinq entrées examinées}
+
+\subsection{Critères de sélection}
+
+Les cinq entrées sont choisies par critères explicites puis figées par
+\texttt{pairID}, afin que la comparaison avant/après soit reproductible :
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{3 cas typiques} : un par classe, trois genres différents, prémisse
+de 15 à 35 mots, hypothèse de 8 à 16 mots ;
+\item \textbf{cas difficile 1} : contradiction \emph{sans} mot de négation,
+Jaccard des mots de contenu $\geq 0,70$ — le recouvrement ne dit pas la
+relation ;
+\item \textbf{cas difficile 2} : genre oral, au moins une dysfluence, prémisse
+de plus de 40 mots, relation dépendant de la coréférence.
+\end{itemize}
+
+\subsection{Textes et vérité terrain}
+
+\begin{center}
+\footnotesize
+\input{tables/tab_textes_exemples.tex}
+\end{center}
+
+\subsection{Sorties attendues, cas par cas}
+
+\paragraph{Cas 1 — typique, \textit{entailment} (travel, \texttt{522e}).}
+\sou{} : \textit{entailment}, confiance haute. Justification attendue :
+« part of France now » $\leftrightarrow$ « officially … part of France ».
+\textbf{Piège} : la prémisse contient une négation (« not colonies ») qui ne
+doit pas être lue comme une contradiction.
+
+\paragraph{Cas 2 — typique, \textit{neutral} (slate, \texttt{117487n}).}
+\sou{} : \textit{neutral}. L'hypothèse ajoute « evil lords » et « town », absents
+de la prémisse. \textbf{Piège} : faute de frappe « defeaat » — un prétraitement
+trop agressif ou un lexique fermé la ferait disparaître.
+
+\paragraph{Cas 3 — typique, \textit{contradiction} (travel, \texttt{9616c}).}
+\sou{} : \textit{contradiction}. « down $\rightarrow$ gates $\rightarrow$ new
+town » contre « down $\rightarrow$ gates $\rightarrow$ cathedral ». La
+contradiction vient de la \textbf{destination}, pas d'un mot de négation.
+\textbf{Piège} : prémisse longue, information clé à la fin.
+
+\paragraph{Cas 4 — \textbf{cas difficile 1} : piège lexical
+(\textit{contradiction}, government, \texttt{142643c}).}
+\sou{} : \textit{contradiction}. Même agent, même objet, mais « used … in the
+development of » contre « used … to eliminate ». \textbf{Aucun mot de
+négation}, et un Jaccard de 0,75 — le plus élevé du split pour une
+contradiction sans négation.
+
+\textbf{Pourquoi c'est difficile.} Toute approche fondée sur le recouvrement
+lexical ou sur la présence de négation se trompe ici, et se trompe \emph{avec
+une confiance maximale}. C'est le cas qui justifie le futur réglage de rejet :
+le système doit pouvoir dire « je ne sais pas » plutôt que d'affirmer une
+entailment. \sou{} enrichie : étiquette + mise en évidence du segment porteur +
+incertitude non nulle.
+
+\paragraph{Cas 5 — \textbf{cas difficile 2} : oral et coréférence
+(\textit{neutral}, telephone, \texttt{50830c}).}
+\sou{} : \textit{neutral}. La prémisse dit « we don't really loan money
+\textbf{to countries} » ; l'hypothèse généralise « we don't loan a lot of
+money ». L'hypothèse est \textbf{plus forte} que ce que la prémisse autorise,
+sans la contredire frontalement.
+
+\textbf{Pourquoi c'est difficile.} (a) dysfluences et répétitions ; (b) la
+prémisse est \textbf{tronquée} en fin de phrase (« and it's the ») ; (c) la
+relation dépend d'une portée de quantification ; (d) la prémisse est douze fois
+plus longue que l'hypothèse. \textbf{Conséquence pratique} : un éditeur peut
+légitimement fournir un extrait tronqué ; le système doit signaler « prémisse
+incomplète » plutôt que produire une étiquette sûre.
+
+\subsection{Réserve pour l'extension « quantités »}
+
+\begin{center}
+\captionof{table}{Trois paires de réserve pour les transformations contrôlées de
+quantités (binôme).}
+\footnotesize
+\input{tables/tab_exemples_quantite.tex}
+\end{center}
+
+Le premier cas est le plus instructif : 80~\% contre 70~\%. Changer
+contrôlément la quantité doit faire basculer l'étiquette ; c'est le test qui
+distingue un modèle qui raisonne d'un modèle qui reconnaît un motif.
+
+% =====================================================================
+\section{Architecture proposée}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.42cm,
+  box/.style={draw=gris!60, rounded corners=2pt, fill=fond,
+              text width=11.2cm, align=left, inner sep=5pt, font=\small},
+  arrow/.style={-{Stealth[length=2mm]}, gris}
+]
+\node[box] (e1) {\textbf{1. Acquisition} — source brute (HF) ou texte de
+l'éditeur $\rightarrow$ enregistrement brut. Fichier, version, date, licence
+consignés.};
+\node[box, below=of e1] (e2) {\textbf{2. Contrôles de qualité} — vide ?
+doublons ? tronqué ? mojibake ? trait d'union conditionnel ? $\rightarrow$
+rapport d'anomalies, correction seulement si justifiée.};
+\node[box, below=of e2] (e3) {\textbf{3. Prétraitement} — \vun{} (retenu) :
+espaces, apostrophes typographiques, tirets, caractères invisibles. \vdeux{}
+(testé) : + minuscules, ponctuation, dysfluences, nombres en chiffres.};
+\node[box, below=of e3] (e4) {\textbf{4. Inférence} — deux approches à comparer :
+modèle NLI préentraîné en zéro-shot contre approche de référence sans modèle.};
+\node[box, below=of e4] (e5) {\textbf{5. Incertitude et rejet} — score de
+confiance $\rightarrow$ seuil de rejet $\rightarrow$ courbe risque-couverture.
+Seuil fixé sur dev, jamais sur le test.};
+\node[box, below=of e5] (e6) {\textbf{6. Évaluation} — macro-F1 par genre
+$\times$ \{matched, mismatched\}, écart de domaine, risque-couverture, tests de
+robustesse (style, quantités).};
+\node[box, below=of e6] (e7) {\textbf{7. Sortie éditoriale} — étiquette +
+justification + incertitude + signalement de genre et d'anomalie de source.};
+\draw[arrow] (e1) -- (e2);
+\draw[arrow] (e2) -- (e3);
+\draw[arrow] (e3) -- (e4);
+\draw[arrow] (e4) -- (e5);
+\draw[arrow] (e5) -- (e6);
+\draw[arrow] (e6) -- (e7);
+\end{tikzpicture}
+\caption{Pipeline en huit étapes. Les étapes 1 à 3 sont exécutées dans cette
+séance ; les étapes 4 à 7 sont cadrées.}
+\end{figure}
+
+\subsection{Garde-fous à chaque étage}
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Après l'étape 3} : le nombre de mots ne doit pas augmenter
+(vérifié pour \vun), aucune expression de quantité ni de négation ne doit
+disparaître.
+\item \textbf{Après l'étape 5} : le taux de rejet doit être reporté
+\textbf{par genre} ; un rejet global peut masquer un rejet massif sur un seul
+genre.
+\item \textbf{Après l'étape 6} : aucune décision (seuil, règle, hyperparamètre)
+ne doit être prise en regardant le test.
+\end{itemize}
+
+% =====================================================================
+\section{Prétraitement exécuté et comparaison avant/après}
+
+\subsection{Spécification des deux variantes}
+
+\begin{center}
+\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{\vun{} — minimale (retenue)} & \textbf{\vdeux{} — agressive (testée)} \\
+\midrule
+Espaces multiples $\rightarrow$ un espace &
+\vun{} + \\
+Apostrophes et guillemets typographiques $\rightarrow$ ASCII &
+minuscules \\
+Tirets cadratins $\rightarrow$ \texttt{-} &
+suppression de la ponctuation (sauf \texttt{?}, \texttt{\%}, \texttt{\$}) \\
+Points de suspension $\rightarrow$ \texttt{...} &
+suppression des dysfluences (\texttt{uh}, \texttt{um}, \texttt{you know}…) \\
+Suppression des caractères invisibles (\texttt{U+00AD}, zero-width) &
+nombres en toutes lettres $\rightarrow$ chiffres (\texttt{five} $\rightarrow$ \texttt{5}) \\
+\midrule
+\textbf{Ne touche ni à la casse, ni à la ponctuation, ni aux nombres, ni aux
+dysfluences} &
+\textbf{Modifie la forme de surface de presque toutes les lignes} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Résultats mesurés}
+
+\begin{center}
+\captionof{table}{Effet des deux variantes sur les splits de validation.}
+\footnotesize
+\input{tables/tab_pretraitement.tex}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_effet_pretraitement.pdf}
+\caption{Effet comparé de \vun{} et \vdeux{}. Les deux derniers panneaux sont
+les plus importants : ils mesurent la \emph{déformation} du texte, pas son
+volume.}
+\end{figure}
+
+\subsection{Lecture des résultats}
+
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{\vun{} est sûre et réversible.} 0 mot créé ou détruit, 0 quantité
+déformée, 0 négation perdue, vocabulaire quasi inchangé. Elle corrige des
+défauts purement techniques.
+
+\item \textbf{\vdeux{} détruit de l'information de genre.} Le nombre de mots
+\emph{augmente} sur 821 lignes de \texttt{mismatched} : la suppression de la
+ponctuation coupe des unités qui ne sont pas des mots —
+\texttt{8:53} $\rightarrow$ \texttt{8 53} (genre \texttt{nineeleven}),
+\texttt{U.S.} $\rightarrow$ \texttt{u s} (genre \texttt{oup}). La dégradation
+touche donc surtout \textbf{les genres hors distribution}.
+
+\item \textbf{\vdeux{} déforme les quantités} sur 1\,242 et 1\,362 lignes :
+\texttt{one of three gates} $\rightarrow$ \texttt{1 of 3 gates},
+\texttt{a hundred miles} $\rightarrow$ \texttt{a 100 miles}. Pour un modèle
+préentraîné, \texttt{100} et \texttt{a hundred} ne sont pas les mêmes tokens ;
+surtout, l'extension « transformations contrôlées de quantités » a besoin de la
+forme originale pour mesurer l'effet d'un changement. \vdeux{} rend cette
+mesure impossible.
+
+\item \textbf{\vdeux{} réduit le vocabulaire de 30~\%} : elle fusionne des
+formes que le modèle distingue, et la casse porte du sens dans les acronymes
+(\texttt{EIA}, \texttt{AEO2001}, \texttt{U.S.}).
+
+\item \textbf{Les dysfluences ne sont pas du bruit neutre} : elles signalent le
+genre oral. Les retirer aide un classifieur lexical mais supprime l'indice de
+genre nécessaire à l'analyse par genre.
+\end{enumerate}
+
+\subsection{Avant/après sur les cinq exemples}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/capture_04_avant_apres_exemples.png}
+\caption{Capture du journal de \texttt{02\_preprocess.py} : texte brut, \vun{},
+\vdeux{} pour les cinq entrées.}
+\end{figure}
+
+Les cas 1 à 4 sont \textbf{inchangés par \vun{}} — c'est voulu : \vun{} ne doit
+rien changer quand il n'y a rien à corriger. Le cas 5 perd ses dysfluences sous
+\vdeux{} : le texte devient grammaticalement plus propre mais sémantiquement
+plus ambigu, puisqu'on ne sait plus qu'il s'agit d'une transcription.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/capture_03_pretraitement.png}
+\caption{Capture du journal de \texttt{02\_preprocess.py} : statistiques
+avant/après des deux variantes.}
+\end{figure}
+
+% =====================================================================
+\section{Comparaison des deux variantes sur les mêmes exemples (binôme)}
+
+\subsection{Instrument de mesure}
+
+Une \textbf{sonde sans entraînement}, volontairement simple :
+
+\begin{itemize}[leftmargin=1.4em]
+\item si l'hypothèse contient une négation absente de la prémisse
+$\rightarrow$ \textit{contradiction} ;
+\item sinon, si le Jaccard des mots de contenu $\geq 0,5$
+$\rightarrow$ \textit{entailment} ;
+\item sinon $\rightarrow$ \textit{neutral} ;
+\item « confiance » = distance au seuil.
+\end{itemize}
+
+Le seuil 0,5 est \textbf{fixé a priori}, la graine bootstrap est fixe
+(20261020, 2\,000 tirages). Ce n'est \textbf{pas} un modèle : c'est un
+instrument de diagnostic qui mesure l'écart de domaine, la sensibilité au
+prétraitement et l'inutilité d'une confiance heuristique.
+
+\subsection{Métriques globales}
+
+\begin{center}
+\captionof{table}{Métriques globales de la sonde, avec intervalle de confiance
+bootstrap à 95~\% et aire sous la courbe risque-couverture (AURC, plus bas =
+mieux).}
+\input{tables/tab_metriques_globales.tex}
+\end{center}
+
+\textbf{L'écart \texttt{matched} $\rightarrow$ \texttt{mismatched} est positif}
+(+0,034 pour \vun, +0,033 pour \vdeux) : la sonde fait \emph{mieux} hors genre.
+Explication : les genres \texttt{mismatched} (\texttt{letters}, \texttt{oup})
+ont des prémisses plus longues et plus redondantes, donc un recouvrement lexical
+plus élevé. Cela confirme que \textbf{le recouvrement lexical est un raccourci
+de genre}, pas un indicateur de relation logique.
+
+\subsection{Macro-F1 par genre}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_macro_f1_par_genre.pdf}
+\caption{Macro-F1 par genre avec intervalle de confiance bootstrap à 95~\%.
+L'écart entre genres dépasse l'écart entre splits.}
+\end{figure}
+
+\begin{center}
+\captionof{table}{Macro-F1 par genre — \texttt{matched}.}
+\footnotesize
+\input{tables/tab_macro_f1_genre_matched.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Macro-F1 par genre — \texttt{mismatched}.}
+\footnotesize
+\input{tables/tab_macro_f1_genre_mismatched.tex}
+\end{center}
+
+\textbf{Lecture.} \texttt{government} et \texttt{letters} (textes formels) sont
+les plus faciles ; \texttt{verbatim} (transcriptions écrites de discours) le
+plus difficile. L'écart entre le meilleur et le pire genre (0,118) est
+\textbf{3,5 fois} l'écart entre splits (0,034).
+
+\subsection{Le recouvrement lexical ne mesure pas la relation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig8_jaccard_par_label.pdf}
+\caption{Distribution du Jaccard des mots de contenu par label. Le
+recouvrement sépare \textit{entailment} du reste, mais pas \textit{neutral} de
+\textit{contradiction}.}
+\end{figure}
+
+\begin{center}
+\captionof{table}{Diagnostic lexical et part des contradictions sans mot de
+négation.}
+\begin{tabular}{lrrr}
+\toprule
+& \texttt{matched} & \texttt{mismatched} \\
+\midrule
+Jaccard moyen — entailment & 0,291 & 0,319 \\
+Jaccard moyen — neutral & 0,175 & 0,185 \\
+Jaccard moyen — contradiction & 0,188 & 0,199 \\
+Contradictions sans négation & 2\,079 (64,7~\%) & 1\,954 (60,3~\%) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Conséquence.} Près des deux tiers des contradictions ne contiennent
+aucun mot de négation : la règle de négation ne peut pas être le signal
+principal. Et les distributions de Jaccard de \textit{neutral} et
+\textit{contradiction} se recouvrent presque entièrement.
+
+\subsection{Risque-couverture : rejeter ne sert à rien}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_risque_couverture.pdf}
+\caption{Courbes risque-couverture. Le risque baisse à peine quand la couverture
+diminue : la confiance heuristique n'est pas informative.}
+\end{figure}
+
+\begin{center}
+\captionof{table}{Risque en fonction de la couverture.}
+\input{tables/tab_risque_couverture.tex}
+\end{center}
+
+\textbf{Enseignement direct.} Rejeter sur cette base ne réduit le risque que de
+0,566 à 0,537 (matched) en abandonnant la moitié des exemples. Un réglage de
+rejet crédible exige un \textbf{score calibré} (probabilités d'un vrai modèle
+plus calibration), pas une marge heuristique.
+
+\subsection{Effet du prétraitement sur les cinq mêmes exemples}
+
+\begin{center}
+\captionof{table}{Prédictions de la sonde sur les cinq entrées, pour les deux
+variantes.}
+\footnotesize
+\input{tables/tab_cinq_exemples.tex}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/capture_06_ecart_et_5_exemples.png}
+\caption{Capture du journal de \texttt{03\_compare\_variants.py} : écart de
+domaine et prédictions sur les cinq entrées.}
+\end{figure}
+
+Deux observations :
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{2/5 corrects}, et l'erreur la plus grave (cas 4) est commise avec
+une \textbf{confiance de 1,00} ;
+\item \textbf{\vdeux{} ne change aucune étiquette sur ces cinq cas} : le gain
+statistique de \vdeux{} (+0,010 de macro-F1) vient d'un effet de masse sur le
+recouvrement, pas d'une meilleure compréhension.
+\end{itemize}
+
+\subsection{Matrices de confusion}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/fig7_matrices_confusion.pdf}
+\caption{Matrices de confusion de la sonde. La classe \textit{neutral} capte
+l'essentiel des erreurs : la sonde prédit massivement \textit{neutral} dès que
+le recouvrement est faible.}
+\end{figure}
+
+\begin{center}
+\captionof{table}{Matrices de confusion détaillées — \vun.}
+\input{tables/tab_confusion_v1_minimal.tex}
+\end{center}
+
+\subsection{Bilan du binôme}
+
+\begin{center}
+\begin{tabular}{@{}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Réponse} \\
+\midrule
+Le prétraitement change-t-il les prédictions sur les mêmes exemples ? &
+Non sur ces cinq cas ; oui statistiquement (+0,010 de macro-F1 pour \vdeux). \\
+\vdeux{} est-elle meilleure ? &
+\textbf{Non.} Elle gagne environ un point sur une sonde lexicale mais déforme
+1\,242 / 1\,362 lignes de quantités, casse 821 lignes de \texttt{mismatched} et
+supprime l'indice de genre oral. Gain local, perte structurelle. \\
+Laquelle retenir ? &
+\textbf{\vun{}}, et garder \vdeux{} comme variante de test de robustesse : un
+système qui s'effondre entre \vun{} et \vdeux{} n'est pas robuste. \\
+Ce qui est confirmé &
+Le recouvrement lexical ne mesure pas la relation logique ; la confiance
+heuristique est inutilisable pour rejeter ; l'écart entre genres domine l'écart
+de domaine. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{Contribution personnelle : varier le style sans changer la relation}
+
+Fichier \texttt{exemples\_style.json} : quatre paires écrites à la main (elles
+ne viennent \textbf{pas} de MultiNLI), graine du futur test d'invariance de
+style.
+
+\begin{center}
+\captionof{table}{Jeu d'exemples de style (écrits par l'équipe).}
+\footnotesize
+\input{tables/tab_exemples_style.tex}
+\end{center}
+
+Ce jeu est volontairement petit. Il sert à vérifier qu'un système \textbf{ne
+change pas d'étiquette} quand seul le style change. Il devra être étendu
+(objectif : une cinquantaine de paires, avec au moins deux annotateurs) avant
+l'évaluation finale.
+
+% =====================================================================
+\section{Risques, limites et menaces à la validité}
+
+\begin{center}
+\begin{tabular}{@{}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+\toprule
+\textbf{Risque} & \textbf{Analyse et mesure d'atténuation} \\
+\midrule
+Fuite d'information & Les 125 doublons de \texttt{train} doivent être traités
+avant tout entraînement ; l'absence de fuite entre \texttt{train} et validation
+doit être vérifiée explicitement. \\
+Biais de genre & La longueur et la ponctuation sont des signaux de genre. Un
+modèle peut les exploiter : à tester par neutralisation contrôlée, pas par
+suppression aveugle. \\
+Bruit corrélé au genre & 84 lignes mojibake et 45 traits d'union conditionnels
+sont concentrés sur \texttt{travel}, \texttt{verbatim}, \texttt{nineeleven} :
+ils peuvent gonfler artificiellement l'écart de domaine. Décision à prendre
+avec l'équipe éditoriale. \\
+Prémisses tronquées & Cas 5 : le texte source est incomplet. Le système doit
+signaler l'anomalie au lieu de produire une étiquette sûre. \\
+Confiance non calibrée & Démontré : la sonde se trompe avec une confiance de
+1,00 et son risque ne baisse pas quand on rejette. \\
+Licence & cc-by-3.0 : attribution à conserver, conditions originales à
+revérifier avant l'évaluation finale. \\
+Validité externe & MultiNLI est un corpus d'évaluation, pas un corpus
+éditorial. Les performances obtenues ici ne se transposent pas telles quelles à
+des textes d'éditeurs. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Limite assumée.} La sonde utilisée ici n'est pas un système d'inférence :
+elle sert d'instrument de diagnostic. Ses performances (macro-F1 $\approx 0,40$)
+ne doivent en aucun cas être interprétées comme une performance de référence
+pour la tâche.
+
+% =====================================================================
+\section{Prochain obstacle et plan de la séance suivante}
+
+\textbf{Le blocage principal est l'absence d'un score de confiance fiable.}
+Sans lui, ni la courbe risque-couverture ni le réglage de rejet ne sont
+faisables — et la sonde d'aujourd'hui montre qu'une confiance heuristique est
+pire que rien.
+
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{Choix des deux approches d'inférence à comparer} (objectif
+individuel final) : un modèle NLI préentraîné en zéro-shot, à sélectionner selon
+la licence et la compatibilité de version, contre une approche de référence sans
+modèle. \emph{Obstacle technique réel} : \texttt{transformers} et
+\texttt{torch} ne sont pas installés sur cette machine.
+\item \textbf{Calibration} : obtenir un score fiable (température,
+échantillonnage, accord entre plusieurs modèles) et fixer le seuil de rejet sur
+un split de développement, jamais sur le test.
+\item \textbf{Traitement des 125 doublons de \texttt{train}} et vérification de
+l'absence de fuite \texttt{train}/validation.
+\item \textbf{Décision sur les 84 lignes mojibake} : à prendre avec l'équipe
+éditoriale, pas unilatéralement.
+\item \textbf{Annotation d'un petit jeu de test « style » et « quantités »} hors
+MultiNLI, pour mesurer l'invariance réelle.
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\newpage
+\section{Reproductibilité}
+
+\subsection{Chaîne d'exécution}
+
+\begin{lstlisting}[language=bash]
+python run_all.py                 # chaine complete, 8 etapes journalisees
+python run_all.py --skip 03_compare_variants.py   # rejouer a partir d'une etape
+latexmk -pdf RAPPORT.tex          # compilation du rapport
+\end{lstlisting}
+
+Chaque étape écrit son journal dans \texttt{logs/<run\_id>/}, l'exécution est
+enregistrée dans \texttt{audit/HISTORY.jsonl}, et le manifeste d'audit contient
+le SHA-256 de chaque artefact.
+
+\subsection{Dernière exécution}
+
+\lstinputlisting[basicstyle=\ttfamily\scriptsize,frame=single,
+  rulecolor=\color{gris!40}]{tables/run_summary.txt}
+
+\needspace{12\baselineskip}
+\begin{center}
+\captionof{table}{Détail de la dernière exécution.}
+\footnotesize
+\input{tables/tab_derniere_execution.tex}
+\end{center}
+
+\subsection{Environnement et manifeste}
+
+\needspace{10\baselineskip}
+\begin{center}
+\captionof{table}{Environnement et résumé du manifeste d'audit.}
+\footnotesize
+\input{tables/tab_audit_resume.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Empreintes SHA-256 des artefacts principaux (préfixe de 16
+caractères). Le manifeste complet est dans \texttt{audit/MANIFEST.json}.}
+\footnotesize
+\input{tables/tab_manifest.tex}
+\end{center}
+
+\subsection{Historique des exécutions}
+
+\needspace{10\baselineskip}
+\begin{center}
+\captionof{table}{Historique des exécutions enregistrées (reprises partielles
+et échec corrigé inclus).}
+\footnotesize
+\input{tables/tab_historique.tex}
+\end{center}
+
+% ---------------------------------------------------------------------
+\newpage
+\section{Journaux d'exécution (captures)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/capture_02_cinq_exemples.png}
+\caption{\texttt{01\_exploration.py} — les cinq entrées examinées.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/capture_05_metriques_v1.png}
+\caption{\texttt{03\_compare\_variants.py} — métriques détaillées de \vun{},
+avec intervalles de confiance bootstrap.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/capture_07_figures.png}
+\caption{\texttt{04\_figures.py} — figures générées.}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\newpage
+\section{Métriques détaillées}
+
+\begin{center}
+\captionof{table}{Métriques par classe — \vun.}
+\input{tables/tab_par_classe_v1_minimal.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Métriques par classe — \vdeux.}
+\input{tables/tab_par_classe_v2_agressif.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Matrices de confusion — \vdeux.}
+\input{tables/tab_confusion_v2_agressif.tex}
+\end{center}
+
+% ---------------------------------------------------------------------
+\newpage
+\section{Inventaire des figures}
+
+\begin{center}
+\captionof{table}{Figures et captures du rapport, avec la source de leurs
+données.}
+\footnotesize
+\input{tables/tab_inventaire_figures.tex}
+\end{center}
+
+% ---------------------------------------------------------------------
+\section{Inventaire des fichiers}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Fichier & Rôle \\
+\midrule
+\texttt{01\_exploration.py} & exploration, sélection des 5 exemples \\
+\texttt{02\_preprocess.py} & prétraitement \vun{} / \vdeux{} \\
+\texttt{03\_compare\_variants.py} & sonde, métriques, bootstrap \\
+\texttt{04\_figures.py} & figures du rapport \\
+\texttt{05\_captures.py} & captures d'écran des journaux \\
+\texttt{06\_audit.py} & manifeste, environnement, empreinte \\
+\texttt{07\_tables.py} & tableaux LaTeX générés depuis les données \\
+\texttt{08\_compile\_report.py} & compilation du PDF (latexmk) \\
+\texttt{run\_all.py} & orchestrateur journalisé (8 étapes) \\
+\texttt{exploration\_stats.json} & statistiques du corpus \\
+\texttt{preprocess\_stats.json} & avant/après du prétraitement \\
+\texttt{metrics.json} & toutes les métriques de la sonde \\
+\texttt{examples\_5.json} & les 5 entrées examinées \\
+\texttt{exemples\_quantite.json} & réserve pour l'extension quantités \\
+\texttt{exemples\_style.json} & jeu d'exemples de style \\
+\texttt{diagnostics\_jaccard\_*.csv} & recouvrement lexical par ligne \\
+\texttt{cleaned/v1\_minimal/} & splits prétraités (retenus) \\
+\texttt{cleaned/v2\_agressif/} & splits prétraités (variante de test) \\
+\texttt{figures/} & figures PDF/PNG et captures \\
+\texttt{tables/} & tableaux LaTeX générés \\
+\texttt{logs/} & journaux d'exécution horodatés \\
+\texttt{audit/} & manifeste, environnement, historique \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{1em}
+\begin{center}
+\small
+\textit{Rapport généré automatiquement. Les chiffres proviennent de
+\texttt{tables/*.tex}, produits par \texttt{07\_tables.py} à partir des fichiers
+de données ; toute modification des données impose de régénérer les tableaux et
+le manifeste d'audit.}
+\end{center}
+
+\end{document}

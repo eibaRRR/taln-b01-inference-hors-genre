@@ -19,10 +19,11 @@ import sys
 import datetime
 import importlib.metadata as md
 
-TRACKED_DIRS = ["cleaned", "figures", "logs", "audit"]
+TRACKED_DIRS = ["cleaned", "figures", "logs", "audit", "tables"]
 TRACKED_FILES = [
     "01_exploration.py", "02_preprocess.py", "03_compare_variants.py",
-    "04_figures.py", "05_captures.py", "06_audit.py", "run_all.py",
+    "04_figures.py", "05_captures.py", "06_audit.py", "07_tables.py",
+    "08_compile_report.py", "run_all.py", "RAPPORT.pdf",
     "exploration_stats.json", "preprocess_stats.json", "metrics.json",
     "examples_5.json", "exemples_quantite.json", "exemples_style.json",
     "diagnostics_jaccard_validation_matched.csv",

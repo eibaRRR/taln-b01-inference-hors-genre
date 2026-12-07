@@ -23,14 +23,21 @@ STEPS = [
     ("03_compare_variants.py", "Metriques, sonde, risque-couverture"),
     ("04_figures.py", "Figures du rapport"),
     ("05_captures.py", "Captures d'ecran des journaux"),
-    ("06_audit.py", "Manifeste d'audit, empreinte"),
+    ("06_audit.py", "Manifeste d'audit (avant tableaux)"),
+    ("07_tables.py", "Tableaux LaTeX generes depuis les donnees"),
+    ("08_compile_report.py", "Compilation du rapport PDF"),
+    ("06_audit.py", "Manifeste d'audit final (couvre tableaux et PDF)"),
 ]
 
 
 def main():
-    skip = None
+    skip_index = 0
     if "--skip" in sys.argv:
-        skip = sys.argv[sys.argv.index("--skip") + 1]
+        skip_name = sys.argv[sys.argv.index("--skip") + 1]
+        names = [s for s, _ in STEPS]
+        if skip_name not in names:
+            raise SystemExit(f"Etape inconnue : {skip_name}")
+        skip_index = names.index(skip_name)
 
     run_id = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     logdir = os.path.join("logs", run_id)
@@ -45,8 +52,8 @@ def main():
     started = time.time()
     failed = False
 
-    for script, description in STEPS:
-        if skip and script < skip:
+    for i, (script, description) in enumerate(STEPS):
+        if i < skip_index:
             print(f"  [ignore] {script}")
             continue
         t0 = time.time()
@@ -54,6 +61,8 @@ def main():
                               text=True, encoding="utf-8", errors="replace", env=env)
         dur = time.time() - t0
         log_path = os.path.join(logdir, script.replace(".py", ".log"))
+        if os.path.exists(log_path):
+            log_path = os.path.join(logdir, script.replace(".py", "_final.log"))
         with open(log_path, "w", encoding="utf-8") as f:
             f.write(f"# {script} — {description}\n")
             f.write(f"# debut : {datetime.datetime.now().isoformat(timespec='seconds')}\n")
@@ -68,6 +77,8 @@ def main():
                "journal": log_path.replace("\\", "/"),
                "octets_journal": os.path.getsize(log_path)}
         records.append(rec)
+        with open(os.path.join(logdir, "steps.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         status = "OK " if proc.returncode == 0 else "ECHEC"
         print(f"  [{status}] {script:<26} {dur:7.2f} s  -> {log_path}")
         if proc.returncode != 0:
@@ -94,6 +105,13 @@ def main():
 
     print(f"Termine en {total:.1f} s — statut : {run['statut']}")
     print(f"Historique : audit/HISTORY.jsonl  |  journaux : {logdir}/")
+
+    with open(os.path.join(logdir, "summary.txt"), "w", encoding="utf-8") as f:
+        f.write(f"Execution {run_id} : {len(records)} etapes executees\n")
+        for rec in records:
+            f.write(f"[{'OK ' if rec['code_sortie'] == 0 else 'ECHEC'}] "
+                    f"{rec['etape']:<26} {rec['duree_s']:7.2f} s  -> {rec['journal']}\n")
+        f.write(f"Termine en {total:.1f} s - statut : {run['statut']}\n")
     return 1 if failed else 0
 
 

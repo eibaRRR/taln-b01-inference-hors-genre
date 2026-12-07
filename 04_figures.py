@@ -70,8 +70,10 @@ def fig_labels_genre(explo):
         ax.set_ylabel("part (%)")
         ax.set_ylim(0, 100)
         ax.tick_params(axis="x", rotation=20)
-    axes[0].legend(frameon=False, fontsize=8, loc="lower left", ncol=3,
-                   bbox_to_anchor=(0, 1.02))
+        # legende dans la bande vide au-dessus des barres (60 %) : elle ne
+        # recouvre ni le titre ni les etiquettes
+        ax.legend(frameon=False, fontsize=7.5, loc="upper center", ncol=3,
+                  bbox_to_anchor=(0.5, 1.0))
     save(fig, "fig1_labels_par_genre",
          "Repartition des labels par genre", ["exploration_stats.json"])
 
@@ -134,7 +136,7 @@ def fig_pretraitement(prep):
             ax.text(j + (i - 0.5) * 0.36, val + 1, f"{val:.1f}", ha="center", fontsize=7)
     ax.set_title("Lignes modifiées (%)")
     ax.set_xticks(np.arange(2), labels)
-    ax.legend(frameon=False, fontsize=8)
+    ax.set_ylim(0, 118)   # marge pour l'etiquette a 100 %
 
     ax = axes[0, 1]
     for i, v in enumerate(variants):
@@ -156,6 +158,7 @@ def fig_pretraitement(prep):
             ax.text(j + (i - 0.5) * 0.36, val + 25, f"{val}", ha="center", fontsize=7)
     ax.set_title("Lignes dont une quantité est déformée")
     ax.set_xticks(np.arange(2), labels)
+    ax.set_ylim(0, 1650)
 
     ax = axes[1, 1]
     for i, v in enumerate(variants):
@@ -166,9 +169,13 @@ def fig_pretraitement(prep):
             ax.text(j + (i - 0.5) * 0.36, val + 15, f"{val}", ha="center", fontsize=7)
     ax.set_title("Lignes où le nombre de mots augmente")
     ax.set_xticks(np.arange(2), labels)
+    ax.set_ylim(0, 1000)
 
     fig.suptitle("Effet du prétraitement : V1 minimal vs V2 agressif", y=1.01)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    handles, labels_leg = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels_leg, frameon=False, fontsize=8, ncol=2,
+               loc="lower center", bbox_to_anchor=(0.5, 0.0))
     save(fig, "fig4_effet_pretraitement",
          "Effet compare de V1 et V2", ["preprocess_stats.json"])
 
@@ -214,7 +221,7 @@ def fig_risque_couverture(metrics):
         ax.legend(frameon=False, fontsize=7.5)
     axes[0].set_ylabel("risque (1 - exactitude)")
     fig.suptitle("Rejeter sur la confiance heuristique ne réduit presque pas le risque",
-                 y=1.02)
+                 y=1.07)
     save(fig, "fig6_risque_couverture",
          "Courbes risque-couverture", ["metrics.json"])
 

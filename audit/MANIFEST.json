@@ -1,10 +1,10 @@
 {
   "projet": "B01 - Groupe 2 - Analyse d'inference hors genre (MultiNLI)",
-  "genere_le": "2026-12-07T11:38:03",
-  "nb_artefacts": 54,
+  "genere_le": "2026-12-07T12:12:22",
+  "nb_artefacts": 162,
   "empreinte_metriques": "6c1d8fdb8b6d52a064f31d1e2ef99ca9b65e7aa745ea39f4398d632c89c1d3b4",
   "environnement": {
-    "date": "2026-12-07T11:38:03",
+    "date": "2026-12-07T12:12:22",
     "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
     "plateforme": "Windows-10-10.0.26300-SP0",
     "machine": "AMD64",
@@ -20,7 +20,78 @@
       "scikit-learn": "1.9.1"
     },
     "git": {
-      "depot": false
+      "depot": true,
+      "commit": "7df1b189cb36a13af0a17e3208d87b40592a063d",
+      "historique": [
+        "7df1b18 docs: rapport Markdown, schema du pipeline, jeu d'exemples de style",
+        "864c9d8 feat(rapport): figures, captures d'ecran, manifeste d'audit, orchestrateur",
+        "d889cb7 feat(metriques): sonde sans entrainement, macro-F1 par genre, IC bootstrap, risque-couverture",
+        "799ca22 feat(pretraitement): variantes V1 minimale et V2 agressive, comparaison avant/apres",
+        "abff071 feat(exploration): statistiques du corpus et selection des 5 exemples",
+        "87ee8eb chore: initialisation du depot et reprise des scripts de la seance precedente"
+      ],
+      "fichiers_modifies": [
+        "M 04_figures.py",
+        " M 06_audit.py",
+        " M audit/ENVIRONMENT.txt",
+        " M audit/HISTORY.jsonl",
+        " M audit/MANIFEST.json",
+        " M figures/capture_01_genres_labels.png",
+        " M figures/capture_02_cinq_exemples.png",
+        " M figures/capture_03_pretraitement.png",
+        " M figures/capture_04_avant_apres_exemples.png",
+        " M figures/capture_05_metriques_v1.png",
+        " M figures/capture_06_ecart_et_5_exemples.png",
+        " M figures/capture_07_figures.png",
+        " M figures/captures_manifest.json",
+        " M figures/fig1_labels_par_genre.pdf",
+        " M figures/fig1_labels_par_genre.png",
+        " M figures/fig2_longueurs_par_genre.pdf",
+        " M figures/fig3_artefact_longueur_hypothese.pdf",
+        " M figures/fig4_effet_pretraitement.pdf",
+        " M figures/fig4_effet_pretraitement.png",
+        " M figures/fig5_macro_f1_par_genre.pdf",
+        " M figures/fig6_risque_couverture.pdf",
+        " M figures/fig6_risque_couverture.png",
+        " M figures/fig7_matrices_confusion.pdf",
+        " M figures/fig8_jaccard_par_label.pdf",
+        " M run_all.py",
+        "?? 07_tables.py",
+        "?? 08_compile_report.py",
+        "?? RAPPORT.log",
+        "?? RAPPORT.pdf",
+        "?? RAPPORT.tex",
+        "?? _block.py",
+        "?? _build.log",
+        "?? _f8.py",
+        "?? _find.py",
+        "?? _find2.py",
+        "?? _find3.py",
+        "?? _find4.py",
+        "?? _find5.py",
+        "?? _find6.py",
+        "?? _find7.py",
+        "?? _m.log",
+        "?? _m.tex",
+        "?? _render.py",
+        "?? _render2.py",
+        "?? _render3.py",
+        "?? _splice.py",
+        "?? _t.tex",
+        "?? _txt.py",
+        "?? logs/20261207-114356/",
+        "?? logs/20261207-114631/",
+        "?? logs/20261207-115829/",
+        "?? logs/20261207-120724/",
+        "?? logs/20261207-120902/",
+        "?? logs/20261207-120952/",
+        "?? logs/20261207-121013/",
+        "?? logs/20261207-121055/",
+        "?? logs/20261207-121139/",
+        "?? logs/20261207-121216/",
+        "?? pdf_pages/",
+        "?? tables/"
+      ]
     }
   },
   "artefacts": [
@@ -44,9 +115,9 @@
     },
     {
       "chemin": "04_figures.py",
-      "octets": 13027,
-      "modifie_le": "2026-12-07T11:34:42",
-      "sha256": "95b58be17d66b239d6058c7c11472e986c52462c677b6f0e2e5ee257bb86f4d4"
+      "octets": 13440,
+      "modifie_le": "2026-12-07T12:07:11",
+      "sha256": "0a569988d5bae09575f18145a7541b2813e7241d2257db93707ad784468d4589"
     },
     {
       "chemin": "05_captures.py",
@@ -56,9 +127,21 @@
     },
     {
       "chemin": "06_audit.py",
-      "octets": 5368,
-      "modifie_le": "2026-12-07T11:35:38",
-      "sha256": "852c0e23fd06bf691052e4faac687000073b47bbb4358b7ede4f76c1c09a35b7"
+      "octets": 5437,
+      "modifie_le": "2026-12-07T11:58:14",
+      "sha256": "20d47f2f3bb244ce47ea7aa34be431f257a66a5218daa1791024fe9eb502ce35"
+    },
+    {
+      "chemin": "07_tables.py",
+      "octets": 20128,
+      "modifie_le": "2026-12-07T12:11:27",
+      "sha256": "7ab02a4476405ae9d1196c2d886f922f37b68670409910a2f5524ef5fcdd904d"
+    },
+    {
+      "chemin": "08_compile_report.py",
+      "octets": 1719,
+      "modifie_le": "2026-12-07T11:58:14",
+      "sha256": "2d75601750cdb0e1c1b6ca6c03ca4786c3c24f31d3a7b54249c55d37f5f0ca4b"
     },
     {
       "chemin": "RAPPORT.md",
@@ -67,33 +150,69 @@
       "sha256": "ab1e208f193d9df703929ee34e46b7aac91f595f66a12e6e6d76d65980f25612"
     },
     {
+      "chemin": "RAPPORT.pdf",
+      "octets": 1327736,
+      "modifie_le": "2026-12-07T12:12:21",
+      "sha256": "74668dabbc723d55057c1fe2308de3626aef8fa3aa3d089483e89773051724d8"
+    },
+    {
+      "chemin": "RAPPORT.tex",
+      "octets": 40027,
+      "modifie_le": "2026-12-07T12:12:15",
+      "sha256": "61730fc0e90a9db46b0395cdef7b91415ce6174a995419da2b5092addbaeae11"
+    },
+    {
       "chemin": "README.md",
       "octets": 3053,
       "modifie_le": "2026-12-07T11:19:30",
       "sha256": "55768d3ffee18bb9d028a156615957b60713f624afdc6be738e4f88cab1cb82e"
     },
     {
+      "chemin": "audit/ENVIRONMENT.txt",
+      "octets": 2770,
+      "modifie_le": "2026-12-07T12:11:52",
+      "sha256": "38ee61410537f4127a899bdfe253191b57f29d8a89dc58047e6fa295907e5682"
+    },
+    {
+      "chemin": "audit/FINGERPRINT.txt",
+      "octets": 66,
+      "modifie_le": "2026-12-07T12:11:52",
+      "sha256": "e73f4e5cfd2702872c5c1765463fd3375c0df45b24cc1d9d74dc5d6091ca8018"
+    },
+    {
+      "chemin": "audit/HISTORY.jsonl",
+      "octets": 11475,
+      "modifie_le": "2026-12-07T12:11:52",
+      "sha256": "46953c1c4dc1d984e2bb6a1ad4762dc25d91de48b70137e57f0c43fb590a0fa1"
+    },
+    {
+      "chemin": "audit/MANIFEST.json",
+      "octets": 37814,
+      "modifie_le": "2026-12-07T12:11:52",
+      "sha256": "355a877f4d1170a38c365f1b2529563e3393c7a8d43811d3c915d1335be1c19e"
+    },
+    {
       "chemin": "cleaned/v1_minimal/validation_matched.jsonl",
       "octets": 2770667,
-      "modifie_le": "2026-12-07T11:37:48",
+      "modifie_le": "2026-12-07T12:03:08",
       "sha256": "75c9dc496fc75ede1b27ef8d7aef8fb2d8cb81647af7a2a9b1d5a108b978d71e"
     },
     {
       "chemin": "cleaned/v1_minimal/validation_mismatched.jsonl",
       "octets": 2888414,
-      "modifie_le": "2026-12-07T11:37:50",
+      "modifie_le": "2026-12-07T12:03:13",
       "sha256": "6cca2d6335b5145df4c2c97008d8abcd4e129f9f773c8a316925a2605d76e2e4"
     },
     {
       "chemin": "cleaned/v2_agressif/validation_matched.jsonl",
       "octets": 2727066,
-      "modifie_le": "2026-12-07T11:37:53",
+      "modifie_le": "2026-12-07T12:03:18",
       "sha256": "19d958c9d0ac9208f75e84c8aad5d200fe448330058919f01c61486f050fb98c"
     },
     {
       "chemin": "cleaned/v2_agressif/validation_mismatched.jsonl",
       "octets": 2846122,
-      "modifie_le": "2026-12-07T11:37:55",
+      "modifie_le": "2026-12-07T12:03:23",
       "sha256": "9315cc0645c02bbf005e0185efb00433ff64b510a8718a267b94b5c6cd7bc905"
     },
     {
@@ -111,25 +230,25 @@
     {
       "chemin": "diagnostics_jaccard_validation_matched.csv",
       "octets": 340023,
-      "modifie_le": "2026-12-07T11:37:56",
+      "modifie_le": "2026-12-07T12:03:24",
       "sha256": "5e5741e62a02fe41978b6a9fa1143ae5148771c5fc9eccf3e09cf3963e09afef"
     },
     {
       "chemin": "diagnostics_jaccard_validation_mismatched.csv",
       "octets": 342613,
-      "modifie_le": "2026-12-07T11:37:57",
+      "modifie_le": "2026-12-07T12:03:25",
       "sha256": "fbd25bf3e83650981b6fe17d79f0ba0e0acd4ac312b71be76c82149a719a8068"
     },
     {
       "chemin": "examples_5.json",
       "octets": 2688,
-      "modifie_le": "2026-12-07T11:37:41",
+      "modifie_le": "2026-12-07T12:02:59",
       "sha256": "ef47c10a0a25b7e817aaffca0f532bceb5284d98c15cb0d452eaed49b7aef46f"
     },
     {
       "chemin": "exemples_quantite.json",
       "octets": 1153,
-      "modifie_le": "2026-12-07T11:37:41",
+      "modifie_le": "2026-12-07T12:02:59",
       "sha256": "13dd55bb3a854b34a86ee912d4dcff0a0c8ada405306b42aab828d9ef6ff0c2e"
     },
     {
@@ -141,157 +260,157 @@
     {
       "chemin": "exploration_stats.json",
       "octets": 16939,
-      "modifie_le": "2026-12-07T11:37:41",
+      "modifie_le": "2026-12-07T12:02:59",
       "sha256": "10d6d8ddabb4e7e0325fc5a43c0fc2de454954e3af2a388aaf9540bd5e1fa2f3"
     },
     {
       "chemin": "figures/capture_01_genres_labels.png",
-      "octets": 116202,
-      "modifie_le": "2026-12-07T11:38:02",
-      "sha256": "eea9177da73d5d289a7e1c1878e728760aabb99134e44b79610f7bd19ae1f8e3"
+      "octets": 116478,
+      "modifie_le": "2026-12-07T12:03:31",
+      "sha256": "7df23202d4b11514a6c5f9be0f9d921d33947463bdd938923fab334da3cb10cf"
     },
     {
       "chemin": "figures/capture_02_cinq_exemples.png",
-      "octets": 83704,
-      "modifie_le": "2026-12-07T11:38:02",
-      "sha256": "d3c27d4cd26c7e2e1117d0f3895d1fa3e052ced5f3733a2322d3f10b32c0779d"
+      "octets": 83961,
+      "modifie_le": "2026-12-07T12:03:31",
+      "sha256": "9113cfb641557d8f91d13b63654eb4b0bff1e9113429f263b7cf953a0984714d"
     },
     {
       "chemin": "figures/capture_03_pretraitement.png",
-      "octets": 131765,
-      "modifie_le": "2026-12-07T11:38:02",
-      "sha256": "7341563d9d197cc71eddd226ef8b0493fa8534d722a51fba2217a300da956757"
+      "octets": 131996,
+      "modifie_le": "2026-12-07T12:03:31",
+      "sha256": "6c4c1ecd277512c26ed31813165262c0a52a6acec0479668b377f3482649db87"
     },
     {
       "chemin": "figures/capture_04_avant_apres_exemples.png",
-      "octets": 172701,
-      "modifie_le": "2026-12-07T11:38:03",
-      "sha256": "d113c0be9714c6068efcdd9df4f639792a9aae9a6de8b33fad8c732f61b6c8ee"
+      "octets": 172919,
+      "modifie_le": "2026-12-07T12:03:31",
+      "sha256": "c3849f939f2bebc22c417d0b206bb1f33dacad1de0b39f09dd3f05a45c9e3f72"
     },
     {
       "chemin": "figures/capture_05_metriques_v1.png",
-      "octets": 97832,
-      "modifie_le": "2026-12-07T11:38:03",
-      "sha256": "29940ecc79c0cf85a6c4547d7648e4e6c865974067bab0018ee966d3aa2b12a9"
+      "octets": 98022,
+      "modifie_le": "2026-12-07T12:03:31",
+      "sha256": "6eac20aedcc916b0acc1e9c4a562580c3ac67e595af3a3cc34ce52fc686d678e"
     },
     {
       "chemin": "figures/capture_06_ecart_et_5_exemples.png",
-      "octets": 47407,
-      "modifie_le": "2026-12-07T11:38:03",
-      "sha256": "ba59a67ca6929aa93e9aedb37afe8ee0cf00983c96eb665af1d9f74eefa010f9"
+      "octets": 47781,
+      "modifie_le": "2026-12-07T12:03:31",
+      "sha256": "bded70b6883de02115f78f5b9072945d5e1d3b650c922cc3acfaf763d9b3b606"
     },
     {
       "chemin": "figures/capture_07_figures.png",
-      "octets": 33180,
-      "modifie_le": "2026-12-07T11:38:03",
-      "sha256": "29a4da48332e87794d45673438b44f526636f5c230267698ffb914e732d8a3fc"
+      "octets": 32808,
+      "modifie_le": "2026-12-07T12:07:29",
+      "sha256": "10422974cd4dc6aec30d1321d680af804fbc74239eb6f47e34f23d5bd2ad7021"
     },
     {
       "chemin": "figures/captures_manifest.json",
-      "octets": 1860,
-      "modifie_le": "2026-12-07T11:38:03",
-      "sha256": "011c65b3079d2368a105980a2ce7a108c8af7a0b02dd5c2063452765c33c0004"
+      "octets": 292,
+      "modifie_le": "2026-12-07T12:07:29",
+      "sha256": "83573abd218dd188cacc98442a3c356da08af928d0d51fee5ceb19cc786f9a43"
     },
     {
       "chemin": "figures/fig1_labels_par_genre.pdf",
-      "octets": 17895,
-      "modifie_le": "2026-12-07T11:38:00",
-      "sha256": "3869a2406cd81b32ba2b9e5d65bded2943bcc463c2d7da4b6dfab72cc6e1101f"
+      "octets": 18027,
+      "modifie_le": "2026-12-07T12:07:25",
+      "sha256": "6fbbf3ca72fb6760e4ffbc7918a9d08d2a0aaa81ff03a38218fd07144c6bb275"
     },
     {
       "chemin": "figures/fig1_labels_par_genre.png",
-      "octets": 56930,
-      "modifie_le": "2026-12-07T11:38:00",
-      "sha256": "8195729277d87bdee1a72a91de12befda133324606402cbac7362e1b3c88196e"
+      "octets": 58982,
+      "modifie_le": "2026-12-07T12:07:25",
+      "sha256": "9283255090a0c2bf34f740b2ff81214def8a8e5d505c1e6bdcb334ffb4c7e514"
     },
     {
       "chemin": "figures/fig2_longueurs_par_genre.pdf",
       "octets": 18080,
-      "modifie_le": "2026-12-07T11:38:00",
-      "sha256": "7e909eb79ddbb1d2d04df1b308f3ccb60a726390c40a148b5e2d7e3b037a9fa2"
+      "modifie_le": "2026-12-07T12:07:26",
+      "sha256": "c5f7a4472ed0aee233c4733c43157614721d4e7da8e30ecf29df3178f77ec556"
     },
     {
       "chemin": "figures/fig2_longueurs_par_genre.png",
       "octets": 46068,
-      "modifie_le": "2026-12-07T11:38:00",
+      "modifie_le": "2026-12-07T12:07:26",
       "sha256": "710769aac1793de4c696aed2e5018dbac0e6d4151a94e03e502ee6c04daf3f95"
     },
     {
       "chemin": "figures/fig3_artefact_longueur_hypothese.pdf",
       "octets": 16626,
-      "modifie_le": "2026-12-07T11:38:00",
-      "sha256": "058faa51db43dc18ff530cb33ab35ce1b68aabeb49793a9c072d37e35aa4f0f8"
+      "modifie_le": "2026-12-07T12:07:26",
+      "sha256": "3f794030a83dd8c85905b4f819d5466142a5e023a55bb03ddc45c6711fbd40db"
     },
     {
       "chemin": "figures/fig3_artefact_longueur_hypothese.png",
       "octets": 31201,
-      "modifie_le": "2026-12-07T11:38:00",
+      "modifie_le": "2026-12-07T12:07:26",
       "sha256": "427f85c0422938020da37138d723b2f004fc7c3a56fa1c69182e80045f42810d"
     },
     {
       "chemin": "figures/fig4_effet_pretraitement.pdf",
-      "octets": 21640,
-      "modifie_le": "2026-12-07T11:38:01",
-      "sha256": "3578a77898e7c00067131ee24fc51adc49e8d914059fab6a49495f4cbab3f2d8"
+      "octets": 21707,
+      "modifie_le": "2026-12-07T12:07:26",
+      "sha256": "f213e25a2c4d0011b66c5e6c6446fe49fc840699d38c084c6a7e1c663873f1aa"
     },
     {
       "chemin": "figures/fig4_effet_pretraitement.png",
-      "octets": 76918,
-      "modifie_le": "2026-12-07T11:38:01",
-      "sha256": "504e9e95b6bcd4a35cf4dbb0949ae74dacfd333cd505a5c19b893d22a0572429"
+      "octets": 76750,
+      "modifie_le": "2026-12-07T12:07:26",
+      "sha256": "04e5f2bf0a354937e8b9bafb483d2e59c808a70a6f79f7e69ec581a9b28f2f9e"
     },
     {
       "chemin": "figures/fig5_macro_f1_par_genre.pdf",
       "octets": 19083,
-      "modifie_le": "2026-12-07T11:38:01",
-      "sha256": "e34539ab9afcab02b9aa660b64ca2454fad3744c2403df74fcd5aea6f4147256"
+      "modifie_le": "2026-12-07T12:07:27",
+      "sha256": "1b05016c7e4b990bfbca422cf644c0d713b09ce8f1b2158509cb4bfaa12b0043"
     },
     {
       "chemin": "figures/fig5_macro_f1_par_genre.png",
       "octets": 52024,
-      "modifie_le": "2026-12-07T11:38:01",
+      "modifie_le": "2026-12-07T12:07:27",
       "sha256": "fb503ce99ac6386e1df584045c43af2dea8a6656d636d90781011047ba2dc6be"
     },
     {
       "chemin": "figures/fig6_risque_couverture.pdf",
-      "octets": 22121,
-      "modifie_le": "2026-12-07T11:38:01",
-      "sha256": "f7bf0c1823bec94647238643fcd0e1938fbc257d2f58738fa8f53199657049b9"
+      "octets": 22119,
+      "modifie_le": "2026-12-07T12:07:27",
+      "sha256": "d720d5705830a35e7b1abdfb3803d8c8d1504e4285553fd71da8126f497e6188"
     },
     {
       "chemin": "figures/fig6_risque_couverture.png",
-      "octets": 91566,
-      "modifie_le": "2026-12-07T11:38:01",
-      "sha256": "f3cade1ebad85544147b37449b8f11355dc61987531f62bb22072628a73beb31"
+      "octets": 91489,
+      "modifie_le": "2026-12-07T12:07:27",
+      "sha256": "b179bdf80aca295dad0a8505e7d4ed8baeb0c2ced1a086f1c1d79d9f08e802d2"
     },
     {
       "chemin": "figures/fig7_matrices_confusion.pdf",
       "octets": 20861,
-      "modifie_le": "2026-12-07T11:38:02",
-      "sha256": "57159792cb0b728037c5441a570e06e3756c4e71734a4856f820486efd847e86"
+      "modifie_le": "2026-12-07T12:07:28",
+      "sha256": "d3cab9f966da441af601d8f297107010d018f9ce3ab24ec73fd3d3cb86658c86"
     },
     {
       "chemin": "figures/fig7_matrices_confusion.png",
       "octets": 72110,
-      "modifie_le": "2026-12-07T11:38:02",
+      "modifie_le": "2026-12-07T12:07:28",
       "sha256": "1eb288450bfce1ec85dc700605645443b35a3ff8527f6e5a76dd3735c1ff703a"
     },
     {
       "chemin": "figures/fig8_jaccard_par_label.pdf",
       "octets": 15542,
-      "modifie_le": "2026-12-07T11:38:02",
-      "sha256": "7c9dd99622985abf09c84c6c5143bc1211f00218d8fb6aef120e023f5a2de217"
+      "modifie_le": "2026-12-07T12:07:28",
+      "sha256": "e6434654fc9c1c59d96540e75e3203adfc8a6f20a9047394b66493be21bcf58d"
     },
     {
       "chemin": "figures/fig8_jaccard_par_label.png",
       "octets": 43279,
-      "modifie_le": "2026-12-07T11:38:02",
+      "modifie_le": "2026-12-07T12:07:28",
       "sha256": "bc2683b3f6218bb781c20238943e23193ce6919edb769a2358fcf2c55f2b5ae9"
     },
     {
       "chemin": "figures/figures_manifest.json",
       "octets": 1346,
-      "modifie_le": "2026-12-07T11:38:02",
+      "modifie_le": "2026-12-07T12:07:28",
       "sha256": "1ab93aa917510f869b40df4fb3b254dc1517c759e053783b6ee3a4d90d2ceb2d"
     },
     {
@@ -325,9 +444,453 @@
       "sha256": "a3ca7e8e14f224cf285a96458d330306d4343e5201becb65f94445e9fd6d0af0"
     },
     {
+      "chemin": "logs/20261207-113555/06_audit.log",
+      "octets": 327,
+      "modifie_le": "2026-12-07T11:38:04",
+      "sha256": "e1d2366bf894a2be3939b12e630a50c04d7f4fb43d77b7f9d2b6090e04f23bd4"
+    },
+    {
+      "chemin": "logs/20261207-113555/run.json",
+      "octets": 1676,
+      "modifie_le": "2026-12-07T11:38:04",
+      "sha256": "60491cf18d26a59e43dfdb4e48a18e60877cce3402d47c7e1c9b09ef72ac5033"
+    },
+    {
+      "chemin": "logs/20261207-114356/01_exploration.log",
+      "octets": 7771,
+      "modifie_le": "2026-12-07T11:45:35",
+      "sha256": "26e9f0d93a48c9656e633c1420b1f06fb91534c61e82e9d75422d07b20117ed0"
+    },
+    {
+      "chemin": "logs/20261207-114356/02_preprocess.log",
+      "octets": 9392,
+      "modifie_le": "2026-12-07T11:45:51",
+      "sha256": "23e8e53d72f517c67202bbf291cc74752799bc4a47565c09b0f33eee4387599e"
+    },
+    {
+      "chemin": "logs/20261207-114356/03_compare_variants.log",
+      "octets": 4906,
+      "modifie_le": "2026-12-07T11:45:54",
+      "sha256": "931e574568323e6d14048e7dcd36301aabd658ee90ca36da29e43bff8236a71c"
+    },
+    {
+      "chemin": "logs/20261207-114356/04_figures.log",
+      "octets": 494,
+      "modifie_le": "2026-12-07T11:45:57",
+      "sha256": "21e5d8b2d88035aa6dad1def41b259a56a70096b176772af88e1edc47d14c348"
+    },
+    {
+      "chemin": "logs/20261207-114356/05_captures.log",
+      "octets": 564,
+      "modifie_le": "2026-12-07T11:45:58",
+      "sha256": "daf2da6e0be8aa50beb6f735e98b6432f24e4aafc126e5f3115b03e2de6ad8f6"
+    },
+    {
+      "chemin": "logs/20261207-114356/06_audit.log",
+      "octets": 341,
+      "modifie_le": "2026-12-07T11:45:59",
+      "sha256": "b2e3ee11c7256646493dd3878cc098ed93869a09052d1708a04c16e44d881e5c"
+    },
+    {
+      "chemin": "logs/20261207-114356/07_tables.log",
+      "octets": 1437,
+      "modifie_le": "2026-12-07T11:45:59",
+      "sha256": "92a65c822f2f6e6b515a98acc7c9b2aa8bbc0ab2f90fd79f876e96498e859d6c"
+    },
+    {
+      "chemin": "logs/20261207-114356/run.json",
+      "octets": 1923,
+      "modifie_le": "2026-12-07T11:45:59",
+      "sha256": "56fdf6daa01f309a10eb748959cd5951356543d6f454e1151e94da1c29e4f637"
+    },
+    {
+      "chemin": "logs/20261207-114356/summary.txt",
+      "octets": 692,
+      "modifie_le": "2026-12-07T11:45:59",
+      "sha256": "a7409fa58f881f4698ec15d4cd16a42afb961b01d040840787841e5df444833d"
+    },
+    {
+      "chemin": "logs/20261207-114631/01_exploration.log",
+      "octets": 7772,
+      "modifie_le": "2026-12-07T11:48:30",
+      "sha256": "76ecfa0e397fa0f99dfcda0234c085222807764721803f3c0e44a69b8c220556"
+    },
+    {
+      "chemin": "logs/20261207-114631/02_preprocess.log",
+      "octets": 9392,
+      "modifie_le": "2026-12-07T11:49:00",
+      "sha256": "68a9f572805749c0efbaa04eacb2ca368a5d7bff55a1c74d32134daed6461e28"
+    },
+    {
+      "chemin": "logs/20261207-114631/03_compare_variants.log",
+      "octets": 4906,
+      "modifie_le": "2026-12-07T11:49:03",
+      "sha256": "eb128d0d1a56ee49f3d18fe55b39e2658f9702233dd915794dadf40d8d616e9c"
+    },
+    {
+      "chemin": "logs/20261207-114631/04_figures.log",
+      "octets": 494,
+      "modifie_le": "2026-12-07T11:49:08",
+      "sha256": "db0d14c577254432c5b65ea70df8de45c910d8423c2e684053fbc4867bca6afa"
+    },
+    {
+      "chemin": "logs/20261207-114631/05_captures.log",
+      "octets": 564,
+      "modifie_le": "2026-12-07T11:49:08",
+      "sha256": "6cfb35bf6bf0cc739e4b4eedc21fa707f84677becdce43a82626dc3df646cb05"
+    },
+    {
+      "chemin": "logs/20261207-114631/06_audit.log",
+      "octets": 358,
+      "modifie_le": "2026-12-07T11:49:10",
+      "sha256": "5976864338ceb20ed9f87245474370fbc10ba700693f8210ae1154017f3d1cb1"
+    },
+    {
+      "chemin": "logs/20261207-114631/07_tables.log",
+      "octets": 1024,
+      "modifie_le": "2026-12-07T11:49:09",
+      "sha256": "8690a0b27d7b6bb40f5e5f06c77cdd2d5203c347cc9cb52f2d010eb000087a1f"
+    },
+    {
+      "chemin": "logs/20261207-114631/run.json",
+      "octets": 2179,
+      "modifie_le": "2026-12-07T11:49:10",
+      "sha256": "73279605a2192aa1d62c40e352eb22ccea10add970f540c71121a8ce7073e868"
+    },
+    {
+      "chemin": "logs/20261207-114631/steps.jsonl",
+      "octets": 1536,
+      "modifie_le": "2026-12-07T11:49:10",
+      "sha256": "d984f2eaca5f5efefcb122884f7bc202c842b26cfe239b601499c469fade72c3"
+    },
+    {
+      "chemin": "logs/20261207-114631/summary.txt",
+      "octets": 773,
+      "modifie_le": "2026-12-07T11:49:10",
+      "sha256": "ca499c7a633770434f4616505ea1fefa81d09a7de0d18c2e474f929d67d6c643"
+    },
+    {
+      "chemin": "logs/20261207-115829/01_exploration.log",
+      "octets": 7772,
+      "modifie_le": "2026-12-07T12:02:59",
+      "sha256": "dab6f584c7df35ace88f206e61d08d86028c60d0f0c5a05ae0a2d50344189664"
+    },
+    {
+      "chemin": "logs/20261207-115829/02_preprocess.log",
+      "octets": 9392,
+      "modifie_le": "2026-12-07T12:03:23",
+      "sha256": "f85adff57f9288c86de9eb45d8b8b53d18677a80132e90d8cdd0bb878cba6628"
+    },
+    {
+      "chemin": "logs/20261207-115829/03_compare_variants.log",
+      "octets": 4906,
+      "modifie_le": "2026-12-07T12:03:27",
+      "sha256": "b9b49007aa3662a21eccb87e40ef0fada6dc81cc3c3cd36021f950791323f6a2"
+    },
+    {
+      "chemin": "logs/20261207-115829/04_figures.log",
+      "octets": 494,
+      "modifie_le": "2026-12-07T12:03:31",
+      "sha256": "1e2d4167507c650e2bc025d8c27eb0bd59a7f137cbbfbb45b335ff32cd41aa60"
+    },
+    {
+      "chemin": "logs/20261207-115829/05_captures.log",
+      "octets": 564,
+      "modifie_le": "2026-12-07T12:03:31",
+      "sha256": "8c559f14c54531a0e8780d757bcc14bdf1713579d4f46ea2059182df7e16fe6f"
+    },
+    {
+      "chemin": "logs/20261207-115829/06_audit.log",
+      "octets": 348,
+      "modifie_le": "2026-12-07T12:03:32",
+      "sha256": "dc554c869ade2bcb2968081fa690b27350dfc777a7bb0c792f851ef964494762"
+    },
+    {
+      "chemin": "logs/20261207-115829/06_audit_final.log",
+      "octets": 362,
+      "modifie_le": "2026-12-07T12:03:39",
+      "sha256": "40e7da1c4ac243eb5e4865b8f29e6937a596b574794187b356ac298935b3e2ce"
+    },
+    {
+      "chemin": "logs/20261207-115829/07_tables.log",
+      "octets": 1024,
+      "modifie_le": "2026-12-07T12:03:32",
+      "sha256": "dbf1c884c35e008497b488c88469f44beca491d915440643c31b70731f0d8ee8"
+    },
+    {
+      "chemin": "logs/20261207-115829/08_compile_report.log",
+      "octets": 4495,
+      "modifie_le": "2026-12-07T12:03:39",
+      "sha256": "57bb315cf921d93cd0ea25bfde0257149034521554d15e117c341fb83009837c"
+    },
+    {
+      "chemin": "logs/20261207-115829/run.json",
+      "octets": 2439,
+      "modifie_le": "2026-12-07T12:03:39",
+      "sha256": "1adb0edb4b5155d8a3454e74bb8fb075959858df9830b116b5e8dbdfcb881a8d"
+    },
+    {
+      "chemin": "logs/20261207-115829/steps.jsonl",
+      "octets": 1742,
+      "modifie_le": "2026-12-07T12:03:39",
+      "sha256": "df68f3175ca31eef22b79c95ac40745aaf976a53bd4bde8f93740d325a9ac70b"
+    },
+    {
+      "chemin": "logs/20261207-115829/summary.txt",
+      "octets": 870,
+      "modifie_le": "2026-12-07T12:03:39",
+      "sha256": "5e1792f297fdf4ff25422f5af247fb8797b6a09d1ad8a661d8fe1847cf8db533"
+    },
+    {
+      "chemin": "logs/20261207-120724/04_figures.log",
+      "octets": 494,
+      "modifie_le": "2026-12-07T12:07:29",
+      "sha256": "fac82e2ded0d8b16ff08db4cbb578b64f8fd9f2b3877ede0a15b419c80cdd0cd"
+    },
+    {
+      "chemin": "logs/20261207-120724/05_captures.log",
+      "octets": 666,
+      "modifie_le": "2026-12-07T12:07:29",
+      "sha256": "55ebc3a798b2c87ecb33e8e1293d903d06a28cdf97718b5486a867806a974402"
+    },
+    {
+      "chemin": "logs/20261207-120724/06_audit.log",
+      "octets": 348,
+      "modifie_le": "2026-12-07T12:07:30",
+      "sha256": "9f476e398547f1403528c7b289d4eb3d8bd10e726c25316ebbbf8e9ed64f5f2e"
+    },
+    {
+      "chemin": "logs/20261207-120724/06_audit_final.log",
+      "octets": 362,
+      "modifie_le": "2026-12-07T12:07:37",
+      "sha256": "34a04ee32ce16f359513842a5d56cb31ba0be991b79f1e64a0f959a4884d7aaf"
+    },
+    {
+      "chemin": "logs/20261207-120724/07_tables.log",
+      "octets": 1024,
+      "modifie_le": "2026-12-07T12:07:30",
+      "sha256": "d3953c97f8bdc9fd373d6521293af6077d2ad38a6d375ec008bb29d108bf1914"
+    },
+    {
+      "chemin": "logs/20261207-120724/08_compile_report.log",
+      "octets": 4495,
+      "modifie_le": "2026-12-07T12:07:36",
+      "sha256": "496e935bf447a66edc5747161107bdf128555aee8d0b3698a6cff1d590252194"
+    },
+    {
+      "chemin": "logs/20261207-120724/run.json",
+      "octets": 1674,
+      "modifie_le": "2026-12-07T12:07:37",
+      "sha256": "07cdc31862c39bb551f1782a26c7fb1cf0fff67e3b5045e05ce5e538593d4d6b"
+    },
+    {
+      "chemin": "logs/20261207-120724/steps.jsonl",
+      "octets": 1140,
+      "modifie_le": "2026-12-07T12:07:37",
+      "sha256": "6b944a13ec0da7a3782a8208b9e5077767d99cd93462d2c8bc0448910c51f61d"
+    },
+    {
+      "chemin": "logs/20261207-120724/summary.txt",
+      "octets": 601,
+      "modifie_le": "2026-12-07T12:07:37",
+      "sha256": "581fb5cb29e2202a5385118cde582d8024be3a2f8f516f307c778d2ca2a0197a"
+    },
+    {
+      "chemin": "logs/20261207-120902/06_audit.log",
+      "octets": 362,
+      "modifie_le": "2026-12-07T12:09:06",
+      "sha256": "cbcc6b2ab010f2c015cf7d34bb80719c20775f1d6b019525381b70137dc6477b"
+    },
+    {
+      "chemin": "logs/20261207-120902/07_tables.log",
+      "octets": 1024,
+      "modifie_le": "2026-12-07T12:09:02",
+      "sha256": "e80cc8ab4df89279ee5d826c8842f5dcbb5d8c7a4da4a6996b15f425e6102813"
+    },
+    {
+      "chemin": "logs/20261207-120902/08_compile_report.log",
+      "octets": 4423,
+      "modifie_le": "2026-12-07T12:09:05",
+      "sha256": "63abdf9691d0e1fe73b67afad16be506f134da74ceb4a2330cde9ce986f559fa"
+    },
+    {
+      "chemin": "logs/20261207-120902/run.json",
+      "octets": 960,
+      "modifie_le": "2026-12-07T12:09:06",
+      "sha256": "25d60c21f8b81a628188d8e198e051f7fd89133bc8be10cc6c7290061f1088ec"
+    },
+    {
+      "chemin": "logs/20261207-120902/steps.jsonl",
+      "octets": 589,
+      "modifie_le": "2026-12-07T12:09:06",
+      "sha256": "700896b03db4a47a69fcbc25c533ce5e30c7a01d1673fa7b4a124edd158ffa3e"
+    },
+    {
+      "chemin": "logs/20261207-120902/summary.txt",
+      "octets": 343,
+      "modifie_le": "2026-12-07T12:09:06",
+      "sha256": "f5e4f4965b834467b084a4fe5a6b6746ac4bc75f71f872db3ef38cefba1f31d1"
+    },
+    {
+      "chemin": "logs/20261207-120952/07_tables.log",
+      "octets": 1050,
+      "modifie_le": "2026-12-07T12:09:52",
+      "sha256": "056c790ccd86578897de2876bc4d5718211ed1b1f5a6cdc33f0bafbfa05ac390"
+    },
+    {
+      "chemin": "logs/20261207-120952/08_compile_report.log",
+      "octets": 4740,
+      "modifie_le": "2026-12-07T12:09:55",
+      "sha256": "1514189f56fdfc2fe65f964834db4702b16150528f62b1037ed428e8ecf33e97"
+    },
+    {
+      "chemin": "logs/20261207-120952/run.json",
+      "octets": 708,
+      "modifie_le": "2026-12-07T12:09:55",
+      "sha256": "c9691c5faad214b8057ff61866484c42d867678222afa2c1bee80e0c52ced33a"
+    },
+    {
+      "chemin": "logs/20261207-120952/steps.jsonl",
+      "octets": 392,
+      "modifie_le": "2026-12-07T12:09:55",
+      "sha256": "4e15952bcba164fbda836db3adb9c4aec2979d00b0546c2aae59d3a050cdd480"
+    },
+    {
+      "chemin": "logs/20261207-120952/summary.txt",
+      "octets": 262,
+      "modifie_le": "2026-12-07T12:09:55",
+      "sha256": "cba48d63767701e7b3f61a252d71f24b68ef57a8d7287ae965baef9f2581b542"
+    },
+    {
+      "chemin": "logs/20261207-121013/06_audit.log",
+      "octets": 362,
+      "modifie_le": "2026-12-07T12:10:26",
+      "sha256": "df7a6b00f3f47f4d84716447a0ff18dcae8495cf27f15b7a099cc13a04f946c9"
+    },
+    {
+      "chemin": "logs/20261207-121013/07_tables.log",
+      "octets": 1050,
+      "modifie_le": "2026-12-07T12:10:13",
+      "sha256": "3dc412bd7bb257f6c677b05a78f3b26221798583accedf06aadb2f91f47d2404"
+    },
+    {
+      "chemin": "logs/20261207-121013/08_compile_report.log",
+      "octets": 6357,
+      "modifie_le": "2026-12-07T12:10:25",
+      "sha256": "39259874d8f688dba7822229bc3853df4b544f0b608518450a099b628cc699e0"
+    },
+    {
+      "chemin": "logs/20261207-121013/run.json",
+      "octets": 962,
+      "modifie_le": "2026-12-07T12:10:26",
+      "sha256": "c942b95b0247ba23c46eb60de14a498dc06a30f3a74bcb1e7aa7fbbf3dc0f728"
+    },
+    {
+      "chemin": "logs/20261207-121013/steps.jsonl",
+      "octets": 590,
+      "modifie_le": "2026-12-07T12:10:26",
+      "sha256": "1d15862f5c3e5ef13fdeb7d0cc40f6d204be90464f88ae3d21a54ee4688a3892"
+    },
+    {
+      "chemin": "logs/20261207-121013/summary.txt",
+      "octets": 341,
+      "modifie_le": "2026-12-07T12:10:26",
+      "sha256": "d580fc3cd58edc0b8f0c4823de5d74766550e96fcd5a461150c270d9978ed0a2"
+    },
+    {
+      "chemin": "logs/20261207-121055/06_audit.log",
+      "octets": 362,
+      "modifie_le": "2026-12-07T12:11:02",
+      "sha256": "77b2779aa577e7dae8ce949b0c596a576a9d72dd22f1e2a71b85eaf1f8ec8992"
+    },
+    {
+      "chemin": "logs/20261207-121055/07_tables.log",
+      "octets": 1050,
+      "modifie_le": "2026-12-07T12:10:55",
+      "sha256": "f040ed71553f7307154585b847160e4e8422492126daea8935ea018d89b92229"
+    },
+    {
+      "chemin": "logs/20261207-121055/08_compile_report.log",
+      "octets": 4495,
+      "modifie_le": "2026-12-07T12:11:01",
+      "sha256": "a63498406ea6687554269221f1ec9d996a9473d01a465c0d78e6251d06ed9ae3"
+    },
+    {
+      "chemin": "logs/20261207-121055/run.json",
+      "octets": 961,
+      "modifie_le": "2026-12-07T12:11:02",
+      "sha256": "1223d65d9e750ea3a01c6a9db3d86cc4f60a830d1982411aac731285b5b03fe2"
+    },
+    {
+      "chemin": "logs/20261207-121055/steps.jsonl",
+      "octets": 590,
+      "modifie_le": "2026-12-07T12:11:02",
+      "sha256": "c1f95c193bf4b84ed7085934c078bc6a43f1223509960289dffdab6ba59fde8c"
+    },
+    {
+      "chemin": "logs/20261207-121055/summary.txt",
+      "octets": 340,
+      "modifie_le": "2026-12-07T12:11:02",
+      "sha256": "46d6f411bf2798d60029da8712598f259a9f388bf4cd39dc9cb47b84bfb1e4f6"
+    },
+    {
+      "chemin": "logs/20261207-121139/06_audit.log",
+      "octets": 362,
+      "modifie_le": "2026-12-07T12:11:52",
+      "sha256": "068e72afee4afd6d21451479e2a681a14e86f9c8f1c04fe5b981ee3751be9b14"
+    },
+    {
+      "chemin": "logs/20261207-121139/07_tables.log",
+      "octets": 1050,
+      "modifie_le": "2026-12-07T12:11:39",
+      "sha256": "294d255b445988bb644f35ffca6823fa12128d061d2b7782f788e23219cde5cd"
+    },
+    {
+      "chemin": "logs/20261207-121139/08_compile_report.log",
+      "octets": 4497,
+      "modifie_le": "2026-12-07T12:11:51",
+      "sha256": "e42153869bdf08647b0144c210b93b5d3705576e0d42771ce57f750f30a2b3ce"
+    },
+    {
+      "chemin": "logs/20261207-121139/run.json",
+      "octets": 963,
+      "modifie_le": "2026-12-07T12:11:52",
+      "sha256": "a470dd8a43e554794f979cc2d1dec5ebadfb5e6a6fafb6ef6a7aead94c2d4fd6"
+    },
+    {
+      "chemin": "logs/20261207-121139/steps.jsonl",
+      "octets": 591,
+      "modifie_le": "2026-12-07T12:11:52",
+      "sha256": "99f89d1882617c0fb38267923ccb641cea67ecb324ffc762212612b9cd817bb6"
+    },
+    {
+      "chemin": "logs/20261207-121139/summary.txt",
+      "octets": 341,
+      "modifie_le": "2026-12-07T12:11:52",
+      "sha256": "1b5f6c43348ea55ea49e1ad44bff1275fc9a7697763ead89154e74a29ed9ead2"
+    },
+    {
+      "chemin": "logs/20261207-121216/07_tables.log",
+      "octets": 1050,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "3964dbbfa62d531526b982033bab5f2938990cba7416cba9568fde0147910872"
+    },
+    {
+      "chemin": "logs/20261207-121216/08_compile_report.log",
+      "octets": 4496,
+      "modifie_le": "2026-12-07T12:12:22",
+      "sha256": "a9c780ff82349d8779d5a6e03c774f21f34a81e943d8b070e81c5cef06901fab"
+    },
+    {
+      "chemin": "logs/20261207-121216/steps.jsonl",
+      "octets": 391,
+      "modifie_le": "2026-12-07T12:12:22",
+      "sha256": "1aa1edb8dd3926f0655d27041c33739f9b7711ce4509581185d39a25e927cedf"
+    },
+    {
       "chemin": "metrics.json",
       "octets": 33314,
-      "modifie_le": "2026-12-07T11:37:58",
+      "modifie_le": "2026-12-07T12:03:27",
       "sha256": "f48ad00d83323b7c7c4c5c87e7cc4b879f49264c9a5ce4430b0015fb27915b7e"
     },
     {
@@ -339,14 +902,170 @@
     {
       "chemin": "preprocess_stats.json",
       "octets": 3799,
-      "modifie_le": "2026-12-07T11:37:55",
+      "modifie_le": "2026-12-07T12:03:23",
       "sha256": "777f578646b541761ac8a7bdcfa9d607d3261ca822ec03aae5c16af11821e0a9"
     },
     {
       "chemin": "run_all.py",
-      "octets": 3627,
-      "modifie_le": "2026-12-07T11:35:50",
-      "sha256": "992d7c0d4b8dc81096e1d86af7bab22de7ad519a400dca08df851c266a991506"
+      "octets": 4716,
+      "modifie_le": "2026-12-07T12:10:08",
+      "sha256": "4c136f5b7919e14df25fb3e5b13d0c2ec0ab123890d69e13266469ead362b465"
+    },
+    {
+      "chemin": "tables/run_summary.txt",
+      "octets": 500,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "118f46c6e0db5221eaef5691d6b8264124bcfcf71bdd4435fd59926d18c457b6"
+    },
+    {
+      "chemin": "tables/tab_artefact.tex",
+      "octets": 235,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "bbc6d7b401780fb81685db6f390a154f1ccfb45e678a92d8355a7ae8df9d524b"
+    },
+    {
+      "chemin": "tables/tab_audit_resume.tex",
+      "octets": 449,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "0bcbfb27f8efd0f03ff91c51769acccbe80983cdad96cb4b495a498be61a3e32"
+    },
+    {
+      "chemin": "tables/tab_cinq_exemples.tex",
+      "octets": 667,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "2355851b4911be38654733a1206df9d7944c3ec04f0de8a8aa0e265defc1e833"
+    },
+    {
+      "chemin": "tables/tab_confusion_v1_minimal.tex",
+      "octets": 503,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "735067f2d87eefc7334ccef6b4798bfb5281437f1cd5e4cff10ace83845b2be9"
+    },
+    {
+      "chemin": "tables/tab_confusion_v2_agressif.tex",
+      "octets": 504,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "1621f1e1fd10198fbb0837aa7d9912b0918840c6ffc34d52c46d208804e1721d"
+    },
+    {
+      "chemin": "tables/tab_date.tex",
+      "octets": 12,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "72c536807746388ad916461e92b162f1aeeb89d34cf467a8fb489fab36a526aa"
+    },
+    {
+      "chemin": "tables/tab_derniere_execution.tex",
+      "octets": 1238,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "1f3b33fbd15a00cf792528c5b2efbaf2fbd914ba79d2d2b964e5ed06629881c5"
+    },
+    {
+      "chemin": "tables/tab_exemples_quantite.tex",
+      "octets": 1024,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "b32ecf1761c389f729d3d9a722ff62df80be22cc898529cea3aa00d4cfdbebe7"
+    },
+    {
+      "chemin": "tables/tab_exemples_style.tex",
+      "octets": 1206,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "c0a6a401b9ca12ec4dcfd731b39d4b7f89b022e5219a7b11d524ff4c4b5cfdc5"
+    },
+    {
+      "chemin": "tables/tab_genre_labels_matched.tex",
+      "octets": 434,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "9936a40fbdbe00b0eaba099f67bfba7f631e7b0417d2dca11eae6f9174cb6978"
+    },
+    {
+      "chemin": "tables/tab_genre_labels_mismatched.tex",
+      "octets": 435,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "fa16a7949d437c3906c6165a6622a45d19404db4ac7be0e49e30d4e8159e9824"
+    },
+    {
+      "chemin": "tables/tab_historique.tex",
+      "octets": 2052,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "c81f71d6f6335c0f6156b9c207b0186b6888ad49b74becf03596fb1cf0d12bab"
+    },
+    {
+      "chemin": "tables/tab_inventaire_figures.tex",
+      "octets": 1439,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "6f26f0c0ca296a2efef6a1d695c327adb8a0e1ca5c4778a2d8a435ee92218708"
+    },
+    {
+      "chemin": "tables/tab_longueurs.tex",
+      "octets": 775,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "60e1fd064628544650211669c959cb502c5fd80a256eec75274a7f86cd4fb06b"
+    },
+    {
+      "chemin": "tables/tab_macro_f1_genre_matched.tex",
+      "octets": 545,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "54904f466c1c58dbe3941d06ae9346ca1f54988a49e56c65d0a5809b1582f50a"
+    },
+    {
+      "chemin": "tables/tab_macro_f1_genre_mismatched.tex",
+      "octets": 546,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "f44bf291f56bcf3415da0f7f61f4999067c2cc2830ffebc8f1d3c6728a32e958"
+    },
+    {
+      "chemin": "tables/tab_manifest.tex",
+      "octets": 5492,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "e07f5604cee3cbd586c22693bf8531b6f53558dd045755ebd29864f92d037e1a"
+    },
+    {
+      "chemin": "tables/tab_metriques_globales.tex",
+      "octets": 455,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "6eea96069893344d3641d01966e8ac7e4ef408d451f200ebf7b03f8318582274"
+    },
+    {
+      "chemin": "tables/tab_par_classe_v1_minimal.tex",
+      "octets": 475,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "55b9b5e119e72b04c62faf5633a20d73d01992fd81aff0f297c1ffc7edcc0e9b"
+    },
+    {
+      "chemin": "tables/tab_par_classe_v2_agressif.tex",
+      "octets": 475,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "f6f5f4bbbceb557bf99c714a4965635112c411cd3700d587dd353da0688f2708"
+    },
+    {
+      "chemin": "tables/tab_pretraitement.tex",
+      "octets": 532,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "2d4bc722f80a632f4b4d91b3339da12dfe49385d0b5c5ce3d8ea293725656635"
+    },
+    {
+      "chemin": "tables/tab_qualite.tex",
+      "octets": 281,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "446edfe6e2588bed33128559c1c8e11f9051cb60ba5f141431c5c6395c6d8333"
+    },
+    {
+      "chemin": "tables/tab_risque_couverture.tex",
+      "octets": 482,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "920a7519feb398ce1defedea2f72a952cbac2da29e639062fe036127a7f11831"
+    },
+    {
+      "chemin": "tables/tab_splits.tex",
+      "octets": 405,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "0e05d7ce3d1da5ffcefc621527d25c0cfd4f27ed28ad85199cf371954f8468fe"
+    },
+    {
+      "chemin": "tables/tab_textes_exemples.tex",
+      "octets": 1933,
+      "modifie_le": "2026-12-07T12:12:16",
+      "sha256": "0c0c581412b612eca27e4d3167cc10ea18116dfd5beb5ec96bfaba5b1a854cbe"
     }
   ]
 }
