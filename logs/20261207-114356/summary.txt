@@ -1,0 +1,9 @@
+Execution 20261207-114356 — 7 etapes executes
+[OK ] 01_exploration.py            99.06 s  -> logs/20261207-114356/01_exploration.log
+[OK ] 02_preprocess.py             15.36 s  -> logs/20261207-114356/02_preprocess.log
+[OK ] 03_compare_variants.py        2.99 s  -> logs/20261207-114356/03_compare_variants.log
+[OK ] 04_figures.py                 3.41 s  -> logs/20261207-114356/04_figures.log
+[OK ] 05_captures.py                0.41 s  -> logs/20261207-114356/05_captures.log
+[OK ] 06_audit.py                   0.93 s  -> logs/20261207-114356/06_audit.log
+[ECHEC] 07_tables.py                  0.11 s  -> logs/20261207-114356/07_tables.log
+Termine en 122.3 s — statut : echec

@@ -1,0 +1,14 @@
+# 05_captures.py — Captures d'ecran des journaux
+# debut : 2026-12-07T12:07:29
+# duree : 0.17 s
+# code de sortie : 0
+
+Captures depuis logs/20261207-120724/
+  [ignore] capture_01_genres_labels.png : section absente du journal
+  [ignore] capture_02_cinq_exemples.png : section absente du journal
+  [ignore] capture_03_pretraitement.png : section absente du journal
+  [ignore] capture_04_avant_apres_exemples.png : section absente du journal
+  [ignore] capture_05_metriques_v1.png : section absente du journal
+  [ignore] capture_06_ecart_et_5_exemples.png : section absente du journal
+  figures\capture_07_figures.png  (15 lignes)
+>> 1 captures ecrites

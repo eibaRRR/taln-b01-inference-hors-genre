@@ -1,0 +1,26 @@
+{
+  "run_id": "20261207-120952",
+  "debut": "2026-12-07T12:09:55",
+  "duree_totale_s": 3.07,
+  "python": "3.11.9",
+  "plateforme": "Windows-10-10.0.26300-SP0",
+  "etapes": [
+    {
+      "etape": "07_tables.py",
+      "description": "Tableaux LaTeX generes depuis les donnees",
+      "code_sortie": 0,
+      "duree_s": 0.17,
+      "journal": "logs/20261207-120952/07_tables.log",
+      "octets_journal": 1050
+    },
+    {
+      "etape": "08_compile_report.py",
+      "description": "Compilation du rapport PDF",
+      "code_sortie": 12,
+      "duree_s": 2.91,
+      "journal": "logs/20261207-120952/08_compile_report.log",
+      "octets_journal": 4740
+    }
+  ],
+  "statut": "echec"
+}

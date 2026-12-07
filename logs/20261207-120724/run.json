@@ -1,0 +1,58 @@
+{
+  "run_id": "20261207-120724",
+  "debut": "2026-12-07T12:07:37",
+  "duree_totale_s": 12.47,
+  "python": "3.11.9",
+  "plateforme": "Windows-10-10.0.26300-SP0",
+  "etapes": [
+    {
+      "etape": "04_figures.py",
+      "description": "Figures du rapport",
+      "code_sortie": 0,
+      "duree_s": 4.57,
+      "journal": "logs/20261207-120724/04_figures.log",
+      "octets_journal": 494
+    },
+    {
+      "etape": "05_captures.py",
+      "description": "Captures d'ecran des journaux",
+      "code_sortie": 0,
+      "duree_s": 0.17,
+      "journal": "logs/20261207-120724/05_captures.log",
+      "octets_journal": 666
+    },
+    {
+      "etape": "06_audit.py",
+      "description": "Manifeste d'audit (avant tableaux)",
+      "code_sortie": 0,
+      "duree_s": 0.84,
+      "journal": "logs/20261207-120724/06_audit.log",
+      "octets_journal": 348
+    },
+    {
+      "etape": "07_tables.py",
+      "description": "Tableaux LaTeX generes depuis les donnees",
+      "code_sortie": 0,
+      "duree_s": 0.13,
+      "journal": "logs/20261207-120724/07_tables.log",
+      "octets_journal": 1024
+    },
+    {
+      "etape": "08_compile_report.py",
+      "description": "Compilation du rapport PDF",
+      "code_sortie": 0,
+      "duree_s": 6.06,
+      "journal": "logs/20261207-120724/08_compile_report.log",
+      "octets_journal": 4495
+    },
+    {
+      "etape": "06_audit.py",
+      "description": "Manifeste d'audit final (couvre tableaux et PDF)",
+      "code_sortie": 0,
+      "duree_s": 0.69,
+      "journal": "logs/20261207-120724/06_audit_final.log",
+      "octets_journal": 362
+    }
+  ],
+  "statut": "succes"
+}

@@ -1,0 +1,15 @@
+# 04_figures.py — Figures du rapport
+# debut : 2026-12-07T11:49:08
+# duree : 4.96 s
+# code de sortie : 0
+
+Génération des figures
+  figures/fig1_labels_par_genre.pdf
+  figures/fig2_longueurs_par_genre.pdf
+  figures/fig3_artefact_longueur_hypothese.pdf
+  figures/fig4_effet_pretraitement.pdf
+  figures/fig5_macro_f1_par_genre.pdf
+  figures/fig6_risque_couverture.pdf
+  figures/fig7_matrices_confusion.pdf
+  figures/fig8_jaccard_par_label.pdf
+>> 8 figures ecrites dans figures/

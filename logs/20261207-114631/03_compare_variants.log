@@ -1,0 +1,78 @@
+# 03_compare_variants.py — Metriques, sonde, risque-couverture
+# debut : 2026-12-07T11:49:03
+# duree : 2.93 s
+# code de sortie : 0
+
+==============================================================================
+SONDE SANS ENTRAINEMENT : negation + recouvrement lexical (Jaccard >= 0.5)
+Bootstrap : 2000 tirages, graine 20261020
+==============================================================================
+
+### v1_minimal
+  validation_matched       n=9815  exactitude=0.434  macro-F1=0.401 [0.391, 0.411]
+      entailment      P=0.664 R=0.172 F1=0.273 support=3479
+      neutral         P=0.357 R=0.863 F1=0.505 support=3123
+      contradiction   P=0.709 R=0.303 F1=0.424 support=3213
+      matrice de confusion [[598, 2731, 150], [179, 2694, 250], [123, 2117, 973]]
+      fiction      n=1973  macro-F1=0.389 [0.366, 0.409]
+      government   n=1945  macro-F1=0.456 [0.432, 0.478]
+      slate        n=1955  macro-F1=0.391 [0.367, 0.413]
+      telephone    n=1966  macro-F1=0.379 [0.358, 0.401]
+      travel       n=1976  macro-F1=0.388 [0.366, 0.411]
+      AURC=0.5416  c=100%->0.566  c=90%->0.562  c=80%->0.548  c=70%->0.536  c=60%->0.538  c=50%->0.537  c=40%->0.536  c=30%->0.529
+      Jaccard par label : entailment=0.291  neutral=0.175  contradiction=0.188
+      contradictions sans negation : 2079 (64.7%)
+  validation_mismatched    n=9832  exactitude=0.459  macro-F1=0.435 [0.424, 0.445]
+      entailment      P=0.680 R=0.203 F1=0.313 support=3463
+      neutral         P=0.366 R=0.851 F1=0.512 support=3129
+      contradiction   P=0.750 R=0.353 F1=0.480 support=3240
+      matrice de confusion [[703, 2640, 120], [204, 2663, 262], [126, 1971, 1143]]
+      facetoface   n=1974  macro-F1=0.447 [0.423, 0.468]
+      letters      n=1977  macro-F1=0.487 [0.463, 0.509]
+      nineeleven   n=1974  macro-F1=0.438 [0.414, 0.461]
+      oup          n=1961  macro-F1=0.419 [0.396, 0.440]
+      verbatim     n=1946  macro-F1=0.369 [0.345, 0.390]
+      AURC=0.5104  c=100%->0.541  c=90%->0.541  c=80%->0.525  c=70%->0.500  c=60%->0.498  c=50%->0.501  c=40%->0.502  c=30%->0.511
+      Jaccard par label : entailment=0.319  neutral=0.185  contradiction=0.199
+      contradictions sans negation : 1954 (60.3%)
+
+### v2_agressif
+  validation_matched       n=9815  exactitude=0.442  macro-F1=0.411 [0.401, 0.421]
+      entailment      P=0.671 R=0.177 F1=0.280 support=3479
+      neutral         P=0.361 R=0.862 F1=0.509 support=3123
+      contradiction   P=0.719 R=0.321 F1=0.444 support=3213
+      matrice de confusion [[616, 2709, 154], [180, 2693, 250], [122, 2060, 1031]]
+      fiction      n=1973  macro-F1=0.398 [0.375, 0.420]
+      government   n=1945  macro-F1=0.471 [0.448, 0.494]
+      slate        n=1955  macro-F1=0.397 [0.375, 0.418]
+      telephone    n=1966  macro-F1=0.394 [0.372, 0.415]
+      travel       n=1976  macro-F1=0.393 [0.370, 0.417]
+      AURC=0.5347  c=100%->0.558  c=90%->0.555  c=80%->0.541  c=70%->0.528  c=60%->0.531  c=50%->0.531  c=40%->0.528  c=30%->0.523
+      Jaccard par label : entailment=0.294  neutral=0.176  contradiction=0.189
+      contradictions sans negation : 2003 (62.3%)
+  validation_mismatched    n=9832  exactitude=0.466  macro-F1=0.444 [0.434, 0.454]
+      entailment      P=0.683 R=0.204 F1=0.314 support=3463
+      neutral         P=0.369 R=0.850 F1=0.515 support=3129
+      contradiction   P=0.761 R=0.376 F1=0.504 support=3240
+      matrice de confusion [[706, 2642, 115], [204, 2658, 267], [123, 1898, 1219]]
+      facetoface   n=1974  macro-F1=0.450 [0.427, 0.474]
+      letters      n=1977  macro-F1=0.499 [0.477, 0.520]
+      nineeleven   n=1974  macro-F1=0.453 [0.431, 0.472]
+      oup          n=1961  macro-F1=0.423 [0.401, 0.446]
+      verbatim     n=1946  macro-F1=0.381 [0.359, 0.403]
+      AURC=0.5004  c=100%->0.534  c=90%->0.533  c=80%->0.516  c=70%->0.490  c=60%->0.489  c=50%->0.491  c=40%->0.491  c=30%->0.498
+      Jaccard par label : entailment=0.319  neutral=0.185  contradiction=0.199
+      contradictions sans negation : 1869 (57.7%)
+
+### Ecart matched -> mismatched (macro-F1)
+  v1_minimal     0.4009 -> 0.4348  (delta +0.0339)
+  v2_agressif    0.4109 -> 0.4442  (delta +0.0333)
+
+### Effet du pretraitement sur les 5 exemples de travail
+  [typique_entailment          ] or=entailment     v1_minimal=neutral(conf=0.79) FAUX v2_agressif=neutral(conf=0.79) FAUX
+  [typique_neutral             ] or=neutral        v1_minimal=neutral(conf=1.00) v2_agressif=neutral(conf=1.00)
+  [typique_contradiction       ] or=contradiction  v1_minimal=neutral(conf=1.00) FAUX v2_agressif=neutral(conf=1.00) FAUX
+  [difficile_piege_lexical     ] or=contradiction  v1_minimal=entailment(conf=1.00) FAUX v2_agressif=entailment(conf=1.00) FAUX
+  [difficile_oral_coreference  ] or=neutral        v1_minimal=neutral(conf=1.00) v2_agressif=neutral(conf=1.00)
+
+>> metrics.json ecrit

@@ -1,0 +1,34 @@
+{
+  "run_id": "20261207-121013",
+  "debut": "2026-12-07T12:10:26",
+  "duree_totale_s": 13.02,
+  "python": "3.11.9",
+  "plateforme": "Windows-10-10.0.26300-SP0",
+  "etapes": [
+    {
+      "etape": "07_tables.py",
+      "description": "Tableaux LaTeX generes depuis les donnees",
+      "code_sortie": 0,
+      "duree_s": 0.12,
+      "journal": "logs/20261207-121013/07_tables.log",
+      "octets_journal": 1050
+    },
+    {
+      "etape": "08_compile_report.py",
+      "description": "Compilation du rapport PDF",
+      "code_sortie": 0,
+      "duree_s": 12.0,
+      "journal": "logs/20261207-121013/08_compile_report.log",
+      "octets_journal": 6357
+    },
+    {
+      "etape": "06_audit.py",
+      "description": "Manifeste d'audit final (couvre tableaux et PDF)",
+      "code_sortie": 0,
+      "duree_s": 0.89,
+      "journal": "logs/20261207-121013/06_audit.log",
+      "octets_journal": 362
+    }
+  ],
+  "statut": "succes"
+}

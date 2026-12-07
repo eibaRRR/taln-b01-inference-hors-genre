@@ -1,0 +1,8 @@
+Execution 20261207-120724 — 6 etapes executes
+[OK ] 04_figures.py                 4.57 s  -> logs/20261207-120724/04_figures.log
+[OK ] 05_captures.py                0.17 s  -> logs/20261207-120724/05_captures.log
+[OK ] 06_audit.py                   0.84 s  -> logs/20261207-120724/06_audit.log
+[OK ] 07_tables.py                  0.13 s  -> logs/20261207-120724/07_tables.log
+[OK ] 08_compile_report.py          6.06 s  -> logs/20261207-120724/08_compile_report.log
+[OK ] 06_audit.py                   0.69 s  -> logs/20261207-120724/06_audit_final.log
+Termine en 12.5 s — statut : succes

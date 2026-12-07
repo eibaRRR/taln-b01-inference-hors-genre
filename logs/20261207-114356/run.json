@@ -1,0 +1,66 @@
+{
+  "run_id": "20261207-114356",
+  "debut": "2026-12-07T11:45:59",
+  "duree_totale_s": 122.29,
+  "python": "3.11.9",
+  "plateforme": "Windows-10-10.0.26300-SP0",
+  "etapes": [
+    {
+      "etape": "01_exploration.py",
+      "description": "Exploration du corpus, 5 exemples",
+      "code_sortie": 0,
+      "duree_s": 99.06,
+      "journal": "logs/20261207-114356/01_exploration.log",
+      "octets_journal": 7771
+    },
+    {
+      "etape": "02_preprocess.py",
+      "description": "Pretraitement V1/V2, avant/apres",
+      "code_sortie": 0,
+      "duree_s": 15.36,
+      "journal": "logs/20261207-114356/02_preprocess.log",
+      "octets_journal": 9392
+    },
+    {
+      "etape": "03_compare_variants.py",
+      "description": "Metriques, sonde, risque-couverture",
+      "code_sortie": 0,
+      "duree_s": 2.99,
+      "journal": "logs/20261207-114356/03_compare_variants.log",
+      "octets_journal": 4906
+    },
+    {
+      "etape": "04_figures.py",
+      "description": "Figures du rapport",
+      "code_sortie": 0,
+      "duree_s": 3.41,
+      "journal": "logs/20261207-114356/04_figures.log",
+      "octets_journal": 494
+    },
+    {
+      "etape": "05_captures.py",
+      "description": "Captures d'ecran des journaux",
+      "code_sortie": 0,
+      "duree_s": 0.41,
+      "journal": "logs/20261207-114356/05_captures.log",
+      "octets_journal": 564
+    },
+    {
+      "etape": "06_audit.py",
+      "description": "Manifeste d'audit, empreinte",
+      "code_sortie": 0,
+      "duree_s": 0.93,
+      "journal": "logs/20261207-114356/06_audit.log",
+      "octets_journal": 341
+    },
+    {
+      "etape": "07_tables.py",
+      "description": "Tableaux LaTeX generes depuis les donnees",
+      "code_sortie": 1,
+      "duree_s": 0.11,
+      "journal": "logs/20261207-114356/07_tables.log",
+      "octets_journal": 1437
+    }
+  ],
+  "statut": "echec"
+}

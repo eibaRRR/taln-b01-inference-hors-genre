@@ -1,0 +1,8 @@
+{"etape": "01_exploration.py", "description": "Exploration du corpus, 5 exemples", "code_sortie": 0, "duree_s": 118.52, "journal": "logs/20261207-114631/01_exploration.log", "octets_journal": 7772}
+{"etape": "02_preprocess.py", "description": "Pretraitement V1/V2, avant/apres", "code_sortie": 0, "duree_s": 29.82, "journal": "logs/20261207-114631/02_preprocess.log", "octets_journal": 9392}
+{"etape": "03_compare_variants.py", "description": "Metriques, sonde, risque-couverture", "code_sortie": 0, "duree_s": 2.93, "journal": "logs/20261207-114631/03_compare_variants.log", "octets_journal": 4906}
+{"etape": "04_figures.py", "description": "Figures du rapport", "code_sortie": 0, "duree_s": 4.96, "journal": "logs/20261207-114631/04_figures.log", "octets_journal": 494}
+{"etape": "05_captures.py", "description": "Captures d'ecran des journaux", "code_sortie": 0, "duree_s": 0.4, "journal": "logs/20261207-114631/05_captures.log", "octets_journal": 564}
+{"etape": "06_audit.py", "description": "Manifeste d'audit (avant tableaux)", "code_sortie": 0, "duree_s": 1.23, "journal": "logs/20261207-114631/06_audit.log", "octets_journal": 347}
+{"etape": "07_tables.py", "description": "Tableaux LaTeX generes depuis les donnees", "code_sortie": 0, "duree_s": 0.13, "journal": "logs/20261207-114631/07_tables.log", "octets_journal": 1024}
+{"etape": "06_audit.py", "description": "Manifeste d'audit final (couvre les tableaux)", "code_sortie": 0, "duree_s": 0.6, "journal": "logs/20261207-114631/06_audit.log", "octets_journal": 358}
