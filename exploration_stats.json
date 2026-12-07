@@ -1,0 +1,702 @@
+{
+  "dataset": "nyu-mll/multi_nli",
+  "licence_indiquee": "cc-by-3.0 (a verifier sur la page source)",
+  "colonnes": [
+    "promptID",
+    "pairID",
+    "premise",
+    "premise_binary_parse",
+    "premise_parse",
+    "hypothesis",
+    "hypothesis_binary_parse",
+    "hypothesis_parse",
+    "genre",
+    "label"
+  ],
+  "splits": {
+    "train": {
+      "n": 392702,
+      "genres": {
+        "government": 77350,
+        "telephone": 83348,
+        "fiction": 77348,
+        "travel": 77350,
+        "slate": 77306
+      },
+      "labels": {
+        "neutral": 130900,
+        "entailment": 130899,
+        "contradiction": 130903
+      },
+      "labels_non_annotes": 0,
+      "croisement_genre_label": {
+        "fiction": {
+          "entailment": 25784,
+          "contradiction": 25782,
+          "neutral": 25782
+        },
+        "government": {
+          "neutral": 25784,
+          "contradiction": 25783,
+          "entailment": 25783
+        },
+        "slate": {
+          "entailment": 25768,
+          "contradiction": 25770,
+          "neutral": 25768
+        },
+        "telephone": {
+          "entailment": 27782,
+          "neutral": 27783,
+          "contradiction": 27783
+        },
+        "travel": {
+          "neutral": 25783,
+          "contradiction": 25785,
+          "entailment": 25782
+        }
+      },
+      "longueurs_globales": {
+        "premise": {
+          "n": 392702,
+          "moyenne": 19.81,
+          "ecart_type": 14.3,
+          "min": 1,
+          "q1": 10,
+          "mediane": 17.0,
+          "q3": 26,
+          "max": 382
+        },
+        "hypothesis": {
+          "n": 392702,
+          "moyenne": 9.97,
+          "ecart_type": 4.25,
+          "min": 1,
+          "q1": 7,
+          "mediane": 9.0,
+          "q3": 12,
+          "max": 69
+        }
+      },
+      "longueurs_par_genre": {
+        "fiction": {
+          "n": 77348,
+          "premise": {
+            "n": 77348,
+            "moyenne": 11.9,
+            "ecart_type": 8.3,
+            "min": 1,
+            "q1": 6,
+            "mediane": 10.0,
+            "q3": 16,
+            "max": 104
+          },
+          "hypothesis": {
+            "n": 77348,
+            "moyenne": 8.42,
+            "ecart_type": 3.73,
+            "min": 1,
+            "q1": 6,
+            "mediane": 8.0,
+            "q3": 10,
+            "max": 52
+          },
+          "ratio_hyp_prem": 0.707
+        },
+        "government": {
+          "n": 77350,
+          "premise": {
+            "n": 77350,
+            "moyenne": 21.84,
+            "ecart_type": 11.77,
+            "min": 1,
+            "q1": 13,
+            "mediane": 20.0,
+            "q3": 28,
+            "max": 177
+          },
+          "hypothesis": {
+            "n": 77350,
+            "moyenne": 10.97,
+            "ecart_type": 4.4,
+            "min": 1,
+            "q1": 8,
+            "mediane": 10.0,
+            "q3": 13,
+            "max": 51
+          },
+          "ratio_hyp_prem": 0.503
+        },
+        "slate": {
+          "n": 77306,
+          "premise": {
+            "n": 77306,
+            "moyenne": 18.47,
+            "ecart_type": 11.4,
+            "min": 1,
+            "q1": 10,
+            "mediane": 16.0,
+            "q3": 24,
+            "max": 114
+          },
+          "hypothesis": {
+            "n": 77306,
+            "moyenne": 10.14,
+            "ecart_type": 4.35,
+            "min": 1,
+            "q1": 7,
+            "mediane": 9.0,
+            "q3": 12,
+            "max": 61
+          },
+          "ratio_hyp_prem": 0.549
+        },
+        "telephone": {
+          "n": 83348,
+          "premise": {
+            "n": 83348,
+            "moyenne": 24.66,
+            "ecart_type": 21.68,
+            "min": 1,
+            "q1": 10,
+            "mediane": 19.0,
+            "q3": 33,
+            "max": 382
+          },
+          "hypothesis": {
+            "n": 83348,
+            "moyenne": 9.52,
+            "ecart_type": 4.24,
+            "min": 1,
+            "q1": 7,
+            "mediane": 9.0,
+            "q3": 12,
+            "max": 58
+          },
+          "ratio_hyp_prem": 0.386
+        },
+        "travel": {
+          "n": 77350,
+          "premise": {
+            "n": 77350,
+            "moyenne": 21.81,
+            "ecart_type": 9.84,
+            "min": 1,
+            "q1": 15,
+            "mediane": 21.0,
+            "q3": 28,
+            "max": 100
+          },
+          "hypothesis": {
+            "n": 77350,
+            "moyenne": 10.85,
+            "ecart_type": 3.95,
+            "min": 1,
+            "q1": 8,
+            "mediane": 10.0,
+            "q3": 13,
+            "max": 69
+          },
+          "ratio_hyp_prem": 0.497
+        }
+      },
+      "longueur_hypothese_par_label": {
+        "entailment": {
+          "n": 130899,
+          "moyenne": 9.87,
+          "ecart_type": 4.43,
+          "min": 1,
+          "q1": 7,
+          "mediane": 9,
+          "q3": 12,
+          "max": 61
+        },
+        "neutral": {
+          "n": 130900,
+          "moyenne": 10.71,
+          "ecart_type": 4.29,
+          "min": 1,
+          "q1": 8,
+          "mediane": 10.0,
+          "q3": 13,
+          "max": 69
+        },
+        "contradiction": {
+          "n": 130903,
+          "moyenne": 9.34,
+          "ecart_type": 3.88,
+          "min": 1,
+          "q1": 7,
+          "mediane": 9,
+          "q3": 11,
+          "max": 47
+        }
+      },
+      "qualite": {
+        "premise_vide": 0,
+        "hypothese_vide": 0,
+        "doublons_premise_hypothese": 125,
+        "trait_union_conditionnel": 1248,
+        "mojibake_probable": 1753,
+        "point_sans_espace": 255846,
+        "caracteres_non_ascii": 3062
+      }
+    },
+    "validation_matched": {
+      "n": 9815,
+      "genres": {
+        "slate": 1955,
+        "government": 1945,
+        "telephone": 1966,
+        "travel": 1976,
+        "fiction": 1973
+      },
+      "labels": {
+        "neutral": 3123,
+        "contradiction": 3213,
+        "entailment": 3479
+      },
+      "labels_non_annotes": 0,
+      "croisement_genre_label": {
+        "fiction": {
+          "entailment": 695,
+          "contradiction": 649,
+          "neutral": 629
+        },
+        "government": {
+          "contradiction": 635,
+          "neutral": 600,
+          "entailment": 710
+        },
+        "slate": {
+          "neutral": 651,
+          "contradiction": 621,
+          "entailment": 683
+        },
+        "telephone": {
+          "entailment": 694,
+          "contradiction": 653,
+          "neutral": 619
+        },
+        "travel": {
+          "neutral": 624,
+          "contradiction": 655,
+          "entailment": 697
+        }
+      },
+      "longueurs_globales": {
+        "premise": {
+          "n": 9815,
+          "moyenne": 19.27,
+          "ecart_type": 14.22,
+          "min": 1,
+          "q1": 10,
+          "mediane": 16,
+          "q3": 26,
+          "max": 196
+        },
+        "hypothesis": {
+          "n": 9815,
+          "moyenne": 9.92,
+          "ecart_type": 4.27,
+          "min": 1,
+          "q1": 7,
+          "mediane": 9,
+          "q3": 12,
+          "max": 46
+        }
+      },
+      "longueurs_par_genre": {
+        "fiction": {
+          "n": 1973,
+          "premise": {
+            "n": 1973,
+            "moyenne": 11.46,
+            "ecart_type": 7.84,
+            "min": 1,
+            "q1": 6,
+            "mediane": 9,
+            "q3": 15,
+            "max": 47
+          },
+          "hypothesis": {
+            "n": 1973,
+            "moyenne": 8.4,
+            "ecart_type": 4.0,
+            "min": 1,
+            "q1": 6,
+            "mediane": 8,
+            "q3": 10,
+            "max": 43
+          },
+          "ratio_hyp_prem": 0.733
+        },
+        "government": {
+          "n": 1945,
+          "premise": {
+            "n": 1945,
+            "moyenne": 21.34,
+            "ecart_type": 12.03,
+            "min": 1,
+            "q1": 13,
+            "mediane": 20,
+            "q3": 28,
+            "max": 104
+          },
+          "hypothesis": {
+            "n": 1945,
+            "moyenne": 10.91,
+            "ecart_type": 4.44,
+            "min": 1,
+            "q1": 8,
+            "mediane": 10,
+            "q3": 13,
+            "max": 46
+          },
+          "ratio_hyp_prem": 0.511
+        },
+        "slate": {
+          "n": 1955,
+          "premise": {
+            "n": 1955,
+            "moyenne": 18.94,
+            "ecart_type": 12.21,
+            "min": 1,
+            "q1": 10,
+            "mediane": 16,
+            "q3": 26,
+            "max": 96
+          },
+          "hypothesis": {
+            "n": 1955,
+            "moyenne": 10.06,
+            "ecart_type": 4.19,
+            "min": 1,
+            "q1": 7,
+            "mediane": 10,
+            "q3": 12,
+            "max": 42
+          },
+          "ratio_hyp_prem": 0.531
+        },
+        "telephone": {
+          "n": 1966,
+          "premise": {
+            "n": 1966,
+            "moyenne": 23.33,
+            "ecart_type": 21.28,
+            "min": 2,
+            "q1": 9,
+            "mediane": 17.0,
+            "q3": 31,
+            "max": 196
+          },
+          "hypothesis": {
+            "n": 1966,
+            "moyenne": 9.52,
+            "ecart_type": 4.23,
+            "min": 1,
+            "q1": 7,
+            "mediane": 9.0,
+            "q3": 12,
+            "max": 37
+          },
+          "ratio_hyp_prem": 0.408
+        },
+        "travel": {
+          "n": 1976,
+          "premise": {
+            "n": 1976,
+            "moyenne": 21.3,
+            "ecart_type": 10.79,
+            "min": 1,
+            "q1": 14,
+            "mediane": 20.0,
+            "q3": 27,
+            "max": 79
+          },
+          "hypothesis": {
+            "n": 1976,
+            "moyenne": 10.72,
+            "ecart_type": 4.01,
+            "min": 1,
+            "q1": 8,
+            "mediane": 10.0,
+            "q3": 13,
+            "max": 35
+          },
+          "ratio_hyp_prem": 0.503
+        }
+      },
+      "longueur_hypothese_par_label": {
+        "entailment": {
+          "n": 3479,
+          "moyenne": 9.9,
+          "ecart_type": 4.45,
+          "min": 1,
+          "q1": 7,
+          "mediane": 9,
+          "q3": 12,
+          "max": 46
+        },
+        "neutral": {
+          "n": 3123,
+          "moyenne": 10.53,
+          "ecart_type": 4.33,
+          "min": 2,
+          "q1": 8,
+          "mediane": 10,
+          "q3": 13,
+          "max": 43
+        },
+        "contradiction": {
+          "n": 3213,
+          "moyenne": 9.34,
+          "ecart_type": 3.92,
+          "min": 1,
+          "q1": 7,
+          "mediane": 9,
+          "q3": 12,
+          "max": 30
+        }
+      },
+      "qualite": {
+        "premise_vide": 0,
+        "hypothese_vide": 0,
+        "doublons_premise_hypothese": 0,
+        "trait_union_conditionnel": 45,
+        "mojibake_probable": 56,
+        "point_sans_espace": 6337,
+        "caracteres_non_ascii": 90
+      }
+    },
+    "validation_mismatched": {
+      "n": 9832,
+      "genres": {
+        "letters": 1977,
+        "verbatim": 1946,
+        "facetoface": 1974,
+        "oup": 1961,
+        "nineeleven": 1974
+      },
+      "labels": {
+        "contradiction": 3240,
+        "entailment": 3463,
+        "neutral": 3129
+      },
+      "labels_non_annotes": 0,
+      "croisement_genre_label": {
+        "facetoface": {
+          "entailment": 679,
+          "neutral": 638,
+          "contradiction": 657
+        },
+        "letters": {
+          "contradiction": 652,
+          "neutral": 585,
+          "entailment": 740
+        },
+        "nineeleven": {
+          "neutral": 623,
+          "contradiction": 652,
+          "entailment": 699
+        },
+        "oup": {
+          "contradiction": 633,
+          "entailment": 687,
+          "neutral": 641
+        },
+        "verbatim": {
+          "contradiction": 646,
+          "entailment": 658,
+          "neutral": 642
+        }
+      },
+      "longueurs_globales": {
+        "premise": {
+          "n": 9832,
+          "moyenne": 19.64,
+          "ecart_type": 12.99,
+          "min": 2,
+          "q1": 11,
+          "mediane": 17.0,
+          "q3": 26,
+          "max": 129
+        },
+        "hypothesis": {
+          "n": 9832,
+          "moyenne": 10.83,
+          "ecart_type": 4.54,
+          "min": 1,
+          "q1": 8,
+          "mediane": 10.0,
+          "q3": 13,
+          "max": 53
+        }
+      },
+      "longueurs_par_genre": {
+        "facetoface": {
+          "n": 1974,
+          "premise": {
+            "n": 1974,
+            "moyenne": 14.8,
+            "ecart_type": 12.7,
+            "min": 2,
+            "q1": 7,
+            "mediane": 11.0,
+            "q3": 20,
+            "max": 118
+          },
+          "hypothesis": {
+            "n": 1974,
+            "moyenne": 9.07,
+            "ecart_type": 4.4,
+            "min": 1,
+            "q1": 6,
+            "mediane": 8.0,
+            "q3": 11,
+            "max": 51
+          },
+          "ratio_hyp_prem": 0.613
+        },
+        "letters": {
+          "n": 1977,
+          "premise": {
+            "n": 1977,
+            "moyenne": 17.83,
+            "ecart_type": 9.71,
+            "min": 2,
+            "q1": 11,
+            "mediane": 17,
+            "q3": 23,
+            "max": 83
+          },
+          "hypothesis": {
+            "n": 1977,
+            "moyenne": 11.42,
+            "ecart_type": 4.4,
+            "min": 3,
+            "q1": 8,
+            "mediane": 11,
+            "q3": 14,
+            "max": 53
+          },
+          "ratio_hyp_prem": 0.64
+        },
+        "nineeleven": {
+          "n": 1974,
+          "premise": {
+            "n": 1974,
+            "moyenne": 18.37,
+            "ecart_type": 8.96,
+            "min": 2,
+            "q1": 11,
+            "mediane": 17.0,
+            "q3": 24,
+            "max": 48
+          },
+          "hypothesis": {
+            "n": 1974,
+            "moyenne": 11.24,
+            "ecart_type": 4.69,
+            "min": 2,
+            "q1": 8,
+            "mediane": 10.0,
+            "q3": 13,
+            "max": 44
+          },
+          "ratio_hyp_prem": 0.612
+        },
+        "oup": {
+          "n": 1961,
+          "premise": {
+            "n": 1961,
+            "moyenne": 22.57,
+            "ecart_type": 11.12,
+            "min": 2,
+            "q1": 15,
+            "mediane": 21,
+            "q3": 29,
+            "max": 73
+          },
+          "hypothesis": {
+            "n": 1961,
+            "moyenne": 12.01,
+            "ecart_type": 4.24,
+            "min": 2,
+            "q1": 9,
+            "mediane": 12,
+            "q3": 14,
+            "max": 32
+          },
+          "ratio_hyp_prem": 0.532
+        },
+        "verbatim": {
+          "n": 1946,
+          "premise": {
+            "n": 1946,
+            "moyenne": 24.73,
+            "ecart_type": 17.98,
+            "min": 2,
+            "q1": 12,
+            "mediane": 20.0,
+            "q3": 33,
+            "max": 129
+          },
+          "hypothesis": {
+            "n": 1946,
+            "moyenne": 10.39,
+            "ecart_type": 4.36,
+            "min": 1,
+            "q1": 8,
+            "mediane": 10.0,
+            "q3": 13,
+            "max": 52
+          },
+          "ratio_hyp_prem": 0.42
+        }
+      },
+      "longueur_hypothese_par_label": {
+        "entailment": {
+          "n": 3463,
+          "moyenne": 11.01,
+          "ecart_type": 4.9,
+          "min": 1,
+          "q1": 8,
+          "mediane": 10,
+          "q3": 13,
+          "max": 52
+        },
+        "neutral": {
+          "n": 3129,
+          "moyenne": 11.33,
+          "ecart_type": 4.55,
+          "min": 2,
+          "q1": 8,
+          "mediane": 11,
+          "q3": 13,
+          "max": 53
+        },
+        "contradiction": {
+          "n": 3240,
+          "moyenne": 10.14,
+          "ecart_type": 4.01,
+          "min": 1,
+          "q1": 7,
+          "mediane": 10.0,
+          "q3": 12,
+          "max": 36
+        }
+      },
+      "qualite": {
+        "premise_vide": 0,
+        "hypothese_vide": 0,
+        "doublons_premise_hypothese": 2,
+        "trait_union_conditionnel": 0,
+        "mojibake_probable": 28,
+        "point_sans_espace": 8544,
+        "caracteres_non_ascii": 13
+      }
+    }
+  }
+}

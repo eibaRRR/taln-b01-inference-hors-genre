@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "typique_entailment",
+    "pairID": "522e",
+    "genre": "travel",
+    "label": 0,
+    "label_name": "entailment",
+    "premise": "All of the islands are now officially and proudly part of France, not colonies as they were for some three centuries.",
+    "hypothesis": "The islands are part of France now instead of just colonies.",
+    "premise_mots": 21,
+    "hypothesis_mots": 11,
+    "jaccard_mots_contenu": 0.357
+  },
+  {
+    "tag": "typique_neutral",
+    "pairID": "117487n",
+    "genre": "slate",
+    "label": 1,
+    "label_name": "neutral",
+    "premise": "3)  Dare you rise to the occasion, like Raskolnikov, and reject the petty rules that govern lesser men?",
+    "hypothesis": "Would you rise up and defeaat all evil lords in the town?",
+    "premise_mots": 18,
+    "hypothesis_mots": 12,
+    "jaccard_mots_contenu": 0.056
+  },
+  {
+    "tag": "typique_contradiction",
+    "pairID": "9616c",
+    "genre": "travel",
+    "label": 2,
+    "label_name": "contradiction",
+    "premise": "The most important directions are simply up and up leads eventually to the cathedral and fortress commanding the hilltop, and down inevitably leads to one of three gates through the wall to the new town.",
+    "hypothesis": "Go downwards to one of the gates, all of which will lead you into the cathedral.",
+    "premise_mots": 35,
+    "hypothesis_mots": 16,
+    "jaccard_mots_contenu": 0.115
+  },
+  {
+    "tag": "difficile_piege_lexical",
+    "pairID": "142643c",
+    "genre": "government",
+    "label": 2,
+    "label_name": "contradiction",
+    "premise": "The standard technology assumptions of scenario A were used by EIA in the development of the AEO2001 reference case projections.",
+    "hypothesis": "EIA used the standard technology assumptions to eliminate the AEO2001 reference case projections.",
+    "premise_mots": 20,
+    "hypothesis_mots": 13,
+    "jaccard_mots_contenu": 0.75
+  },
+  {
+    "tag": "difficile_oral_coreference",
+    "pairID": "50830c",
+    "genre": "telephone",
+    "label": 1,
+    "label_name": "neutral",
+    "premise": "um-hum um-hum yeah well uh i can see you know it's it's it's it's kind of funny because we it seems like we loan money you know we money with strings attached and if the government changes and the country that we loan the money to um i can see why the might have a different attitude towards paying it back it's a lot us that  you know we don't really loan money to to countries we loan money to governments and it's the",
+    "hypothesis": "We don't loan a lot of money.",
+    "premise_mots": 84,
+    "hypothesis_mots": 7,
+    "jaccard_mots_contenu": 0.129
+  }
+]

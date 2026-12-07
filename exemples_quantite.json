@@ -1,0 +1,26 @@
+[
+  {
+    "pairID": "98066c",
+    "genre": "government",
+    "label": 2,
+    "label_name": "contradiction",
+    "premise": "The results of the sheepshead minnow, Cyprinodon variegatus, inland silverside, Menidia beryllina, or mysid, Mysidopsis bahia, tests are acceptable if survival in the controls is 80 percent or greater.",
+    "hypothesis": "Tests are only acceptable when survival rates during controls come to at least 70 percent."
+  },
+  {
+    "pairID": "2073c",
+    "genre": "government",
+    "label": 2,
+    "label_name": "contradiction",
+    "premise": "By then, the program had added Carroll and Grayson counties and the city of Galax and had five attorneys.",
+    "hypothesis": "The program had only one single attorney."
+  },
+  {
+    "pairID": "78013c",
+    "genre": "telephone",
+    "label": 2,
+    "label_name": "contradiction",
+    "premise": "yeah i i think my favorite restaurant is always been the one closest  you know the closest as long as it's it meets the minimum criteria you know of good food",
+    "hypothesis": "My favorite restaurants are always at least a hundred miles away from my house. "
+  }
+]
