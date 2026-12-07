@@ -299,13 +299,17 @@ def main():
     # ------------------------------------------------------ inventaire figures
     fm = json.load(open("figures/figures_manifest.json", encoding="utf-8"))
     cm = json.load(open("figures/captures_manifest.json", encoding="utf-8"))
-    rows = [f"{pathcell(f['fichier'])} & {esc(f['titre'])} & "
+    def base(p):
+        return os.path.basename(str(p).replace("\\", "/"))
+    rows = [f"\\texttt{{{esc(base(f['fichier']))}}} & {esc(f['titre'])} & "
             f"{pathcell(', '.join(f['sources']))} \\\\" for f in fm]
-    rows += [f"{pathcell(c['fichier'])} & {esc(c['titre'])} & "
+    rows += [f"\\texttt{{{esc(base(c['fichier']))}}} & {esc(c['titre'])} & "
              f"{pathcell(c['source'])} \\\\" for c in cm["captures"]]
     write("tab_inventaire_figures.tex",
-          "{\\footnotesize\\begin{tabular}{p{4.7cm}p{5.7cm}p{4.6cm}}\n\\toprule\n"
-          "Fichier & R\\^ole & Source des donn\\'ees \\\\\n\\midrule\n"
+          "{\\scriptsize\\begin{tabular}{>{\\raggedright\\arraybackslash}p{5.6cm}"
+          ">{\\raggedright\\arraybackslash}p{4.8cm}"
+          ">{\\raggedright\\arraybackslash}p{4.4cm}}\n\\toprule\n"
+          "Fichier (dans \\texttt{figures/}) & R\\^ole & Source des donn\\'ees \\\\\n\\midrule\n"
           + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}}\n")
 
     # -------------------------------------------------------------- audit

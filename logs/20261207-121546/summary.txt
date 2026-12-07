@@ -1,0 +1,5 @@
+Execution 20261207-121546 : 3 etapes executees
+[OK ] 07_tables.py                  0.07 s  -> logs/20261207-121546/07_tables.log
+[OK ] 08_compile_report.py          3.22 s  -> logs/20261207-121546/08_compile_report.log
+[OK ] 06_audit.py                   0.62 s  -> logs/20261207-121546/06_audit.log
+Termine en 3.9 s - statut : succes
