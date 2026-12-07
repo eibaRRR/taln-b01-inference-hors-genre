@@ -1,0 +1,38 @@
+[
+  {
+    "id": "STYLE-01",
+    "relation": "entailment",
+    "style_source": "MultiNLI / government (registre administratif)",
+    "premise": "The agency shall submit an annual report to the Congress no later than March 31 of each year.",
+    "hypothesis": "Un rapport annuel doit être remis au Congrès avant le 31 mars de chaque année.",
+    "variante_style": "The agency has to send Congress a yearly report by the end of March, every year.",
+    "note": "Changement de registre (administratif -> familier) + traduction FR/EN de l'hypothese : la relation reste une entailment."
+  },
+  {
+    "id": "STYLE-02",
+    "relation": "contradiction",
+    "style_source": "MultiNLI / telephone (registre oral)",
+    "premise": "yeah i mean i i never actually read the whole thing you know i just skimmed it",
+    "hypothesis": "The speaker read the entire document carefully.",
+    "variante_style": "I did not read the document in full; I only skimmed it.",
+    "note": "Oral dysfluent -> ecrit standard : la negation et la quantite ('whole') portent la contradiction, le style ne la change pas."
+  },
+  {
+    "id": "STYLE-03",
+    "relation": "neutral",
+    "style_source": "MultiNLI / slate (registre journalistique)",
+    "premise": "The film was released in 1994 and went on to win three Academy Awards.",
+    "hypothesis": "The film was directed by Steven Spielberg.",
+    "variante_style": "Sorti en 1994, le film a decroche trois Oscars.",
+    "note": "Meme relation (neutral) malgre la reecriture ; l'hypothese ajoute une information absente de la premisse."
+  },
+  {
+    "id": "STYLE-04",
+    "relation": "entailment",
+    "style_source": "MultiNLI / travel (registre guide touristique)",
+    "premise": "The museum is closed on Mondays, but the garden behind it stays open until dusk.",
+    "hypothesis": "On Monday, visitors can still walk in the garden.",
+    "variante_style": "Closed Mondays? The garden out back is open till sunset, so Monday is fine for a stroll.",
+    "note": "Question rhethorique + registre oral : entailment conservee. Sert de contre-exemple a une regle basee sur le recouvrement lexical (tres faible ici)."
+  }
+]

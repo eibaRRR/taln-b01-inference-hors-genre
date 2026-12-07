@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pipeline B01 — Inférence hors genre (MultiNLI)</title>
+<style>
+  :root { --line: var(--border, #4444); }
+  body { font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground, #eee); margin: 0; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  h1 { font-size: 1.05rem; margin: 0 0 4px; }
+  .sub { color: var(--muted-foreground, #999); font-size: .82rem; margin-bottom: 14px; }
+  .step { border: 1px solid var(--line); border-radius: var(--radius, 8px);
+          padding: 10px 12px; background: var(--card, transparent); }
+  .step h2 { font-size: .88rem; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
+  .num { font-family: var(--font-mono, monospace); font-size: .75rem; color: var(--muted-foreground, #999); }
+  .step p { margin: 0; font-size: .8rem; color: var(--muted-foreground, #aaa); line-height: 1.45; }
+  .tag { margin-left: auto; font-size: .68rem; padding: 2px 7px; border-radius: 99px;
+         border: 1px solid var(--line); white-space: nowrap; }
+  .today { color: var(--accent, #7aa2f7); border-color: currentColor; }
+  .later { color: var(--muted-foreground, #999); }
+  .arrow { text-align: center; color: var(--muted-foreground, #999); font-size: .8rem; line-height: 1; padding: 3px 0; }
+  .gate { border-left: 2px solid var(--warning, #d19a66); padding-left: 8px; margin-top: 7px;
+          font-size: .74rem; color: var(--muted-foreground, #aaa); }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: .76rem; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted-foreground, #999); font-weight: 600; }
+  td.n { font-family: var(--font-mono, monospace); text-align: right; }
+  .cap { font-size: .78rem; color: var(--muted-foreground, #999); margin: 14px 0 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pipeline — analyse d'inférence hors genre (MultiNLI)</h1>
+  <div class="sub">B01 · Groupe 2 — séance 1 : étapes 1 à 3 exécutées, 4 à 7 cadrées</div>
+
+  <div class="step">
+    <h2><span class="num">01</span> Acquisition <span class="tag today">fait</span></h2>
+    <p>Source brute (HF) ou texte de l'éditeur → enregistrement brut. Fichier, version, date, licence consignés.</p>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="step">
+    <h2><span class="num">02</span> Contrôles de qualité <span class="tag today">fait</span></h2>
+    <p>Vide ? doublons ? tronqué ? mojibake ? trait d'union conditionnel ? → rapport d'anomalies, correction seulement si justifiée.</p>
+    <div class="gate">Signalés, non corrigés : 45 traits d'union conditionnels, 84 lignes mojibake, 22 points collés.</div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="step">
+    <h2><span class="num">03</span> Prétraitement <span class="tag today">fait</span></h2>
+    <p><b>V1 minimal (retenu)</b> : espaces, apostrophes typographiques, tirets, caractères invisibles.<br>
+       <b>V2 agressif (testé)</b> : + minuscules, ponctuation, dysfluences, nombres → chiffres.</p>
+    <div class="gate">Garde-fou V1 : 0 mot créé, 0 quantité déformée, 0 négation perdue. V2 déforme 1 242 / 1 362 lignes de quantités et crée des mots sur 537 / 821 lignes.</div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="step">
+    <h2><span class="num">04</span> Inférence <span class="tag later">séances suivantes</span></h2>
+    <p>Deux approches à comparer : modèle NLI préentraîné zéro-shot vs approche de référence sans modèle.</p>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="step">
+    <h2><span class="num">05</span> Incertitude et rejet <span class="tag later">à faire</span></h2>
+    <p>Score de confiance → seuil de rejet → courbe risque-couverture. Seuil fixé sur dev, jamais sur le test.</p>
+    <div class="gate">Obstacle actuel : la sonde d'aujourd'hui se trompe avec une confiance de 1.00 → score calibré indispensable.</div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="step">
+    <h2><span class="num">06</span> Évaluation <span class="tag later">à faire</span></h2>
+    <p>Macro-F1 par genre × {matched, mismatched}, écart de domaine, risque-couverture, tests de robustesse (style, quantités).</p>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="step">
+    <h2><span class="num">07</span> Sortie éditoriale <span class="tag later">à faire</span></h2>
+    <p>Étiquette + justification (segments porteurs) + incertitude + signalement de genre et d'anomalie de source.</p>
+  </div>
+
+  <div class="cap">Effet mesuré du prétraitement (splits de validation)</div>
+  <table>
+    <thead><tr><th>Mesure</th><th>V1 matched</th><th>V2 matched</th><th>V1 mism.</th><th>V2 mism.</th></tr></thead>
+    <tbody>
+      <tr><td>Lignes modifiées</td><td class="n">21,3 %</td><td class="n">99,8 %</td><td class="n">23,9 %</td><td class="n">100 %</td></tr>
+      <tr><td>Mots</td><td class="n">+0</td><td class="n">−1 685</td><td class="n">+0</td><td class="n">+452</td></tr>
+      <tr><td>Vocabulaire</td><td class="n">−6</td><td class="n">−30 %</td><td class="n">0</td><td class="n">−33 %</td></tr>
+      <tr><td>Quantités déformées</td><td class="n">0</td><td class="n">1 242</td><td class="n">0</td><td class="n">1 362</td></tr>
+      <tr><td>Mots qui augmentent</td><td class="n">0</td><td class="n">537</td><td class="n">0</td><td class="n">821</td></tr>
+      <tr><td>Macro-F1 (sonde)</td><td class="n">0,401</td><td class="n">0,411</td><td class="n">0,435</td><td class="n">0,444</td></tr>
+    </tbody>
+  </table>
+  <div class="cap">Macro-F1 par genre (sonde sans entraînement, V1) — l'écart entre genres dépasse l'écart de domaine</div>
+  <table>
+    <thead><tr><th>Matched</th><th>F1</th><th>Mismatched</th><th>F1</th></tr></thead>
+    <tbody>
+      <tr><td>government</td><td class="n">0,456</td><td>letters</td><td class="n">0,487</td></tr>
+      <tr><td>slate</td><td class="n">0,391</td><td>facetoface</td><td class="n">0,447</td></tr>
+      <tr><td>travel</td><td class="n">0,388</td><td>nineeleven</td><td class="n">0,438</td></tr>
+      <tr><td>fiction</td><td class="n">0,388</td><td>oup</td><td class="n">0,419</td></tr>
+      <tr><td>telephone</td><td class="n">0,379</td><td>verbatim</td><td class="n">0,369</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
