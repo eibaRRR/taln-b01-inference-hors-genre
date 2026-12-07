@@ -1,0 +1,130 @@
+# 02_preprocess.py — Pretraitement V1/V2, avant/apres
+# debut : 2026-12-07T11:37:56
+# duree : 14.67 s
+# code de sortie : 0
+
+==============================================================================
+VARIANTE v1_minimal
+==============================================================================
+
+--- validation_matched ---
+  lignes                 : 9815
+  lignes modifiees       : 2093 (21.3 %)
+  caracteres   avant/apres: 1647131 -> 1644699 (-2432)
+  mots         avant/apres: 286426 -> 286426 (+0)
+  mots moyens  avant/apres: 29.18 -> 29.18
+  vocabulaire  avant/apres: 20607 -> 20601
+  lignes avec quantite   : 2509 -> 2509 (deformees : 0)
+  lignes avec negation   : 3307 -> 3307
+  lignes ou le nb de mots augmente : 0
+  signalements qualite (brut) : {'trait_union_conditionnel': 45, 'mojibake_probable': 56, 'point_sans_espace': 19}
+
+--- validation_mismatched ---
+  lignes                 : 9832
+  lignes modifiees       : 2345 (23.9 %)
+  caracteres   avant/apres: 1762403 -> 1758762 (-3641)
+  mots         avant/apres: 299566 -> 299566 (+0)
+  mots moyens  avant/apres: 30.47 -> 30.47
+  vocabulaire  avant/apres: 19290 -> 19290
+  lignes avec quantite   : 2762 -> 2762 (deformees : 0)
+  lignes avec negation   : 3238 -> 3238
+  lignes ou le nb de mots augmente : 0
+  signalements qualite (brut) : {'trait_union_conditionnel': 0, 'mojibake_probable': 28, 'point_sans_espace': 3}
+==============================================================================
+VARIANTE v2_agressif
+==============================================================================
+
+--- validation_matched ---
+  lignes                 : 9815
+  lignes modifiees       : 9794 (99.8 %)
+  caracteres   avant/apres: 1647131 -> 1601616 (-45515)
+  mots         avant/apres: 286426 -> 284741 (-1685)
+  mots moyens  avant/apres: 29.18 -> 29.01
+  vocabulaire  avant/apres: 20607 -> 14382
+  lignes avec quantite   : 2509 -> 2512 (deformees : 1242)
+  lignes avec negation   : 3307 -> 3307
+  lignes ou le nb de mots augmente : 537
+  signalements qualite (brut) : {'trait_union_conditionnel': 45, 'mojibake_probable': 56, 'point_sans_espace': 19}
+
+--- validation_mismatched ---
+  lignes                 : 9832
+  lignes modifiees       : 9832 (100.0 %)
+  caracteres   avant/apres: 1762403 -> 1716663 (-45740)
+  mots         avant/apres: 299566 -> 300018 (+452)
+  mots moyens  avant/apres: 30.47 -> 30.51
+  vocabulaire  avant/apres: 19290 -> 13004
+  lignes avec quantite   : 2762 -> 2762 (deformees : 1362)
+  lignes avec negation   : 3238 -> 3238
+  lignes ou le nb de mots augmente : 821
+  signalements qualite (brut) : {'trait_union_conditionnel': 0, 'mojibake_probable': 28, 'point_sans_espace': 3}
+
+==============================================================================
+AVANT / APRES SUR LES 5 EXEMPLES DE TRAVAIL
+==============================================================================
+
+[typique_entailment] travel / entailment (522e)
+  P brut : All of the islands are now officially and proudly part of France, not colonies as they were for some three centuries.
+  P V1   : All of the islands are now officially and proudly part of France, not colonies as they were for some three centuries.
+  P V2   : all of the islands are now officially and proudly part of france not colonies as they were for some 3 centuries
+  H brut : The islands are part of France now instead of just colonies.
+  H V1   : The islands are part of France now instead of just colonies.
+  H V2   : the islands are part of france now instead of just colonies
+
+[typique_neutral] slate / neutral (117487n)
+  P brut : 3)  Dare you rise to the occasion, like Raskolnikov, and reject the petty rules that govern lesser men?
+  P V1   : 3) Dare you rise to the occasion, like Raskolnikov, and reject the petty rules that govern lesser men?
+  P V2   : 3 dare you rise to the occasion like raskolnikov and reject the petty rules that govern lesser men?
+  H brut : Would you rise up and defeaat all evil lords in the town?
+  H V1   : Would you rise up and defeaat all evil lords in the town?
+  H V2   : would you rise up and defeaat all evil lords in the town?
+
+[typique_contradiction] travel / contradiction (9616c)
+  P brut : The most important directions are simply up and up leads eventually to the cathedral and fortress commanding the hilltop, and down inevitably leads to one of three gates through the wall to the new town.
+  P V1   : The most important directions are simply up and up leads eventually to the cathedral and fortress commanding the hilltop, and down inevitably leads to one of three gates through the wall to the new town.
+  P V2   : the most important directions are simply up and up leads eventually to the cathedral and fortress commanding the hilltop and down inevitably leads to 1 of 3 gates through the wall to the new town
+  H brut : Go downwards to one of the gates, all of which will lead you into the cathedral.
+  H V1   : Go downwards to one of the gates, all of which will lead you into the cathedral.
+  H V2   : go downwards to 1 of the gates all of which will lead you into the cathedral
+
+[difficile_piege_lexical] government / contradiction (142643c)
+  P brut : The standard technology assumptions of scenario A were used by EIA in the development of the AEO2001 reference case projections.
+  P V1   : The standard technology assumptions of scenario A were used by EIA in the development of the AEO2001 reference case projections.
+  P V2   : the standard technology assumptions of scenario a were used by eia in the development of the aeo2001 reference case projections
+  H brut : EIA used the standard technology assumptions to eliminate the AEO2001 reference case projections.
+  H V1   : EIA used the standard technology assumptions to eliminate the AEO2001 reference case projections.
+  H V2   : eia used the standard technology assumptions to eliminate the aeo2001 reference case projections
+
+[difficile_oral_coreference] telephone / neutral (50830c)
+  P brut : um-hum um-hum yeah well uh i can see you know it's it's it's it's kind of funny because we it seems like we loan money you know we money with strings attached and if the government changes and the country that we loan the money to um i can see why the might have a different attitude towards paying it back it's a lot us that  you know we don't really loan money to to countries we loan money to governments and it's the
+  P V1   : um-hum um-hum yeah well uh i can see you know it's it's it's it's kind of funny because we it seems like we loan money you know we money with strings attached and if the government changes and the country that we loan the money to um i can see why the might have a different attitude towards paying it back it's a lot us that you know we don't really loan money to to countries we loan money to governments and it's the
+  P V2   : um-hum yeah well i can see it's it's it's it's kind of funny because we it seems like we loan money we money with strings attached and if the government changes and the country that we loan the money to i can see why the might have a different attitude towards paying it back it's a lot us that we don't really loan money to to countries we loan money to governments and it's the
+  H brut : We don't loan a lot of money.
+  H V1   : We don't loan a lot of money.
+  H V2   : we don't loan a lot of money
+
+==============================================================================
+EFFET DE V2 SUR LES EXEMPLES DE QUANTITE (extension binome)
+==============================================================================
+
+[98066c] contradiction
+  P brut : The results of the sheepshead minnow, Cyprinodon variegatus, inland silverside, Menidia beryllina, or mysid, Mysidopsis bahia, tests are acceptable if survival in the controls is 80 percent or greater.
+  P V2   : the results of the sheepshead minnow cyprinodon variegatus inland silverside menidia beryllina or mysid mysidopsis bahia tests are acceptable if survival in the controls is 80 percent or greater
+  H brut : Tests are only acceptable when survival rates during controls come to at least 70 percent.
+  H V2   : tests are only acceptable when survival rates during controls come to at least 70 percent
+
+[2073c] contradiction
+  P brut : By then, the program had added Carroll and Grayson counties and the city of Galax and had five attorneys.
+  P V2   : by then the program had added carroll and grayson counties and the city of galax and had 5 attorneys
+  H brut : The program had only one single attorney.
+  H V2   : the program had only 1 single attorney
+
+[78013c] contradiction
+  P brut : yeah i i think my favorite restaurant is always been the one closest  you know the closest as long as it's it meets the minimum criteria you know of good food
+  P V2   : yeah i i think my favorite restaurant is always been the 1 closest the closest as long as it's it meets the minimum criteria of good food
+  H brut : My favorite restaurants are always at least a hundred miles away from my house. 
+  H V2   : my favorite restaurants are always at least a 100 miles away from my house
+
+>> cleaned/ et preprocess_stats.json ecrits
+
+# --- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

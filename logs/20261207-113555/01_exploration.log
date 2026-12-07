@@ -1,0 +1,109 @@
+# 01_exploration.py — Exploration du corpus, 5 exemples
+# debut : 2026-12-07T11:37:41
+# duree : 105.72 s
+# code de sortie : 0
+
+==============================================================================
+1. STRUCTURE DU CORPUS
+==============================================================================
+DatasetDict({
+    train: Dataset({
+        features: ['promptID', 'pairID', 'premise', 'premise_binary_parse', 'premise_parse', 'hypothesis', 'hypothesis_binary_parse', 'hypothesis_parse', 'genre', 'label'],
+        num_rows: 392702
+    })
+    validation_matched: Dataset({
+        features: ['promptID', 'pairID', 'premise', 'premise_binary_parse', 'premise_parse', 'hypothesis', 'hypothesis_binary_parse', 'hypothesis_parse', 'genre', 'label'],
+        num_rows: 9815
+    })
+    validation_mismatched: Dataset({
+        features: ['promptID', 'pairID', 'premise', 'premise_binary_parse', 'premise_parse', 'hypothesis', 'hypothesis_binary_parse', 'hypothesis_parse', 'genre', 'label'],
+        num_rows: 9832
+    })
+})
+
+Colonnes : ['promptID', 'pairID', 'premise', 'premise_binary_parse', 'premise_parse', 'hypothesis', 'hypothesis_binary_parse', 'hypothesis_parse', 'genre', 'label']
+
+==============================================================================
+2. GENRES, LABELS ET LONGUEURS PAR SPLIT
+==============================================================================
+
+--- train : 392702 lignes ---
+genres : {'government': 77350, 'telephone': 83348, 'fiction': 77348, 'travel': 77350, 'slate': 77306}
+labels : {'neutral': 130900, 'entailment': 130899, 'contradiction': 130903} | non annotes : 0
+genre               n   entail  neutral   contra  prem_moy  hyp_moy  ratio
+fiction         77348    25784    25782    25782      11.9      8.4   0.71
+government      77350    25783    25784    25783      21.8     11.0   0.50
+slate           77306    25768    25768    25770      18.5     10.1   0.55
+telephone       83348    27782    27783    27783      24.7      9.5   0.39
+travel          77350    25782    25783    25785      21.8     10.8   0.50
+longueur hypothese par label : {'entailment': 9.87, 'neutral': 10.71, 'contradiction': 9.34}
+qualite : {'premise_vide': 0, 'hypothese_vide': 0, 'doublons_premise_hypothese': 125, 'trait_union_conditionnel': 1248, 'mojibake_probable': 1753, 'point_sans_espace': 255846, 'caracteres_non_ascii': 3062}
+
+--- validation_matched : 9815 lignes ---
+genres : {'slate': 1955, 'government': 1945, 'telephone': 1966, 'travel': 1976, 'fiction': 1973}
+labels : {'neutral': 3123, 'contradiction': 3213, 'entailment': 3479} | non annotes : 0
+genre               n   entail  neutral   contra  prem_moy  hyp_moy  ratio
+fiction          1973      695      629      649      11.5      8.4   0.73
+government       1945      710      600      635      21.3     10.9   0.51
+slate            1955      683      651      621      18.9     10.1   0.53
+telephone        1966      694      619      653      23.3      9.5   0.41
+travel           1976      697      624      655      21.3     10.7   0.50
+longueur hypothese par label : {'entailment': 9.9, 'neutral': 10.53, 'contradiction': 9.34}
+qualite : {'premise_vide': 0, 'hypothese_vide': 0, 'doublons_premise_hypothese': 0, 'trait_union_conditionnel': 45, 'mojibake_probable': 56, 'point_sans_espace': 6337, 'caracteres_non_ascii': 90}
+
+--- validation_mismatched : 9832 lignes ---
+genres : {'letters': 1977, 'verbatim': 1946, 'facetoface': 1974, 'oup': 1961, 'nineeleven': 1974}
+labels : {'contradiction': 3240, 'entailment': 3463, 'neutral': 3129} | non annotes : 0
+genre               n   entail  neutral   contra  prem_moy  hyp_moy  ratio
+facetoface       1974      679      638      657      14.8      9.1   0.61
+letters          1977      740      585      652      17.8     11.4   0.64
+nineeleven       1974      699      623      652      18.4     11.2   0.61
+oup              1961      687      641      633      22.6     12.0   0.53
+verbatim         1946      658      642      646      24.7     10.4   0.42
+longueur hypothese par label : {'entailment': 11.01, 'neutral': 11.33, 'contradiction': 10.14}
+qualite : {'premise_vide': 0, 'hypothese_vide': 0, 'doublons_premise_hypothese': 2, 'trait_union_conditionnel': 0, 'mojibake_probable': 28, 'point_sans_espace': 8544, 'caracteres_non_ascii': 13}
+
+==============================================================================
+3. LES 5 ENTREES EXAMINEES
+==============================================================================
+
+[typique_entailment]  genre=travel  label=entailment  pairID=522e  Jaccard=0.357
+  P (21 mots) : All of the islands are now officially and proudly part of France, not colonies as they were for some three centuries.
+  H (11 mots) : The islands are part of France now instead of just colonies.
+
+[typique_neutral]  genre=slate  label=neutral  pairID=117487n  Jaccard=0.056
+  P (18 mots) : 3)  Dare you rise to the occasion, like Raskolnikov, and reject the petty rules that govern lesser men?
+  H (12 mots) : Would you rise up and defeaat all evil lords in the town?
+
+[typique_contradiction]  genre=travel  label=contradiction  pairID=9616c  Jaccard=0.115
+  P (35 mots) : The most important directions are simply up and up leads eventually to the cathedral and fortress commanding the hilltop, and down inevitably leads to one of three gates through the wall to the new town.
+  H (16 mots) : Go downwards to one of the gates, all of which will lead you into the cathedral.
+
+[difficile_piege_lexical]  genre=government  label=contradiction  pairID=142643c  Jaccard=0.75
+  P (20 mots) : The standard technology assumptions of scenario A were used by EIA in the development of the AEO2001 reference case projections.
+  H (13 mots) : EIA used the standard technology assumptions to eliminate the AEO2001 reference case projections.
+
+[difficile_oral_coreference]  genre=telephone  label=neutral  pairID=50830c  Jaccard=0.129
+  P (84 mots) : um-hum um-hum yeah well uh i can see you know it's it's it's it's kind of funny because we it seems like we loan money you know we money with strings attached and if the government changes and the country that we loan the money to um i can see why the might have a different attitude towards paying it back it's a lot us that  you know we don't really loan money to to countries we loan money to governments and it's the
+  H (7 mots) : We don't loan a lot of money.
+
+==============================================================================
+4. RESERVE POUR L'EXTENSION 'QUANTITES'
+==============================================================================
+
+[98066c] government / contradiction
+  P: The results of the sheepshead minnow, Cyprinodon variegatus, inland silverside, Menidia beryllina, or mysid, Mysidopsis bahia, tests are acceptable if survival in the controls is 80 percent or greater.
+  H: Tests are only acceptable when survival rates during controls come to at least 70 percent.
+
+[2073c] government / contradiction
+  P: By then, the program had added Carroll and Grayson counties and the city of Galax and had five attorneys.
+  H: The program had only one single attorney.
+
+[78013c] telephone / contradiction
+  P: yeah i i think my favorite restaurant is always been the one closest  you know the closest as long as it's it meets the minimum criteria you know of good food
+  H: My favorite restaurants are always at least a hundred miles away from my house. 
+
+>> exploration_stats.json (3 splits), examples_5.json (5), exemples_quantite.json (3) ecrits
+
+# --- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

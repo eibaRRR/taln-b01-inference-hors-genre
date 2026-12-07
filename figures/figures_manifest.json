@@ -1,0 +1,58 @@
+[
+  {
+    "fichier": "figures/fig1_labels_par_genre.pdf",
+    "titre": "Repartition des labels par genre",
+    "sources": [
+      "exploration_stats.json"
+    ]
+  },
+  {
+    "fichier": "figures/fig2_longueurs_par_genre.pdf",
+    "titre": "Longueurs medianes par genre",
+    "sources": [
+      "exploration_stats.json"
+    ]
+  },
+  {
+    "fichier": "figures/fig3_artefact_longueur_hypothese.pdf",
+    "titre": "Longueur de l'hypothese par label",
+    "sources": [
+      "exploration_stats.json"
+    ]
+  },
+  {
+    "fichier": "figures/fig4_effet_pretraitement.pdf",
+    "titre": "Effet compare de V1 et V2",
+    "sources": [
+      "preprocess_stats.json"
+    ]
+  },
+  {
+    "fichier": "figures/fig5_macro_f1_par_genre.pdf",
+    "titre": "Macro-F1 par genre avec IC 95 %",
+    "sources": [
+      "metrics.json"
+    ]
+  },
+  {
+    "fichier": "figures/fig6_risque_couverture.pdf",
+    "titre": "Courbes risque-couverture",
+    "sources": [
+      "metrics.json"
+    ]
+  },
+  {
+    "fichier": "figures/fig7_matrices_confusion.pdf",
+    "titre": "Matrices de confusion",
+    "sources": [
+      "metrics.json"
+    ]
+  },
+  {
+    "fichier": "figures/fig8_jaccard_par_label.pdf",
+    "titre": "Recouvrement lexical par label",
+    "sources": [
+      "diagnostics_jaccard_validation_*.csv"
+    ]
+  }
+]

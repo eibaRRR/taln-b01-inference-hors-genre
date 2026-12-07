@@ -1,0 +1,14 @@
+Audit genere le 2026-12-07T11:38:03
+Python      : 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+Plateforme  : Windows-10-10.0.26300-SP0 (AMD64)
+Paquets     :
+  datasets           5.2.0
+  numpy              2.4.6
+  pandas             3.1.2
+  matplotlib         3.11.2
+  pillow             13.0.0
+  pyarrow            26.0.1
+  huggingface_hub    2.5.0
+  scikit-learn       1.9.1
+Git         : {'depot': False}
+Empreinte des metriques : 6c1d8fdb8b6d52a064f31d1e2ef99ca9b65e7aa745ea39f4398d632c89c1d3b4

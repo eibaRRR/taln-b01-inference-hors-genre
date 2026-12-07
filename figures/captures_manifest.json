@@ -1,0 +1,54 @@
+{
+  "run_id": "20261207-113555",
+  "captures": [
+    {
+      "fichier": "figures\\capture_01_genres_labels.png",
+      "titre": "01_exploration.py — genres, labels, longueurs, qualite  |  run 20261207-113555",
+      "lignes": 46,
+      "lignes_omises": 0,
+      "source": "logs/20261207-113555/"
+    },
+    {
+      "fichier": "figures\\capture_02_cinq_exemples.png",
+      "titre": "01_exploration.py — les 5 entrees examinees  |  run 20261207-113555",
+      "lignes": 34,
+      "lignes_omises": 0,
+      "source": "logs/20261207-113555/"
+    },
+    {
+      "fichier": "figures\\capture_03_pretraitement.png",
+      "titre": "02_preprocess.py — avant / apres, V1 vs V2  |  run 20261207-113555",
+      "lignes": 59,
+      "lignes_omises": 0,
+      "source": "logs/20261207-113555/"
+    },
+    {
+      "fichier": "figures\\capture_04_avant_apres_exemples.png",
+      "titre": "02_preprocess.py — avant / apres sur les 5 exemples  |  run 20261207-113555",
+      "lignes": 67,
+      "lignes_omises": 0,
+      "source": "logs/20261207-113555/"
+    },
+    {
+      "fichier": "figures\\capture_05_metriques_v1.png",
+      "titre": "03_compare_variants.py — metriques V1 (IC 95 % bootstrap)  |  run 20261207-113555",
+      "lignes": 34,
+      "lignes_omises": 0,
+      "source": "logs/20261207-113555/"
+    },
+    {
+      "fichier": "figures\\capture_06_ecart_et_5_exemples.png",
+      "titre": "03_compare_variants.py — ecart de domaine et 5 exemples  |  run 20261207-113555",
+      "lignes": 17,
+      "lignes_omises": 0,
+      "source": "logs/20261207-113555/"
+    },
+    {
+      "fichier": "figures\\capture_07_figures.png",
+      "titre": "04_figures.py — figures generees  |  run 20261207-113555",
+      "lignes": 15,
+      "lignes_omises": 0,
+      "source": "logs/20261207-113555/"
+    }
+  ]
+}

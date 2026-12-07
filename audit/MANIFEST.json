@@ -1,0 +1,352 @@
+{
+  "projet": "B01 - Groupe 2 - Analyse d'inference hors genre (MultiNLI)",
+  "genere_le": "2026-12-07T11:38:03",
+  "nb_artefacts": 54,
+  "empreinte_metriques": "6c1d8fdb8b6d52a064f31d1e2ef99ca9b65e7aa745ea39f4398d632c89c1d3b4",
+  "environnement": {
+    "date": "2026-12-07T11:38:03",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "plateforme": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processeur": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "paquets": {
+      "datasets": "5.2.0",
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0",
+      "pyarrow": "26.0.1",
+      "huggingface_hub": "2.5.0",
+      "scikit-learn": "1.9.1"
+    },
+    "git": {
+      "depot": false
+    }
+  },
+  "artefacts": [
+    {
+      "chemin": "01_exploration.py",
+      "octets": 8820,
+      "modifie_le": "2026-12-07T11:30:46",
+      "sha256": "37299853ea69e5f26a4bbd17ef2e481b90efe6d6523fbffa81d06409557239f8"
+    },
+    {
+      "chemin": "02_preprocess.py",
+      "octets": 9569,
+      "modifie_le": "2026-12-07T11:15:35",
+      "sha256": "23d6f5a709f8a6b8379e376e8be5c4cbb5c6d921acefe2a00ba761a0f8b47aa6"
+    },
+    {
+      "chemin": "03_compare_variants.py",
+      "octets": 11042,
+      "modifie_le": "2026-12-07T11:33:15",
+      "sha256": "6a0aac4f4b754c83724fa47c7b3c45b157fbe2916dc9e27ba8217db5ce2a2438"
+    },
+    {
+      "chemin": "04_figures.py",
+      "octets": 13027,
+      "modifie_le": "2026-12-07T11:34:42",
+      "sha256": "95b58be17d66b239d6058c7c11472e986c52462c677b6f0e2e5ee257bb86f4d4"
+    },
+    {
+      "chemin": "05_captures.py",
+      "octets": 5043,
+      "modifie_le": "2026-12-07T11:35:24",
+      "sha256": "c67abced8f3a237803bf19214f628996409728b8e35b2cd364b6910fb7f0285e"
+    },
+    {
+      "chemin": "06_audit.py",
+      "octets": 5368,
+      "modifie_le": "2026-12-07T11:35:38",
+      "sha256": "852c0e23fd06bf691052e4faac687000073b47bbb4358b7ede4f76c1c09a35b7"
+    },
+    {
+      "chemin": "RAPPORT.md",
+      "octets": 29398,
+      "modifie_le": "2026-12-07T11:18:42",
+      "sha256": "ab1e208f193d9df703929ee34e46b7aac91f595f66a12e6e6d76d65980f25612"
+    },
+    {
+      "chemin": "README.md",
+      "octets": 3053,
+      "modifie_le": "2026-12-07T11:19:30",
+      "sha256": "55768d3ffee18bb9d028a156615957b60713f624afdc6be738e4f88cab1cb82e"
+    },
+    {
+      "chemin": "cleaned/v1_minimal/validation_matched.jsonl",
+      "octets": 2770667,
+      "modifie_le": "2026-12-07T11:37:48",
+      "sha256": "75c9dc496fc75ede1b27ef8d7aef8fb2d8cb81647af7a2a9b1d5a108b978d71e"
+    },
+    {
+      "chemin": "cleaned/v1_minimal/validation_mismatched.jsonl",
+      "octets": 2888414,
+      "modifie_le": "2026-12-07T11:37:50",
+      "sha256": "6cca2d6335b5145df4c2c97008d8abcd4e129f9f773c8a316925a2605d76e2e4"
+    },
+    {
+      "chemin": "cleaned/v2_agressif/validation_matched.jsonl",
+      "octets": 2727066,
+      "modifie_le": "2026-12-07T11:37:53",
+      "sha256": "19d958c9d0ac9208f75e84c8aad5d200fe448330058919f01c61486f050fb98c"
+    },
+    {
+      "chemin": "cleaned/v2_agressif/validation_mismatched.jsonl",
+      "octets": 2846122,
+      "modifie_le": "2026-12-07T11:37:55",
+      "sha256": "9315cc0645c02bbf005e0185efb00433ff64b510a8718a267b94b5c6cd7bc905"
+    },
+    {
+      "chemin": "cleaned/validation_matched.jsonl",
+      "octets": 2495721,
+      "modifie_le": "2026-12-03T10:17:34",
+      "sha256": "876400cc9921e6793abed370a2a256187570f8f5f3bc4dff28c7b494c520523f"
+    },
+    {
+      "chemin": "cleaned/validation_mismatched.jsonl",
+      "octets": 2612785,
+      "modifie_le": "2026-12-03T10:17:35",
+      "sha256": "36767cb734819b07e6882c67c61584a14c07044f1d40105478ecab1cf215d249"
+    },
+    {
+      "chemin": "diagnostics_jaccard_validation_matched.csv",
+      "octets": 340023,
+      "modifie_le": "2026-12-07T11:37:56",
+      "sha256": "5e5741e62a02fe41978b6a9fa1143ae5148771c5fc9eccf3e09cf3963e09afef"
+    },
+    {
+      "chemin": "diagnostics_jaccard_validation_mismatched.csv",
+      "octets": 342613,
+      "modifie_le": "2026-12-07T11:37:57",
+      "sha256": "fbd25bf3e83650981b6fe17d79f0ba0e0acd4ac312b71be76c82149a719a8068"
+    },
+    {
+      "chemin": "examples_5.json",
+      "octets": 2688,
+      "modifie_le": "2026-12-07T11:37:41",
+      "sha256": "ef47c10a0a25b7e817aaffca0f532bceb5284d98c15cb0d452eaed49b7aef46f"
+    },
+    {
+      "chemin": "exemples_quantite.json",
+      "octets": 1153,
+      "modifie_le": "2026-12-07T11:37:41",
+      "sha256": "13dd55bb3a854b34a86ee912d4dcff0a0c8ada405306b42aab828d9ef6ff0c2e"
+    },
+    {
+      "chemin": "exemples_style.json",
+      "octets": 2148,
+      "modifie_le": "2026-12-07T11:17:02",
+      "sha256": "4c435a72295eb6402b34c7b2eed50fe3ed1043fe224bd97047db4e4615a8a171"
+    },
+    {
+      "chemin": "exploration_stats.json",
+      "octets": 16939,
+      "modifie_le": "2026-12-07T11:37:41",
+      "sha256": "10d6d8ddabb4e7e0325fc5a43c0fc2de454954e3af2a388aaf9540bd5e1fa2f3"
+    },
+    {
+      "chemin": "figures/capture_01_genres_labels.png",
+      "octets": 116202,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "eea9177da73d5d289a7e1c1878e728760aabb99134e44b79610f7bd19ae1f8e3"
+    },
+    {
+      "chemin": "figures/capture_02_cinq_exemples.png",
+      "octets": 83704,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "d3c27d4cd26c7e2e1117d0f3895d1fa3e052ced5f3733a2322d3f10b32c0779d"
+    },
+    {
+      "chemin": "figures/capture_03_pretraitement.png",
+      "octets": 131765,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "7341563d9d197cc71eddd226ef8b0493fa8534d722a51fba2217a300da956757"
+    },
+    {
+      "chemin": "figures/capture_04_avant_apres_exemples.png",
+      "octets": 172701,
+      "modifie_le": "2026-12-07T11:38:03",
+      "sha256": "d113c0be9714c6068efcdd9df4f639792a9aae9a6de8b33fad8c732f61b6c8ee"
+    },
+    {
+      "chemin": "figures/capture_05_metriques_v1.png",
+      "octets": 97832,
+      "modifie_le": "2026-12-07T11:38:03",
+      "sha256": "29940ecc79c0cf85a6c4547d7648e4e6c865974067bab0018ee966d3aa2b12a9"
+    },
+    {
+      "chemin": "figures/capture_06_ecart_et_5_exemples.png",
+      "octets": 47407,
+      "modifie_le": "2026-12-07T11:38:03",
+      "sha256": "ba59a67ca6929aa93e9aedb37afe8ee0cf00983c96eb665af1d9f74eefa010f9"
+    },
+    {
+      "chemin": "figures/capture_07_figures.png",
+      "octets": 33180,
+      "modifie_le": "2026-12-07T11:38:03",
+      "sha256": "29a4da48332e87794d45673438b44f526636f5c230267698ffb914e732d8a3fc"
+    },
+    {
+      "chemin": "figures/captures_manifest.json",
+      "octets": 1860,
+      "modifie_le": "2026-12-07T11:38:03",
+      "sha256": "011c65b3079d2368a105980a2ce7a108c8af7a0b02dd5c2063452765c33c0004"
+    },
+    {
+      "chemin": "figures/fig1_labels_par_genre.pdf",
+      "octets": 17895,
+      "modifie_le": "2026-12-07T11:38:00",
+      "sha256": "3869a2406cd81b32ba2b9e5d65bded2943bcc463c2d7da4b6dfab72cc6e1101f"
+    },
+    {
+      "chemin": "figures/fig1_labels_par_genre.png",
+      "octets": 56930,
+      "modifie_le": "2026-12-07T11:38:00",
+      "sha256": "8195729277d87bdee1a72a91de12befda133324606402cbac7362e1b3c88196e"
+    },
+    {
+      "chemin": "figures/fig2_longueurs_par_genre.pdf",
+      "octets": 18080,
+      "modifie_le": "2026-12-07T11:38:00",
+      "sha256": "7e909eb79ddbb1d2d04df1b308f3ccb60a726390c40a148b5e2d7e3b037a9fa2"
+    },
+    {
+      "chemin": "figures/fig2_longueurs_par_genre.png",
+      "octets": 46068,
+      "modifie_le": "2026-12-07T11:38:00",
+      "sha256": "710769aac1793de4c696aed2e5018dbac0e6d4151a94e03e502ee6c04daf3f95"
+    },
+    {
+      "chemin": "figures/fig3_artefact_longueur_hypothese.pdf",
+      "octets": 16626,
+      "modifie_le": "2026-12-07T11:38:00",
+      "sha256": "058faa51db43dc18ff530cb33ab35ce1b68aabeb49793a9c072d37e35aa4f0f8"
+    },
+    {
+      "chemin": "figures/fig3_artefact_longueur_hypothese.png",
+      "octets": 31201,
+      "modifie_le": "2026-12-07T11:38:00",
+      "sha256": "427f85c0422938020da37138d723b2f004fc7c3a56fa1c69182e80045f42810d"
+    },
+    {
+      "chemin": "figures/fig4_effet_pretraitement.pdf",
+      "octets": 21640,
+      "modifie_le": "2026-12-07T11:38:01",
+      "sha256": "3578a77898e7c00067131ee24fc51adc49e8d914059fab6a49495f4cbab3f2d8"
+    },
+    {
+      "chemin": "figures/fig4_effet_pretraitement.png",
+      "octets": 76918,
+      "modifie_le": "2026-12-07T11:38:01",
+      "sha256": "504e9e95b6bcd4a35cf4dbb0949ae74dacfd333cd505a5c19b893d22a0572429"
+    },
+    {
+      "chemin": "figures/fig5_macro_f1_par_genre.pdf",
+      "octets": 19083,
+      "modifie_le": "2026-12-07T11:38:01",
+      "sha256": "e34539ab9afcab02b9aa660b64ca2454fad3744c2403df74fcd5aea6f4147256"
+    },
+    {
+      "chemin": "figures/fig5_macro_f1_par_genre.png",
+      "octets": 52024,
+      "modifie_le": "2026-12-07T11:38:01",
+      "sha256": "fb503ce99ac6386e1df584045c43af2dea8a6656d636d90781011047ba2dc6be"
+    },
+    {
+      "chemin": "figures/fig6_risque_couverture.pdf",
+      "octets": 22121,
+      "modifie_le": "2026-12-07T11:38:01",
+      "sha256": "f7bf0c1823bec94647238643fcd0e1938fbc257d2f58738fa8f53199657049b9"
+    },
+    {
+      "chemin": "figures/fig6_risque_couverture.png",
+      "octets": 91566,
+      "modifie_le": "2026-12-07T11:38:01",
+      "sha256": "f3cade1ebad85544147b37449b8f11355dc61987531f62bb22072628a73beb31"
+    },
+    {
+      "chemin": "figures/fig7_matrices_confusion.pdf",
+      "octets": 20861,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "57159792cb0b728037c5441a570e06e3756c4e71734a4856f820486efd847e86"
+    },
+    {
+      "chemin": "figures/fig7_matrices_confusion.png",
+      "octets": 72110,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "1eb288450bfce1ec85dc700605645443b35a3ff8527f6e5a76dd3735c1ff703a"
+    },
+    {
+      "chemin": "figures/fig8_jaccard_par_label.pdf",
+      "octets": 15542,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "7c9dd99622985abf09c84c6c5143bc1211f00218d8fb6aef120e023f5a2de217"
+    },
+    {
+      "chemin": "figures/fig8_jaccard_par_label.png",
+      "octets": 43279,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "bc2683b3f6218bb781c20238943e23193ce6919edb769a2358fcf2c55f2b5ae9"
+    },
+    {
+      "chemin": "figures/figures_manifest.json",
+      "octets": 1346,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "1ab93aa917510f869b40df4fb3b254dc1517c759e053783b6ee3a4d90d2ceb2d"
+    },
+    {
+      "chemin": "logs/20261207-113555/01_exploration.log",
+      "octets": 7772,
+      "modifie_le": "2026-12-07T11:37:41",
+      "sha256": "846cc4b62aab8aad5cf84c7ef3c6dbb5307a09ca50ccfee3312d1568bab4dfa9"
+    },
+    {
+      "chemin": "logs/20261207-113555/02_preprocess.log",
+      "octets": 9392,
+      "modifie_le": "2026-12-07T11:37:56",
+      "sha256": "c05f702fbc5fa04d1847ed52ce9c6560b1330267f74747cdcc464ccfd4c66527"
+    },
+    {
+      "chemin": "logs/20261207-113555/03_compare_variants.log",
+      "octets": 4906,
+      "modifie_le": "2026-12-07T11:37:58",
+      "sha256": "b1f0e0dfcaab169ad0db247ef78f36ff4eff61c2f1f40da438f4e163033a503f"
+    },
+    {
+      "chemin": "logs/20261207-113555/04_figures.log",
+      "octets": 494,
+      "modifie_le": "2026-12-07T11:38:02",
+      "sha256": "97945dab2470b25acf2149739be875e07aba612083a4f1cfa40115258a2d7f54"
+    },
+    {
+      "chemin": "logs/20261207-113555/05_captures.log",
+      "octets": 564,
+      "modifie_le": "2026-12-07T11:38:03",
+      "sha256": "a3ca7e8e14f224cf285a96458d330306d4343e5201becb65f94445e9fd6d0af0"
+    },
+    {
+      "chemin": "metrics.json",
+      "octets": 33314,
+      "modifie_le": "2026-12-07T11:37:58",
+      "sha256": "f48ad00d83323b7c7c4c5c87e7cc4b879f49264c9a5ce4430b0015fb27915b7e"
+    },
+    {
+      "chemin": "pipeline.html",
+      "octets": 6400,
+      "modifie_le": "2026-12-07T11:19:17",
+      "sha256": "0773a07c341e378bb0b7c6dfde6d883b15c4a05fe89089cb29c4778ad1acade5"
+    },
+    {
+      "chemin": "preprocess_stats.json",
+      "octets": 3799,
+      "modifie_le": "2026-12-07T11:37:55",
+      "sha256": "777f578646b541761ac8a7bdcfa9d607d3261ca822ec03aae5c16af11821e0a9"
+    },
+    {
+      "chemin": "run_all.py",
+      "octets": 3627,
+      "modifie_le": "2026-12-07T11:35:50",
+      "sha256": "992d7c0d4b8dc81096e1d86af7bab22de7ad519a400dca08df851c266a991506"
+    }
+  ]
+}
