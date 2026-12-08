@@ -4,9 +4,12 @@ Travail de la **séance 1** : cadrage, exploration, prétraitement. Aucun entra�
 aucune méthode avancée : le livrable est un diagnostic reproductible, pas un système.
 
 ## Lire en premier
-- **`RAPPORT.pdf`** (31 pages) — le livrable : besoin reformulé, 5 exemples examinés (dont 2
+- **`RAPPORT.pdf`** (25 pages) — le livrable : besoin reformulé, 5 exemples examinés (dont 2
   difficiles), pipeline, prétraitement avant/après, comparaison des deux variantes (binôme),
   risques, prochain obstacle, annexes de reproductibilité.
+- **`interface.html`** — tableau de bord du projet : corpus, cinq exemples, pipeline,
+  prétraitement, métriques, galerie des figures et des captures, audit. Ouvrir le fichier
+  directement ; il ne dépend d'aucun serveur.
 - `RAPPORT.tex` — la source LaTeX ; tous les chiffres viennent de `tables/*.tex`.
 - `RAPPORT.md` — résumé Markdown du même contenu (lecture rapide).
 - `pipeline.html` — schéma du pipeline + tableaux de résultats.
@@ -34,7 +37,8 @@ Reprise partielle : `python run_all.py --skip 04_figures.py`.
 | `05_captures.py` | captures terminal des journaux | `figures/capture_01..07_*.png` |
 | `06_audit.py` | manifeste, environnement, empreinte des métriques | `audit/*` |
 | `07_tables.py` | tableaux LaTeX générés depuis les JSON | `tables/*.tex` |
-| `08_compile_report.py` | compilation `latexmk` et contrôle des débordements | `RAPPORT.pdf` |
+| `08_compile_report.py` | compilation `latexmk`, contrôle des débordements et de la limite de 25 pages | `RAPPORT.pdf` |
+| `09_interface.py` | tableau de bord HTML autonome, alimenté par les JSON produits | `interface.html` |
 | `run_all.py` | orchestrateur journalisé, historique | `logs/<run_id>/`, `audit/HISTORY.jsonl` |
 
 ## Données

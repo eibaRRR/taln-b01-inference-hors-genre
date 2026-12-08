@@ -17,13 +17,60 @@ dernière exécution complète est recopié ci-dessous, sans retouche.
 \lstinputlisting[basicstyle=\ttfamily\scriptsize,frame=single,
   rulecolor=\color{black!35}]{tables/run_summary.txt}
 
+\section{Copies d'écran des résultats}
+
+Ces images sont des rendus des journaux produits par la chaîne. Elles ne sont
+pas retouchées : la même commande les régénère, et leurs dimensions sont constantes. Elles servent de preuve lisible pour qui ne relit
+pas les fichiers JSON.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/capture_01_genres_labels.png}
+  \caption{Composition du corpus : genres, classes et longueurs, split par split.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/capture_02_cinq_exemples.png}
+  \caption{Les cinq entrées de travail, avec leur vérité et leur recouvrement.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/capture_03_pretraitement.png}
+  \caption{Effet mesuré des deux variantes de prétraitement sur les deux splits.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/capture_04_avant_apres_exemples.png}
+  \caption{Avant et après prétraitement sur les cinq entrées.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/capture_05_metriques_v1.png}
+  \caption{Sortie console de l'étape de comparaison, variante minimale.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/capture_06_ecart_et_5_exemples.png}
+  \caption{Écart entre les deux splits et effet attendu sur les cinq entrées.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/capture_07_figures.png}
+  \caption{Liste des figures régénérées par l'étape 04.}
+\end{figure}
 \section{Le manifeste}
 
 Le manifeste couvre les scripts, les données intermédiaires, les figures, les
 tableaux, les journaux et le PDF. Chaque entrée porte un chemin, une taille, une
 date et une empreinte SHA-256.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Résumé de l'audit : date, volumétrie, empreinte et versions.}
   \tabfit{tables/tab_audit_resume.tex}

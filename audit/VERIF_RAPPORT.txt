@@ -1,4 +1,4 @@
-Verification du rapport LaTeX - 2026-12-07T16:40:55
+Verification du rapport LaTeX - 2026-12-08T15:52:56
 
 OK    lignes d'entrainement            392\,702
 OK    lignes matched                   9\,815
@@ -28,6 +28,6 @@ OK    exemple typique_neutral          117487n
 OK    exemple typique_contradiction    9616c
 OK    exemple difficile_piege_lexical  142643c
 OK    exemple difficile_oral_coreference 50830c
-OK    limite de 25 pages               24
+OK    limite de 25 pages               25
 
 29 valeurs verifiees, aucune divergence.

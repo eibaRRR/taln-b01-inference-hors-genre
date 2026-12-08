@@ -45,12 +45,14 @@ def read_log(run_id, name):
         return f.read()
 
 
-def between(text, start, end=None):
+def section(text, start, end):
+    """Extrait une section du journal : reperes uniques, sinon rien.
+    Une capture absente vaut mieux qune capture qui melange deux sections."""
     i = text.find(start)
-    if i < 0:
+    j = text.find(end)
+    if i < 0 or j < i:
         return ""
-    j = text.find(end, i + len(start)) if end else -1
-    return text[i:j] if j > 0 else text[i:]
+    return text[i:j]
 
 
 def render(text, path, title, max_lines=70):
@@ -98,34 +100,38 @@ def main():
     m = read_log(run_id, "03_compare_variants.log")
     f = read_log(run_id, "04_figures.log")
 
+    # jupes : hauteur de chaque image en fraction de sa largeur. Sept captures
+    # completes pousseraient le rapport au-dela de la limite de pages, on
+    # coupe donc la fin de la section la plus longue (limite explicite).
     jobs = [
-        (between(e, "2. GENRES, LABELS ET LONGUEURS", "3. LES 5 ENTREES"),
+        (section(e, "2. GENRES, LABELS ET LONGUEURS", "3. LES 5 ENTREES"),
          "capture_01_genres_labels.png",
-         "01_exploration.py — genres, labels, longueurs, qualite"),
-        (between(e, "3. LES 5 ENTREES", "4. RESERVE"),
+         "01_exploration.py — genres, labels, longueurs, qualite", 46),
+        (section(e, "3. LES 5 ENTREES", "4. RESERVE"),
          "capture_02_cinq_exemples.png",
-         "01_exploration.py — les 5 entrees examinees"),
-        (between(p, "VARIANTE v1_minimal", "AVANT / APRES"),
+         "01_exploration.py — les 5 entrees examinees", 40),
+        (section(p, "VARIANTE v1_minimal", "AVANT / APRES SUR LES 5"),
          "capture_03_pretraitement.png",
-         "02_preprocess.py — avant / apres, V1 vs V2"),
-        (between(p, "AVANT / APRES SUR LES 5", "EFFET DE V2 SUR LES EXEMPLES"),
+         "02_preprocess.py — avant / apres, V1 vs V2", 44),
+        (section(p, "AVANT / APRES SUR LES 5", "EFFET DE V2 SUR LES EXEMPLES"),
          "capture_04_avant_apres_exemples.png",
-         "02_preprocess.py — avant / apres sur les 5 exemples"),
-        (between(m, "SONDE SANS ENTRAINEMENT", "### v2_agressif"),
+         "02_preprocess.py — avant / apres sur les 5 exemples", 44),
+        (section(m, "SONDE SANS ENTRAINEMENT", "### v2_agressif"),
          "capture_05_metriques_v1.png",
-         "03_compare_variants.py — metriques V1 (IC 95 % bootstrap)"),
-        (between(m, "### Ecart matched", None),
+         "03_compare_variants.py — metriques V1 (IC 95 % bootstrap)", 58),
+        (section(m, "### Ecart matched", "### Effet du pretraitement"),
          "capture_06_ecart_et_5_exemples.png",
-         "03_compare_variants.py — ecart de domaine et 5 exemples"),
-        (f, "capture_07_figures.png", "04_figures.py — figures generees"),
+         "03_compare_variants.py — ecart de domaine et 5 exemples", 64),
+        (f, "capture_07_figures.png", "04_figures.py — figures generees", 20),
     ]
 
     manifest = []
-    for text, name, title in jobs:
+    for text, name, title, max_lines in jobs:
         if not text.strip():
             print(f"  [ignore] {name} : section absente du journal")
             continue
-        info = render(text, os.path.join(FIG, name), f"{title}  |  run {run_id}")
+        info = render(text, os.path.join(FIG, name), f"{title}  |  run {run_id}",
+                      max_lines=max_lines)
         info["source"] = f"logs/{run_id}/"
         manifest.append(info)
         print(f"  {info['fichier']}  ({info['lignes']} lignes)")

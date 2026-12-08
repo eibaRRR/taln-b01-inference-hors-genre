@@ -19,11 +19,10 @@ La sonde tient en trois règles.
 Le seuil de 0,5 est fixé avant toute mesure. Il n'est jamais ajusté sur les
 résultats. La confiance vaut le Jaccard pour un entailment et son complément pour
 un neutral : ce n'est donc qu'une transformation linéaire du score lexical, et
-c'est précisément ce que la section 3.5 met à l'épreuve.
-
-Les intervalles de confiance viennent d'un bootstrap à 2\,000 tirages
-\cite{efron1979bootstrap}, avec une graine fixe (20261020). Deux exécutions donnent donc les mêmes bornes, ce qui rend
-les écarts comparables.
+c'est précisément ce que la section 3.5 met à l'épreuve. Les intervalles de
+confiance viennent d'un bootstrap à 2\,000 tirages \cite{efron1979bootstrap}, avec
+une graine fixe (20261020). Deux exécutions donnent donc les mêmes bornes, ce qui
+rend les écarts comparables.
 
 \section{Résultats globaux}
 
@@ -50,7 +49,7 @@ séance.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig5_macro_f1_par_genre.pdf}
+  \includegraphics[width=0.90\linewidth]{figures/fig5_macro_f1_par_genre.pdf}
   \caption{Macro-F1 par genre et par variante, avec intervalle bootstrap à 95 \%.
   À gauche le split \emph{matched}, à droite le \emph{mismatched}.}
 \end{figure}
@@ -86,7 +85,7 @@ phrase, ce qui fait grimper le recouvrement sans que la relation logique suive.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.78\linewidth]{figures/fig7_matrices_confusion.pdf}
+  \includegraphics[width=0.66\linewidth]{figures/fig7_matrices_confusion.pdf}
   \caption{Matrices de confusion des deux variantes, en nombre de lignes.
   Lignes : vérité ; colonnes : prédiction.}
 \end{figure}
@@ -112,24 +111,23 @@ on ne garde que les plus sûrs et on regarde le risque moyen sur la partie gard�
 \begin{table}[H]
   \centering
   \caption{Risque conditionnel pour différentes couvertures.}
-  \tabfit{tables/tab_risque_couverture.tex}
+  {\small\tabfit{tables/tab_risque_couverture.tex}}
 \end{table}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.82\linewidth]{figures/fig6_risque_couverture.pdf}
-  \caption{Risque conditionnel en fonction de la couverture, pour les deux
-  variantes. Une courbe plate signifie que la confiance ne trie rien.}
+  \includegraphics[width=0.53\linewidth]{figures/fig6_risque_couverture.pdf}
+  \caption{Risque conditionnel selon la couverture. Une courbe plate signifie
+  que la confiance ne trie rien.}
 \end{figure}
 
 Le résultat est net. Sur le split \emph{matched}, le risque passe de 0,566 à
-couverture totale à 0,537 quand on abandonne la moitié des exemples. Quarante
-points de couverture en moins pour trois points de risque en moins : le tri ne
-fonctionne pas. L'AURC le confirme, à 0,542 et 0,510, soit à peine mieux qu'un
-tri aléatoire.
+couverture totale à 0,537 quand on abandonne la moitié des exemples : quarante
+points de couverture pour trois points de risque. L'AURC le confirme (0,542 et
+0,510), à peine mieux qu'un tri aléatoire.
 
 Le cas 142643c explique pourquoi. La sonde lui donne la confiance maximale (1,00)
-parce que le Jaccard vaut 0,75. C'est pourtant le seul exemple du lot où elle se
+parce que le Jaccard vaut 0,75, alors que c'est le seul exemple du lot où elle se
 trompe lourdement. La confiance mesure la densité lexicale, pas la certitude
 logique.
 
@@ -138,12 +136,9 @@ logique.
 Quatre résultats tiennent.
 
 \begin{itemize}
-  \item La variante minimale est la seule qui préserve les indices utiles
-        (quantités, négations) tout en normalisant la surface.
-  \item Le gain de la variante agressive est faible et non séparé statistiquement.
-        Il ne justifie pas la perte d'information.
-  \item L'écart entre genres est plus grand que l'écart entre splits, ce qui
-        déplace l'analyse vers le genre et non vers la moyenne.
-  \item La confiance heuristique n'est pas un score de rejet. Il faut un modèle
-        calibré, ou au minimum une probabilité estimée.
+  \item La variante minimale est la seule qui préserve quantités et négations.
+  \item Le gain de la variante agressive n'est pas séparé statistiquement.
+  \item L'écart entre genres (0,118) dépasse l'écart entre splits (0,034) :
+        l'analyse doit se lire par genre, pas en moyenne.
+  \item La confiance heuristique ne permet pas de rejeter les cas douteux.
 \end{itemize}

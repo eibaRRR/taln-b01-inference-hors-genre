@@ -83,11 +83,16 @@
 \usepackage[protrusion=true,expansion=false]{microtype}
 \usepackage{tikz}
 \usepackage{adjustbox}   % reduit un tableau trop large, sans le deformer
+\usepackage{etoolbox}   % retouche locale d'une macro du template
 \newcommand{\tabfit}[1]{\adjustbox{max width=\linewidth}{\input{#1}}}
 \newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
 \usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
 
 % Numerotation des sections en chapitre.section (le rapport a des chapitres)
 \renewcommand{\thesection}{\thechapter.\arabic{section}}
+% La bibliographie ne compte que deux entrees : elle reste sur la page de
+% l'annexe au lieu d'ouvrir une page presque vide.
+\patchcmd{\thebibliography}{\chapter*}{\section*}{}{}
+\patchcmd{\thebibliography}{\@mkboth}{\@mkboth}{}{}
 \lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,
         rulecolor=\color{black!35},columns=fullflexible}
