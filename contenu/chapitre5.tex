@@ -1,0 +1,177 @@
+\chapter{Cas contrôlés, limites et interface}
+
+\section{Justifier une décision paire par paire}
+
+Les cas concrets ont ouvert cette partie, avant l'interface. Le cas
+\texttt{522e} a été une reformulation dans le sens de l'implication. Dans
+\texttt{117487n}, l'hypothèse a ajouté un événement absent de la question de
+départ. Le cas \texttt{9616c} a opposé des directions et des destinations
+différentes. Les deux cas difficiles du chapitre 3 sont restés dans le même
+suivi. Les autres lignes du tableau ont montré des désaccords ou des erreurs
+choisis dans \emph{mismatched}.
+
+\begin{table}[H]
+  \centering
+  \caption{Classes prédites et probabilités maximales confrontées à l'annotation.}
+  \nliCaseTable
+\end{table}
+
+\subsection{Retrait d'un mot}
+Pour chaque cas, un mot a été retiré à tour de rôle, l'autre phrase restant
+fixe. La probabilité de la classe prédite a été recalculée à chaque fois. La
+différence a donné une sensibilité locale. Je l'ai lue avec prudence :
+retirer un mot a pu casser la grammaire ou changer le sens. L'annotation a
+donc été justifiée à partir de ce texte, pas par le surlignage.
+
+\subsection{Contrôler mes transformations}
+4 réécritures de style ont été testées : la prémisse a changé, l'hypothèse
+est restée fixe, avec la même relation attendue. Quatre cas de quantité ont
+suivi, avec l'hypothèse changée cette fois. Par exemple, « au moins 80 »
+implique « au moins 70 », sans impliquer « au moins 90 ». La seconde
+hypothèse est restée neutre, car un nombre supérieur est resté possible.
+Deux choses séparées ont ainsi été contrôlées : la forme du texte, puis le nombre.
+
+\begin{table}[H]
+  \centering
+  \caption{Annotation et prédictions par formulation. La flèche relie original et variante.}
+  \nliControlTable
+\end{table}
+
+\section{Style, quantités et règle de décision}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{nli/variantes.pdf}
+  \caption{Tests contrôlés de style et de quantité. Chaque cellule compare la prédiction à l'annotation attendue pour la formulation correspondante.}
+\end{figure}
+
+Les deux tests ont été lus avec des règles différentes. Pour une réécriture
+de style, une classe stable et juste a été demandée sur les deux versions. Pour un
+changement de quantité, la classe a pu devoir changer. Une prédiction stable
+m'a alors signalé un modèle qui ne lisait pas le nombre. Ces huit cas sont
+restés choisis à la main. Je n'en ai tiré aucun taux général par genre.
+
+Un contrôle systématique, dans le code, a complété le test de style sur
+\nliSysN{} paires \emph{mismatched} stratifiées par genre, avec les artefacts
+sauvegardés de la graine canonique 37411. La ponctuation a été retirée de la prémisse,
+sans changer le label attendu. Après ce retrait, l'exactitude a été de
+\nliSysPunctAccLinear{} pour A et de \nliSysPunctAccAlign{} pour B. La
+prédiction de B est restée identique dans
+\nliSysPunctStableAlign{} des cas. Le style a peu changé la donne. Ce contrôle a remplacé le seul test à la
+main pour le style. Les quatre cas de quantité sont restés construits à la
+main, car un nombre changé n'a pas eu de label automatique sûr.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[node distance=.43cm, common/.style={draw,rounded corners=2pt,text width=3.55cm,align=center,minimum height=.88cm,font=\footnotesize},
+    arrow/.style={-{Latex[length=1.6mm]},semithick}]
+  \node[common,fill=black!4] (a) {Scores de classe figés};
+  \node[common,right=of a,fill=black!4] (b) {Température ajustée\\sur calibration};
+  \node[common,right=of b,fill=black!4] (c) {Probabilité maximale\\comparée au seuil};
+  \node[common,below=of c,fill=green!7] (d) {Classe et probabilités\\pour aider la relecture};
+  \node[common,left=of d,fill=red!7] (e) {Signal de relecture\\sous le seuil};
+  \draw[arrow] (a)--(b); \draw[arrow] (b)--(c);
+  \draw[arrow] (c)--(d);
+  \draw[arrow] (c.south west) -- (e.north east);
+  \end{tikzpicture}
+  \caption{Contrat d'affichage. Le seuil signale les scores faibles, tandis que l'utilisateur lit l'extrait et la conclusion.}
+\end{figure}
+
+\paragraph{Ma règle.}
+Le risque résiduel a guidé le budget de relecture. Une contradiction manquée
+a coûté plus cher qu'un neutre signalé pour rien sur une décision sensible.
+MultiNLI ne donne pas ce coût. Il faudra le fixer sur des contenus
+éditoriaux réels, erreurs pondérées selon leur effet. En attendant, j'ai
+signalé sans automatiser.
+
+\Needspace{9cm}
+\section{Interface : comparer les modèles}
+
+Les macro-F1 et leurs intervalles appariés ont été mis dans l'interface, avec
+un filtre par genre. Au clic sur un genre, son effectif et l'incertitude sur
+l'écart entre A et B sont apparus. Un score de partition a ainsi pu être
+distingué du score sur le type de texte relu.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=8.55cm,keepaspectratio]{interface/comparatif.png}
+  \caption{Capture réelle : comparaison sur mismatched. Les deux modèles, leurs intervalles et le filtre par genre utilisent le JSON évalué.}
+\end{figure}
+
+\section{Interface : relire et régler le rejet}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=7.8cm,keepaspectratio]{interface/cas.png}
+  \caption{Capture réelle : cas 142643c. Le modèle peut avoir une confiance élevée malgré une annotation de contradiction. Le détail d'un mot retiré apparaît au clic.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=7.4cm,keepaspectratio]{interface/rejet.png}
+  \caption{Capture réelle : seuil de rejet sur mismatched. Le sélecteur permet de faire varier le compromis, avec retour au seuil fixé sur la calibration.}
+\end{figure}
+
+Sur la vue de relecture, les probabilités sont restées visibles même quand la
+classe est restée la même. Sur la vue de rejet, le curseur a fait varier le
+compromis couverture et risque. Je suis toujours revenu au seuil fixé sur la
+calibration pour lire le résultat évalué dans ce rapport.
+
+\section{Interface : audit et mobile}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{.64\linewidth}
+    \includegraphics[width=\linewidth]{interface/audit.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.32\linewidth}
+    \includegraphics[width=\linewidth,height=7.45cm,keepaspectratio]{interface/mobile.png}
+  \end{minipage}
+  \caption{Captures réelles : à gauche, traçabilité et collisions dans les données ; à droite, comparaison sur un écran mobile.}
+\end{figure}
+
+\subsection{Vérification fonctionnelle}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Scénarios exécutés sur les deux tailles d'écran par Playwright.}
+  \begin{tabular}{p{3.65cm}p{8.85cm}}
+    \toprule
+    Fonction & Résultat attendu et vérifié \\
+    \midrule
+    Comparer & Le filtre matched/mismatched change les effectifs et les genres affichés. \\
+    Inspecter un cas & Le clic sur un mot affiche la variation de probabilité et la variante de quantité peut être consultée. \\
+    Régler le rejet & Le curseur actualise couverture et risque ; le retour au seuil de calibration restitue le réglage publié. \\
+    Auditer et télécharger & Les collisions d'identifiants sont consultables et le bouton Rapport sert le PDF EMSI. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Les tests Playwright ont couvert ces fonctions sur les deux tailles d'écran.
+Les vues de comparaison et ce rapport ont lu le même JSON de résultats.
+Aucun entraînement n'a lieu dans le navigateur : les décisions affichées ont
+déjà été calculées et vérifiées.
+
+\section{Limites}
+Mes limites ne sont pas nombreuses. Elles tiennent en quelques points simples.
+
+\begin{itemize}
+  \item Trois graines seulement (3 au total : 37411, 37412, 37413).
+  Écart-type inter-graines de B :
+  \nliSeedSdAlignMatched{} en \emph{matched}, \nliSeedSdAlignMismatch{} en
+  \emph{mismatched}. Pour A : \nliSeedSdLinearMatched{} et
+  \nliSeedSdLinearMismatch{}.
+  \item Intervalles par genre corrigés dans le code
+  (\texttt{report\_metrics.py}) : 99,5\,\% après Bonferroni.
+  \item Style testé en systématique sur \nliSysN{} paires. Quantité : quatre
+  cas faits à la main, aucun taux général par genre.
+  \item Latence mesurée par paire seule (batch de 1 ; lot au chapitre 2) :
+  médiane \nliLatencyMedLinear{} (A) et \nliLatencyMedAlign{} (B). Charge
+  concurrente non mesurée.
+  \item Coût d'une erreur non fixé (facteur de 1 à 10 testé dans le code).
+  MultiNLI ne donne pas ce coût. Au seuil figé, le risque résiduel laisse
+  \nliAlignRisk{} d'erreurs parmi les paires gardées.
+\end{itemize}
+
+B a donc aidé à trier les paires. La relecture humaine est restée nécessaire
+sur les décisions sensibles.

@@ -1,0 +1,20 @@
+{
+  "37411": {
+    "iterations": 429,
+    "seconds": 55.009468099917285,
+    "validation_matched": 0.5776218015606426,
+    "validation_mismatched": 0.585597261983939
+  },
+  "37412": {
+    "iterations": 429,
+    "seconds": 93.10805740009528,
+    "validation_matched": 0.5776218015606426,
+    "validation_mismatched": 0.585597261983939
+  },
+  "37413": {
+    "iterations": 429,
+    "seconds": 101.8124968999764,
+    "validation_matched": 0.5776218015606426,
+    "validation_mismatched": 0.585597261983939
+  }
+}

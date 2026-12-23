@@ -1,0 +1,3932 @@
+[
+  {
+    "slide": 1,
+    "texts": [
+      {
+        "left": 136,
+        "top": 92,
+        "width": 1500,
+        "height": 39.09375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 34,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 39.1,
+        "letterSpacing": 2.72,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "PROJET B01 · GROUPE 2 · MULTINLI",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 34,
+                "letterSpacing": 2.72
+              }
+            ],
+            "width": 739.84375
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 164,
+        "width": 1700,
+        "height": 266.21875,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 128,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 133.12,
+        "letterSpacing": -2.304,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Analyse d'inférence",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 128,
+                "letterSpacing": -2.304
+              }
+            ],
+            "width": 1250.796875
+          },
+          {
+            "runs": [
+              {
+                "text": "hors genre",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 128,
+                "letterSpacing": -2.304
+              }
+            ],
+            "width": 685.09375
+          }
+        ]
+      },
+      {
+        "left": 136,
+        "top": 464,
+        "width": 1650,
+        "height": 29.890625,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 26,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 29.9,
+        "letterSpacing": 0.78,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Réalisé par MAAROUFI Rabie · Module TALN · Tuteur EMSI : Soumaya LOUKILI",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 26,
+                "letterSpacing": 0.78
+              }
+            ],
+            "width": 1179.359375
+          }
+        ]
+      },
+      {
+        "left": 136,
+        "top": 522,
+        "width": 1650,
+        "height": 50.59375,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 44,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 50.6,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Une conclusion tient-elle quand le texte change de genre ?",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 44,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 1077.015625
+          }
+        ]
+      },
+      {
+        "left": 190,
+        "top": 648,
+        "width": 340,
+        "height": 52.890625,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 46,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Prémisse",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 46,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 180.609375
+          }
+        ]
+      },
+      {
+        "left": 1388,
+        "top": 648,
+        "width": 340,
+        "height": 52.890625,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 46,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Hypothèse",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 46,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 212.203125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slide": 2,
+    "texts": [
+      {
+        "left": 128,
+        "top": 88,
+        "width": 1700,
+        "height": 104,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 100,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 104,
+        "letterSpacing": -1.8,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Trois façons de conclure",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 100,
+                "letterSpacing": -1.8
+              }
+            ],
+            "width": 1213.015625
+          }
+        ]
+      },
+      {
+        "left": 200,
+        "top": 696,
+        "width": 400,
+        "height": 52.890625,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 46,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "implication",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 46,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 224.765625
+          }
+        ]
+      },
+      {
+        "left": 760,
+        "top": 696,
+        "width": 400,
+        "height": 52.890625,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 46,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "neutre",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 46,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 131.296875
+          }
+        ]
+      },
+      {
+        "left": 1320,
+        "top": 696,
+        "width": 400,
+        "height": 52.890625,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 46,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "contradiction",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 46,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 265.921875
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 838,
+        "width": 1664,
+        "height": 32.1875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 28,
+        "fontWeight": "400",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 32.2,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "PRÉMISSE",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              },
+              {
+                "text": "  All of the islands are now officially and proudly part of France, not colonies as they were for some three centuries.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 28,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 1433.265625
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 886,
+        "width": 1664,
+        "height": 32.1875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 28,
+        "fontWeight": "400",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 32.2,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "HYPOTHÈSE",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              },
+              {
+                "text": "  The islands are part of France now instead of just colonies.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 28,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 811.734375
+          }
+        ]
+      },
+      {
+        "left": 0,
+        "top": 948,
+        "width": 1920,
+        "height": 25.296875,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 22,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 25.3,
+        "letterSpacing": 0.88,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "EXEMPLE RÉEL · 522e · GENRE TRAVEL · IMPLICATION",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 22,
+                "letterSpacing": 0.88
+              }
+            ],
+            "width": 675.84375
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slide": 3,
+    "texts": [
+      {
+        "left": 128,
+        "top": 88,
+        "width": 1700,
+        "height": 110.234375,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 106,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 110.24,
+        "letterSpacing": -1.908,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Deux lecteurs",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 106,
+                "letterSpacing": -1.908
+              }
+            ],
+            "width": 722.53125
+          }
+        ]
+      },
+      {
+        "left": 150,
+        "top": 232,
+        "width": 100,
+        "height": 104,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 104,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 104,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "A",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 104,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 78.875
+          }
+        ]
+      },
+      {
+        "left": 252,
+        "top": 270,
+        "width": 660,
+        "height": 35.640625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 31,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 35.65,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "TF-IDF + régression logistique",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 31,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 392.28125
+          }
+        ]
+      },
+      {
+        "left": 200,
+        "top": 451,
+        "width": 200,
+        "height": 48.296875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 42,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 48.3,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "TF-IDF",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 42,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 120.625
+          }
+        ]
+      },
+      {
+        "left": 170,
+        "top": 506,
+        "width": 260,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "P · H · minimum",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 207
+          }
+        ]
+      },
+      {
+        "left": 592,
+        "top": 462,
+        "width": 280,
+        "height": 43.6875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "régression",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 170.359375
+          }
+        ]
+      },
+      {
+        "left": 592,
+        "top": 510,
+        "width": 280,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0.46,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "logistique",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0.46
+              }
+            ],
+            "width": 142.609375
+          }
+        ]
+      },
+      {
+        "left": 1004,
+        "top": 232,
+        "width": 100,
+        "height": 104,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 104,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 104,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "B",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 104,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 78.765625
+          }
+        ]
+      },
+      {
+        "left": 1106,
+        "top": 270,
+        "width": 600,
+        "height": 35.640625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 31,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 35.65,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "réseau d'alignement",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 31,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 273.234375
+          }
+        ]
+      },
+      {
+        "left": 1060,
+        "top": 348,
+        "width": 200,
+        "height": 29.890625,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 26,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 29.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "alignement",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 26,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 127.59375
+          }
+        ]
+      },
+      {
+        "left": 1094,
+        "top": 406,
+        "width": 246,
+        "height": 36.796875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 32,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 36.8,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "jetons P",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 32,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 109.671875
+          }
+        ]
+      },
+      {
+        "left": 1452,
+        "top": 406,
+        "width": 246,
+        "height": 36.796875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 32,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 36.8,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "jetons H",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 32,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 112.265625
+          }
+        ]
+      },
+      {
+        "left": 1045,
+        "top": 509,
+        "width": 162,
+        "height": 31.046875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 27,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 31.05,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "source",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 76.78125
+          }
+        ]
+      },
+      {
+        "left": 1225,
+        "top": 509,
+        "width": 162,
+        "height": 31.046875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 27,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 31.05,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "aligné",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 71.1875
+          }
+        ]
+      },
+      {
+        "left": 1405,
+        "top": 509,
+        "width": 162,
+        "height": 31.046875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 27,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 31.05,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "différence",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 116.53125
+          }
+        ]
+      },
+      {
+        "left": 1585,
+        "top": 509,
+        "width": 162,
+        "height": 31.046875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 27,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 31.05,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "produit",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 86.921875
+          }
+        ]
+      },
+      {
+        "left": 1010,
+        "top": 566,
+        "width": 330,
+        "height": 25.296875,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 22,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 25.3,
+        "letterSpacing": 0.44,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "quatre comparaisons",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 22,
+                "letterSpacing": 0.44
+              }
+            ],
+            "width": 259.171875
+          }
+        ]
+      },
+      {
+        "left": 1150,
+        "top": 609,
+        "width": 492,
+        "height": 35.640625,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 31,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 35.65,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "pooling",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 31,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 101.53125
+          }
+        ]
+      },
+      {
+        "left": 1150,
+        "top": 648,
+        "width": 492,
+        "height": 25.296875,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 22,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 25.3,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "moyenne + max",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 22,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 171.609375
+          }
+        ]
+      },
+      {
+        "left": 150,
+        "top": 732,
+        "width": 700,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "A = 65 000 traits",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 201.125
+          }
+        ]
+      },
+      {
+        "left": 150,
+        "top": 776,
+        "width": 740,
+        "height": 27.59375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.48,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "solveur convergé · 429 itérations",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.48
+              }
+            ],
+            "width": 491.046875
+          }
+        ]
+      },
+      {
+        "left": 1004,
+        "top": 732,
+        "width": 760,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "B = 1 486 723 paramètres",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 319.015625
+          }
+        ]
+      },
+      {
+        "left": 1004,
+        "top": 776,
+        "width": 760,
+        "height": 27.59375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.48,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "dimension 48 · troncature 68/32",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.48
+              }
+            ],
+            "width": 461.28125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slide": 4,
+    "texts": [
+      {
+        "left": 128,
+        "top": 88,
+        "width": 1700,
+        "height": 110.234375,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 106,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 110.24,
+        "letterSpacing": -1.908,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "B lit ",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 106,
+                "letterSpacing": -1.908
+              },
+              {
+                "text": "mieux",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 106,
+                "letterSpacing": -1.908
+              },
+              {
+                "text": ", même ailleurs",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 106,
+                "letterSpacing": -1.908
+              }
+            ],
+            "width": 1380.953125
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 298,
+        "width": 1040,
+        "height": 230.71875,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 112,
+        "fontWeight": "400",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 115.36,
+        "letterSpacing": -1.344,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Le pont tient.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 112,
+                "letterSpacing": -1.344
+              }
+            ],
+            "width": 646.796875
+          },
+          {
+            "runs": [
+              {
+                "text": "Le pont cède.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "italic",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 112,
+                "letterSpacing": -1.344
+              }
+            ],
+            "width": 637.90625
+          }
+        ]
+      },
+      {
+        "left": 1150,
+        "top": 330,
+        "width": 642,
+        "height": 132,
+        "align": "right",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 132,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 132,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "+0,032",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 132,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 486.375
+          }
+        ]
+      },
+      {
+        "left": 1150,
+        "top": 478,
+        "width": 642,
+        "height": 34.5,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 30,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 34.5,
+        "letterSpacing": 1.2,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "HORS GENRE",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 30,
+                "letterSpacing": 1.2
+              }
+            ],
+            "width": 192
+          }
+        ]
+      },
+      {
+        "left": 1150,
+        "top": 526,
+        "width": 642,
+        "height": 32.1875,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 28,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 32.2,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "genres vus (matched) : ",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 28,
+                "letterSpacing": 0
+              },
+              {
+                "text": "+0,040",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 28,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 354.203125
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 566,
+        "width": 900,
+        "height": 27.59375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.96,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "MACRO-F1 · GENRES JAMAIS VUS",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.96
+              }
+            ],
+            "width": 430.09375
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 602,
+        "width": 80,
+        "height": 52.890625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 46,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "A",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 46,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 26.359375
+          }
+        ]
+      },
+      {
+        "left": 1410,
+        "top": 606,
+        "width": 240,
+        "height": 43.6875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,5856",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 107.921875
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 676,
+        "width": 80,
+        "height": 52.890625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 46,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "B",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 46,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 27.84375
+          }
+        ]
+      },
+      {
+        "left": 1470,
+        "top": 680,
+        "width": 240,
+        "height": 43.6875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,6175",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 107.921875
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slide": 5,
+    "texts": [
+      {
+        "left": 128,
+        "top": 70,
+        "width": 1700,
+        "height": 104,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 100,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 104,
+        "letterSpacing": -1.8,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Le transfert échoue parfois",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 100,
+                "letterSpacing": -1.8
+              }
+            ],
+            "width": 1346.671875
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 196,
+        "width": 1100,
+        "height": 43.6875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Cinq gains tiennent, cinq restent incertains.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 695.859375
+          }
+        ]
+      },
+      {
+        "left": 1272,
+        "top": 208,
+        "width": 520,
+        "height": 24.140625,
+        "align": "right",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 21,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 24.15,
+        "letterSpacing": 0.63,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "INTERVALLES BONFERRONI · 99,5 %",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 21,
+                "letterSpacing": 0.63
+              }
+            ],
+            "width": 410.140625
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 290,
+        "width": 320,
+        "height": 28.75,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 25,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 28.75,
+        "letterSpacing": 1.25,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "GENRES VUS",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 25,
+                "letterSpacing": 1.25
+              }
+            ],
+            "width": 162.5
+          }
+        ]
+      },
+      {
+        "left": 992,
+        "top": 290,
+        "width": 360,
+        "height": 28.75,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 25,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 28.75,
+        "letterSpacing": 1.25,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "GENRES JAMAIS VUS",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 25,
+                "letterSpacing": 1.25
+              }
+            ],
+            "width": 276.25
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 363,
+        "width": 320,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Fiction",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 88.6875
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 425,
+        "width": 320,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Administration",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 192
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 487,
+        "width": 320,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Presse Slate",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 155.671875
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 549,
+        "width": 320,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Téléphone",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 134.9375
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 611,
+        "width": 320,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Guide de voyage",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 210.671875
+          }
+        ]
+      },
+      {
+        "left": 992,
+        "top": 363,
+        "width": 330,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Face à face",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 138.25
+          }
+        ]
+      },
+      {
+        "left": 992,
+        "top": 425,
+        "width": 330,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Lettres",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 89.671875
+          }
+        ]
+      },
+      {
+        "left": 992,
+        "top": 487,
+        "width": 330,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "11-Septembre",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 181.453125
+          }
+        ]
+      },
+      {
+        "left": 992,
+        "top": 549,
+        "width": 330,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Ouvrages OUP",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 184.234375
+          }
+        ]
+      },
+      {
+        "left": 992,
+        "top": 611,
+        "width": 330,
+        "height": 34.5,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 30,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 34.5,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Revue Verbatim",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 30,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 202.875
+          }
+        ]
+      },
+      {
+        "left": 537,
+        "top": 690,
+        "width": 90,
+        "height": 23,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 23,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 20,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 12
+          }
+        ]
+      },
+      {
+        "left": 675,
+        "top": 690,
+        "width": 90,
+        "height": 23,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 23,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,04",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 20,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 48
+          }
+        ]
+      },
+      {
+        "left": 814,
+        "top": 690,
+        "width": 90,
+        "height": 23,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 23,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,08",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 20,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 48
+          }
+        ]
+      },
+      {
+        "left": 1401,
+        "top": 690,
+        "width": 90,
+        "height": 23,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 23,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 20,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 12
+          }
+        ]
+      },
+      {
+        "left": 1539,
+        "top": 690,
+        "width": 90,
+        "height": 23,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 23,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,04",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 20,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 48
+          }
+        ]
+      },
+      {
+        "left": 1678,
+        "top": 690,
+        "width": 90,
+        "height": 23,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 23,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,08",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 20,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 48
+          }
+        ]
+      },
+      {
+        "left": 478,
+        "top": 722,
+        "width": 450,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0.46,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "écart B − A · macro-F1",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0.46
+              }
+            ],
+            "width": 313.734375
+          }
+        ]
+      },
+      {
+        "left": 1342,
+        "top": 722,
+        "width": 450,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0.46,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "écart B − A · macro-F1",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0.46
+              }
+            ],
+            "width": 313.734375
+          }
+        ]
+      },
+      {
+        "left": 672,
+        "top": 776,
+        "width": 300,
+        "height": 31.046875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 27,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 31.05,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "exclut zéro",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 123.625
+          }
+        ]
+      },
+      {
+        "left": 1046,
+        "top": 776,
+        "width": 320,
+        "height": 31.046875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 27,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 31.05,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "traverse zéro",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 147.8125
+          }
+        ]
+      },
+      {
+        "left": 0,
+        "top": 850,
+        "width": 1920,
+        "height": 50.59375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 44,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 50.6,
+        "letterSpacing": 1.32,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "5 genres sur 10",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 44,
+                "letterSpacing": 1.32
+              }
+            ],
+            "width": 415.8125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slide": 6,
+    "texts": [
+      {
+        "left": 128,
+        "top": 76,
+        "width": 1700,
+        "height": 97.75,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 94,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 97.76,
+        "letterSpacing": -1.692,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Le filtre aide, il ne juge pas",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 94,
+                "letterSpacing": -1.692
+              }
+            ],
+            "width": 1243.625
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 190,
+        "width": 1080,
+        "height": 43.6875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Un tiers des paires gardées reste faux.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 602.40625
+          }
+        ]
+      },
+      {
+        "left": 260,
+        "top": 292,
+        "width": 420,
+        "height": 27.59375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.48,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Risque des paires gardées",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.48
+              }
+            ],
+            "width": 372
+          }
+        ]
+      },
+      {
+        "left": 876,
+        "top": 292,
+        "width": 240,
+        "height": 27.59375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.72,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "cible 80 %",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.72
+              }
+            ],
+            "width": 151.203125
+          }
+        ]
+      },
+      {
+        "left": 190,
+        "top": 745,
+        "width": 58,
+        "height": 26.4375,
+        "align": "right",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 13.8125
+          }
+        ]
+      },
+      {
+        "left": 190,
+        "top": 554,
+        "width": 58,
+        "height": 26.4375,
+        "align": "right",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,2",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 41.40625
+          }
+        ]
+      },
+      {
+        "left": 190,
+        "top": 363,
+        "width": 58,
+        "height": 26.4375,
+        "align": "right",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,4",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 41.40625
+          }
+        ]
+      },
+      {
+        "left": 210,
+        "top": 768,
+        "width": 100,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 13.8125
+          }
+        ]
+      },
+      {
+        "left": 670,
+        "top": 768,
+        "width": 100,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,5",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 41.40625
+          }
+        ]
+      },
+      {
+        "left": 1130,
+        "top": 768,
+        "width": 100,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "1",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 13.8125
+          }
+        ]
+      },
+      {
+        "left": 260,
+        "top": 816,
+        "width": 920,
+        "height": 28.75,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 25,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 28.75,
+        "letterSpacing": 0.5,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Couverture",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 25,
+                "letterSpacing": 0.5
+              }
+            ],
+            "width": 155
+          }
+        ]
+      },
+      {
+        "left": 370,
+        "top": 350,
+        "width": 260,
+        "height": 29.890625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 26,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 29.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "A · TF-IDF",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 26,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 103.15625
+          }
+        ]
+      },
+      {
+        "left": 720,
+        "top": 350,
+        "width": 280,
+        "height": 29.890625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 26,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 29.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "B · alignement",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 26,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 158.265625
+          }
+        ]
+      },
+      {
+        "left": 1450,
+        "top": 276,
+        "width": 280,
+        "height": 26.4375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0.92,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "SEUIL GELÉ",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0.92
+              }
+            ],
+            "width": 147.203125
+          }
+        ]
+      },
+      {
+        "left": 1450,
+        "top": 306,
+        "width": 280,
+        "height": 36.796875,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 32,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 36.8,
+        "letterSpacing": 0.64,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "0,445",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 32,
+                "letterSpacing": 0.64
+              }
+            ],
+            "width": 99.203125
+          }
+        ]
+      },
+      {
+        "left": 1220,
+        "top": 404,
+        "width": 580,
+        "height": 140,
+        "align": "center",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 140,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 140,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "33,3 %",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 140,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 466.90625
+          }
+        ]
+      },
+      {
+        "left": 1200,
+        "top": 562,
+        "width": 620,
+        "height": 28.75,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 25,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 28.75,
+        "letterSpacing": 0.75,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "B · RISQUE PARMI LES PAIRES GARDÉES",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 25,
+                "letterSpacing": 0.75
+              }
+            ],
+            "width": 551.25
+          }
+        ]
+      },
+      {
+        "left": 1210,
+        "top": 610,
+        "width": 600,
+        "height": 33.34375,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 29,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 33.35,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "80,6 % de couverture",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 29,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 261.71875
+          }
+        ]
+      },
+      {
+        "left": 1210,
+        "top": 654,
+        "width": 600,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0.23,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "7 924 paires gardées sur 9 832",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0.23
+              }
+            ],
+            "width": 420.90625
+          }
+        ]
+      },
+      {
+        "left": 1210,
+        "top": 690,
+        "width": 600,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 0.23,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "A · TF-IDF : 37,0 %",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 23,
+                "letterSpacing": 0.23
+              }
+            ],
+            "width": 266.578125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slide": 7,
+    "texts": [
+      {
+        "left": 128,
+        "top": 66,
+        "width": 1000,
+        "height": 87.359375,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 84,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 87.36,
+        "letterSpacing": -1.512,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Confiant, et faux",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 84,
+                "letterSpacing": -1.512
+              }
+            ],
+            "width": 690.765625
+          }
+        ]
+      },
+      {
+        "left": 980,
+        "top": 92,
+        "width": 812,
+        "height": 29.890625,
+        "align": "right",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 26,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 29.9,
+        "letterSpacing": 1.04,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "CAS 142643c · GOVERNMENT · CONTRADICTION",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 26,
+                "letterSpacing": 1.04
+              }
+            ],
+            "width": 665.609375
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 196,
+        "width": 640,
+        "height": 104,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 104,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 104,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "développer",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 104,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 599.125
+          }
+        ]
+      },
+      {
+        "left": 1150,
+        "top": 196,
+        "width": 520,
+        "height": 104,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 104,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 104,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "éliminer",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 104,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 459.734375
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 366,
+        "width": 300,
+        "height": 28.75,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 25,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 28.75,
+        "letterSpacing": 1.25,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "PRÉMISSE",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 25,
+                "letterSpacing": 1.25
+              }
+            ],
+            "width": 130
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 402,
+        "width": 920,
+        "height": 76.65625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 27,
+        "fontWeight": "400",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 38.34,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "The standard technology assumptions of scenario A were used by EIA",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 773.59375
+          },
+          {
+            "runs": [
+              {
+                "text": "in the development of the AEO2001 reference case projections.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 702.84375
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 524,
+        "width": 300,
+        "height": 28.75,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 25,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 28.75,
+        "letterSpacing": 1.25,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "HYPOTHÈSE",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 25,
+                "letterSpacing": 1.25
+              }
+            ],
+            "width": 146.25
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 560,
+        "width": 920,
+        "height": 76.65625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 27,
+        "fontWeight": "400",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 38.34,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "EIA used the standard technology assumptions to ",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              },
+              {
+                "text": "eliminate",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 676.34375
+          },
+          {
+            "runs": [
+              {
+                "text": "the AEO2001 reference case projections.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 27,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 449.546875
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 676,
+        "width": 920,
+        "height": 24.140625,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 21,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 24.15,
+        "letterSpacing": 0.84,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "TEXTE RÉEL · VALIDATION MATCHED · RECOUVREMENT LEXICAL 0,75",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 21,
+                "letterSpacing": 0.84
+              }
+            ],
+            "width": 792.96875
+          }
+        ]
+      },
+      {
+        "left": 1100,
+        "top": 366,
+        "width": 300,
+        "height": 28.75,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 25,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 28.75,
+        "letterSpacing": 1.25,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "PRÉDICTIONS",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 25,
+                "letterSpacing": 1.25
+              }
+            ],
+            "width": 178.75
+          }
+        ]
+      },
+      {
+        "left": 1124,
+        "top": 420,
+        "width": 44,
+        "height": 43.6875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "A",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 21.78125
+          }
+        ]
+      },
+      {
+        "left": 1180,
+        "top": 424,
+        "width": 340,
+        "height": 36.796875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 32,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 36.8,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "implication",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 32,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 156.359375
+          }
+        ]
+      },
+      {
+        "left": 1560,
+        "top": 420,
+        "width": 208,
+        "height": 43.6875,
+        "align": "right",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "58,3 %",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 111.765625
+          }
+        ]
+      },
+      {
+        "left": 1124,
+        "top": 518,
+        "width": 44,
+        "height": 43.6875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(246, 241, 231)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "B",
+                "color": "rgb(246, 241, 231)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 23
+          }
+        ]
+      },
+      {
+        "left": 1180,
+        "top": 522,
+        "width": 340,
+        "height": 36.796875,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 32,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(246, 241, 231)",
+        "lineHeight": 36.8,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "implication",
+                "color": "rgb(246, 241, 231)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 32,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 156.359375
+          }
+        ]
+      },
+      {
+        "left": 1560,
+        "top": 518,
+        "width": 208,
+        "height": 43.6875,
+        "align": "right",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 38,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(246, 241, 231)",
+        "lineHeight": 43.7,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "73,9 %",
+                "color": "rgb(246, 241, 231)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 38,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 111.765625
+          }
+        ]
+      },
+      {
+        "left": 1100,
+        "top": 622,
+        "width": 110,
+        "height": 27.59375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.96,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "VÉRITÉ",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.96
+              }
+            ],
+            "width": 92.171875
+          }
+        ]
+      },
+      {
+        "left": 1210,
+        "top": 611,
+        "width": 300,
+        "height": 41.390625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 36,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 41.4,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "contradiction",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 36,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 213.921875
+          }
+        ]
+      },
+      {
+        "left": 1100,
+        "top": 674,
+        "width": 680,
+        "height": 29.890625,
+        "align": "start",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 26,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 29.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Les deux modèles prédisent une implication.",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 26,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 489.9375
+          }
+        ]
+      },
+      {
+        "left": 0,
+        "top": 838,
+        "width": 1920,
+        "height": 52.890625,
+        "align": "center",
+        "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+        "fontSize": 46,
+        "fontWeight": "600",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.9,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Mêmes mots. Sens opposé.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "600",
+                "fontStyle": "normal",
+                "fontFamily": "\"Source Sans 3\", \"Trebuchet MS\", sans-serif",
+                "fontSize": 46,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 530.78125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slide": 8,
+    "texts": [
+      {
+        "left": 128,
+        "top": 66,
+        "width": 1700,
+        "height": 87.359375,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 84,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 87.36,
+        "letterSpacing": -1.512,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Un meilleur lecteur, pas un juge",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 84,
+                "letterSpacing": -1.512
+              }
+            ],
+            "width": 1332.296875
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 850,
+        "width": 880,
+        "height": 28.75,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 25,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 28.75,
+        "letterSpacing": 0.75,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Capture réelle · Cas annotés · 142643c",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 25,
+                "letterSpacing": 0.75
+              }
+            ],
+            "width": 598.5
+          }
+        ]
+      },
+      {
+        "left": 128,
+        "top": 910,
+        "width": 293,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 1.15,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Comparer",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", monospace",
+                "fontSize": 23,
+                "letterSpacing": 1.15
+              }
+            ],
+            "width": 119.609375
+          }
+        ]
+      },
+      {
+        "left": 421,
+        "top": 910,
+        "width": 293,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 1.15,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Relire",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", monospace",
+                "fontSize": 23,
+                "letterSpacing": 1.15
+              }
+            ],
+            "width": 89.703125
+          }
+        ]
+      },
+      {
+        "left": 715,
+        "top": 910,
+        "width": 293,
+        "height": 26.4375,
+        "align": "center",
+        "fontFamily": "\"IBM Plex Mono\", monospace",
+        "fontSize": 23,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 26.45,
+        "letterSpacing": 1.15,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Signaler",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", monospace",
+                "fontSize": 23,
+                "letterSpacing": 1.15
+              }
+            ],
+            "width": 119.609375
+          }
+        ]
+      },
+      {
+        "left": 1064,
+        "top": 188,
+        "width": 728,
+        "height": 108,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 108,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 108,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "+0,032",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 108,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 397.9375
+          }
+        ]
+      },
+      {
+        "left": 1064,
+        "top": 300,
+        "width": 728,
+        "height": 27.59375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.96,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "GAIN HORS GENRE",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.96
+              }
+            ],
+            "width": 230.40625
+          }
+        ]
+      },
+      {
+        "left": 1064,
+        "top": 352,
+        "width": 728,
+        "height": 76,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 76,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 76,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "5 genres sur 10",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 76,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 585.515625
+          }
+        ]
+      },
+      {
+        "left": 1064,
+        "top": 436,
+        "width": 728,
+        "height": 27.59375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.72,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "SIGNIFICATIFS APRÈS BONFERRONI",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.72
+              }
+            ],
+            "width": 453.609375
+          }
+        ]
+      },
+      {
+        "left": 1064,
+        "top": 508,
+        "width": 728,
+        "height": 108,
+        "align": "start",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 108,
+        "fontWeight": "700",
+        "fontStyle": "normal",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 108,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "33,3 %",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "700",
+                "fontStyle": "normal",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 108,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 360.1875
+          }
+        ]
+      },
+      {
+        "left": 1064,
+        "top": 620,
+        "width": 728,
+        "height": 27.59375,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 24,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 27.6,
+        "letterSpacing": 0.72,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "ERREURS PARMI LES PAIRES GARDÉES",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 24,
+                "letterSpacing": 0.72
+              }
+            ],
+            "width": 483.84375
+          }
+        ]
+      },
+      {
+        "left": 1064,
+        "top": 678,
+        "width": 728,
+        "height": 23,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(45, 107, 79)",
+        "lineHeight": 23,
+        "letterSpacing": 1.2,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "LIVRABLES",
+                "color": "rgb(45, 107, 79)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 20,
+                "letterSpacing": 1.2
+              }
+            ],
+            "width": 118.8125
+          }
+        ]
+      },
+      {
+        "left": 1064,
+        "top": 708,
+        "width": 728,
+        "height": 23,
+        "align": "start",
+        "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "normal",
+        "color": "rgb(76, 93, 84)",
+        "lineHeight": 23,
+        "letterSpacing": 0.6,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "RAPPORT · TABLEAU DE BORD WEB · PIPELINE REPRODUCTIBLE",
+                "color": "rgb(76, 93, 84)",
+                "fontWeight": "500",
+                "fontStyle": "normal",
+                "fontFamily": "\"IBM Plex Mono\", Consolas, monospace",
+                "fontSize": 20,
+                "letterSpacing": 0.6
+              }
+            ],
+            "width": 680.40625
+          }
+        ]
+      },
+      {
+        "left": 0,
+        "top": 980,
+        "width": 1920,
+        "height": 52.796875,
+        "align": "center",
+        "fontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontSize": 44,
+        "fontWeight": "400",
+        "fontStyle": "italic",
+        "color": "rgb(23, 37, 31)",
+        "lineHeight": 52.8,
+        "letterSpacing": 0,
+        "lines": [
+          {
+            "runs": [
+              {
+                "text": "Il éclaire la décision, il ne la remplace pas.",
+                "color": "rgb(23, 37, 31)",
+                "fontWeight": "400",
+                "fontStyle": "italic",
+                "fontFamily": "Georgia, \"Times New Roman\", serif",
+                "fontSize": 44,
+                "letterSpacing": 0
+              }
+            ],
+            "width": 832.765625
+          }
+        ]
+      }
+    ]
+  }
+]

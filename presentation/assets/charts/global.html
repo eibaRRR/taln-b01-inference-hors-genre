@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../style.css">
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}#chart{width:680px;height:420px}</style>
+</head><body><div id="chart"><svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" role="img" aria-label="Macro-F1 des modèles A et B sur matched et mismatched">
+<circle cx="10" cy="15" r="5" fill="#1F46B8"/><text x="22" y="19" class="svg-label">A · TF-IDF + logistique</text>
+<circle cx="250" cy="15" r="5" fill="#B33B1F"/><text x="262" y="19" class="svg-label">B · alignement neuronal</text>
+<line x1="486" y1="15" x2="508" y2="15" stroke="#5B6761" stroke-width="4" stroke-linecap="round" opacity=".55"/><text x="516" y="19" class="svg-label">IC 95 % apparié</text>
+<line x1="199.5" y1="48" x2="199.5" y2="340" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="199.5" y="364" class="svg-sub" text-anchor="middle">0,58</text>
+<line x1="362.6" y1="48" x2="362.6" y2="340" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="362.6" y="364" class="svg-sub" text-anchor="middle">0,60</text>
+<line x1="525.7" y1="48" x2="525.7" y2="340" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="525.7" y="364" class="svg-sub" text-anchor="middle">0,62</text>
+<line x1="118" y1="340" x2="648" y2="340" stroke="#14201C" stroke-width="1.2" opacity=".55"/>
+<text x="0" y="123" class="svg-rowtitle">MATCHED</text>
+<text x="0" y="141" class="svg-sub">genres vus</text>
+<line x1="118" y1="126" x2="648" y2="126" stroke="#DED8CC" stroke-width="1" stroke-dasharray="2 5" opacity=".8"/>
+<line x1="180.1" y1="126" x2="509.6" y2="126" stroke="#14201C" stroke-width="1.2" stroke-dasharray="3 4" opacity=".5"/>
+<line x1="102.5" y1="126" x2="256.1" y2="126" stroke="#1F46B8" stroke-width="6" stroke-linecap="round" opacity=".38"/>
+<line x1="102.5" y1="126" x2="256.1" y2="126" stroke="#1F46B8" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="180.1" cy="126" r="7.5" fill="#1F46B8" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="180.1" y="109" class="svg-val" text-anchor="middle" fill="#1F46B8">0,578</text>
+<line x1="428.8" y1="126" x2="584.0" y2="126" stroke="#B33B1F" stroke-width="6" stroke-linecap="round" opacity=".38"/>
+<line x1="428.8" y1="126" x2="584.0" y2="126" stroke="#B33B1F" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="509.6" cy="126" r="7.5" fill="#B33B1F" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="509.6" y="109" class="svg-val" text-anchor="middle" fill="#B33B1F">0,618</text>
+<rect x="558" y="92" width="90" height="24" rx="12" fill="#FAF8F2" stroke="#DED8CC" stroke-width="1"/>
+<text x="603.0" y="108.5" class="svg-pill" text-anchor="middle" fill="#B33B1F">Δ +0,040</text>
+<text x="0" y="255" class="svg-rowtitle">MISMATCHED</text>
+<text x="0" y="273" class="svg-sub">genres jamais vus</text>
+<line x1="118" y1="258" x2="648" y2="258" stroke="#DED8CC" stroke-width="1" stroke-dasharray="2 5" opacity=".8"/>
+<line x1="245.2" y1="258" x2="505.3" y2="258" stroke="#14201C" stroke-width="1.2" stroke-dasharray="3 4" opacity=".5"/>
+<line x1="168.8" y1="258" x2="319.0" y2="258" stroke="#1F46B8" stroke-width="6" stroke-linecap="round" opacity=".38"/>
+<line x1="168.8" y1="258" x2="319.0" y2="258" stroke="#1F46B8" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="245.2" cy="258" r="7.5" fill="#1F46B8" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="245.2" y="241" class="svg-val" text-anchor="middle" fill="#1F46B8">0,586</text>
+<line x1="428.1" y1="258" x2="581.5" y2="258" stroke="#B33B1F" stroke-width="6" stroke-linecap="round" opacity=".38"/>
+<line x1="428.1" y1="258" x2="581.5" y2="258" stroke="#B33B1F" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="505.3" cy="258" r="7.5" fill="#B33B1F" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="505.3" y="241" class="svg-val" text-anchor="middle" fill="#B33B1F">0,618</text>
+<rect x="558" y="224" width="90" height="24" rx="12" fill="#FAF8F2" stroke="#DED8CC" stroke-width="1"/>
+<text x="603.0" y="240.5" class="svg-pill" text-anchor="middle" fill="#B33B1F">Δ +0,032</text>
+<text x="0" y="396" class="svg-foot">Barre épaisse : IC 95 % apparié (1 000 bootstraps groupés par prémisse)</text>
+<text x="680" y="396" class="svg-foot" text-anchor="end">Macro-F1 · échelle zoomée</text>
+</svg></div></body></html>

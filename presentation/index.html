@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Inférence hors genre · B01 Groupe 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div id="viewport">
+    <div id="stageWrap">
+
+<section class="slide" id="slide-1" data-title="Inférence hors genre" aria-label="Diapositive 1 : Inférence hors genre">
+  <div class="abs cover-top-rule"></div>
+  <div class="abs" style="left:64px;top:82px;width:760px">
+    <div class="cover-kicker">PROJET TALN&nbsp;&nbsp;·&nbsp;&nbsp;B01 · GROUPE 2</div>
+    <h1 class="cover-title display">Inférence<br>hors genre<span class="accent-dot">.</span></h1>
+    <p class="cover-sub">Une conclusion tient-elle encore quand le texte change&nbsp;?</p>
+    <p class="cover-sub2">Comparaison de deux architectures sur MultiNLI : de la prédiction probabiliste à la décision de relecture éditoriale.</p>
+  </div>
+
+  <div class="abs" style="left:64px;top:512px;display:flex;gap:9px">
+    <span class="chip chip-blue">Implication&nbsp;&nbsp;⇒</span>
+    <span class="chip chip-grey">Neutre&nbsp;&nbsp;∼</span>
+    <span class="chip chip-terra">Contradiction&nbsp;&nbsp;⊥</span>
+  </div>
+
+  <div class="abs cover-meta" style="left:64px;top:610px;line-height:1.7">
+    8 diapositives&nbsp;&nbsp;·&nbsp;&nbsp;≈ 10 min 45&nbsp;&nbsp;·&nbsp;&nbsp;Décembre 2026<br>
+    Méthode de présentation&nbsp;: 4R · Résultat · Répartition · Réglage · Relecture
+  </div>
+  <div class="abs" style="left:64px;top:688px;width:1152px;height:1px;background:var(--rule)"></div>
+
+  <div class="abs cover-panel">
+    <div class="cover-panel-k">REPÈRES DU PROJET</div>
+    <div class="cover-stat">
+      <div class="cover-num">19 647</div>
+      <div class="cover-lab">paires de validation évaluées · 9 815 matched, 9 832 mismatched</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-num terra">+0,032</div>
+      <div class="cover-lab">de macro-F1 hors genre pour B, IC 95&nbsp;% [0,022 ; 0,042]</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-num">33,3 %</div>
+      <div class="cover-lab">d'erreurs résiduelles parmi les 80,6 % de paires conservées par B</div>
+    </div>
+    <div class="cover-legend">
+      <span class="dot" style="background:#1F46B8"></span>A&nbsp;: TF-IDF + logistique &nbsp;&nbsp;
+      <span class="dot" style="background:#B33B1F"></span>B&nbsp;: alignement neuronal<br>
+      Seuil de rejet gelé sur la calibration, jamais réajusté sur les validations.
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" id="slide-2" data-title="Le problème" aria-label="Diapositive 2 : Le problème">
+  <div class="abs kicker hdr-kicker">LE PROBLÈME</div>
+<div class="abs top-meta hdr-meta">02 / 08&nbsp;&nbsp;·&nbsp;&nbsp;Inférence hors genre</div>
+<h2 class="abs headline">Plausible ne veut pas dire justifié.</h2>
+<p class="abs subtext">En contexte éditorial, une conclusion peut être compatible avec l'extrait sans être garantie par lui.</p>
+<div class="abs header-rule"></div>
+
+
+  <div class="abs card rel-card" style="left:64px">
+    <div class="rel-idx">01&nbsp;&nbsp;·&nbsp;&nbsp;IMPLICATION</div>
+    <div class="rel-symbol" style="color:var(--blue);margin-top:8px">⇒</div>
+    <div class="rel-name">La preuve est là.</div>
+    <div class="rel-def">Si la prémisse est vraie, l'hypothèse l'est aussi.</div>
+    <div class="rel-sub">« Le rapport a été publié. » ⇒ « Le rapport existe. »</div>
+    <div class="rel-bottom" style="color:var(--blue)">Relation soutenue par l'extrait</div>
+  </div>
+  <div class="abs card rel-card" style="left:294px">
+    <div class="rel-idx">02&nbsp;&nbsp;·&nbsp;&nbsp;NEUTRE</div>
+    <div class="rel-symbol" style="color:var(--muted);margin-top:8px">∼</div>
+    <div class="rel-name">Preuve absente.</div>
+    <div class="rel-def">Compatible avec l'extrait, mais non démontrée par lui.</div>
+    <div class="rel-sub">« Le rapport a été publié. » ∼ « Un économiste l'a rédigé. »</div>
+    <div class="rel-bottom">Compatible ≠ garanti</div>
+  </div>
+  <div class="abs card rel-card" style="left:524px">
+    <div class="rel-idx">03&nbsp;&nbsp;·&nbsp;&nbsp;CONTRADICTION</div>
+    <div class="rel-symbol" style="color:var(--terra);margin-top:8px">⊥</div>
+    <div class="rel-name">Conflit logique.</div>
+    <div class="rel-def">Les deux phrases ne peuvent pas être vraies ensemble.</div>
+    <div class="rel-sub">« Les dépenses ont augmenté. » ⊥ « Les dépenses ont baissé. »</div>
+    <div class="rel-bottom" style="color:var(--terra)">À repérer en priorité</div>
+  </div>
+
+  <div class="abs card output-strip">
+    <div class="kicker">CE QUE L'OUTIL DOIT RENDRE</div>
+    <div style="display:flex;gap:13px;margin-top:12px">
+      <div class="out-col">
+        <div class="out-num">01&nbsp;&nbsp;PROBABILITÉS</div>
+        <div class="out-title">Trois scores explicites</div>
+        <div class="out-desc">P(Implication), P(Neutre), P(Contradiction)&nbsp;: la confiance ne se cache pas derrière une étiquette.</div>
+      </div>
+      <div class="out-col">
+        <div class="out-num">02&nbsp;&nbsp;RELECTURE</div>
+        <div class="out-title">Un signal de relecture</div>
+        <div class="out-desc">Accepter la relation ou renvoyer la paire à un humain quand le score passe sous le seuil.</div>
+      </div>
+      <div class="out-col">
+        <div class="out-num">03&nbsp;&nbsp;TRAÇABILITÉ</div>
+        <div class="out-title">Une décision contrôlable</div>
+        <div class="out-desc">Scores calibrés, seuil gelé, diagnostics&nbsp;: chaque décision peut être auditée et rejouée.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="abs panel-soft challenge-panel">
+    <div class="kicker kicker-terra">POURQUOI C'EST DIFFICILE</div>
+    <div class="challenge-title display">Le genre change,<br>la relation non.</div>
+    <div class="challenge-text">Un même schéma logique s'exprime dans une fiction, un rapport administratif ou une lettre. Le modèle doit transférer la relation, pas le décor.</div>
+    <div style="margin-top:13px">
+      <div class="challenge-row">
+        <div class="challenge-val">5 → 5</div>
+        <div class="challenge-desc">genres vus à l'entraînement / genres jamais vus en validation</div>
+      </div>
+      <div class="challenge-row">
+        <div class="challenge-val">3</div>
+        <div class="challenge-desc">classes équilibrées dans chaque genre&nbsp;: le hasard plafonne à 33&nbsp;%</div>
+      </div>
+      <div class="challenge-row">
+        <div class="challenge-val">0</div>
+        <div class="challenge-desc">exposition au test officiel&nbsp;: il reste hors du périmètre évalué</div>
+      </div>
+    </div>
+    <div class="challenge-quote">Un score moyen peut cacher un genre où le modèle ne progresse pas, ou régresse.</div>
+  </div>
+  <div class="abs footer-rule"></div>
+<div class="abs footer"><span>B01&nbsp;·&nbsp;Groupe&nbsp;2&nbsp;·&nbsp;Inférence hors genre</span><span>02&nbsp;/&nbsp;08&nbsp;&nbsp;·&nbsp;&nbsp;Le problème</span></div>
+
+</section>
+
+
+<section class="slide" id="slide-3" data-title="Protocole & architectures" aria-label="Diapositive 3 : Protocole et architectures">
+  <div class="abs kicker hdr-kicker">PROTOCOLE & ARCHITECTURES</div>
+<div class="abs top-meta hdr-meta">03 / 08&nbsp;&nbsp;·&nbsp;&nbsp;Inférence hors genre</div>
+<h2 class="abs headline">Un protocole verrouillé, deux architectures.</h2>
+<p class="abs subtext">9 815 paires matched (5 genres vus), 9 832 mismatched (5 genres inédits)&nbsp;: mêmes classes, même nettoyage V1.</p>
+<div class="abs header-rule"></div>
+
+
+  <div class="abs card arch-card" style="left:64px">
+    <div class="arch-title-row">
+      <span class="badge blue">A</span>
+      <div class="arch-title display">TF-IDF + logistique</div>
+      <div class="arch-pills" style="margin-left:auto">
+        <span class="arch-pill blue">120 s CPU</span>
+        <span class="arch-pill blue">429 itérations</span>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step blue">
+        <div class="flow-head">Prémisse + hypothèse</div>
+        <div class="flow-sub">Deux textes en anglais</div>
+      </div>
+      <div class="flow-step blue">
+        <div class="flow-head">TF-IDF 1–2 mots</div>
+        <div class="flow-sub">65 000 traits · canaux P / H / min</div>
+      </div>
+      <div class="flow-step blue">
+        <div class="flow-head">+ 6 variables</div>
+        <div class="flow-sub">cosinus, longueurs, négations, recouvrement numérique</div>
+      </div>
+      <div class="flow-step blue">
+        <div class="flow-head">Régression L2</div>
+        <div class="flow-sub">3 scores de classe</div>
+      </div>
+    </div>
+    <div class="arch-foot">C = 4 · référence rapide et inspectable, sans plongement neuronal</div>
+  </div>
+
+  <div class="abs card arch-card" style="left:654px">
+    <div class="arch-title-row">
+      <span class="badge terra">B</span>
+      <div class="arch-title display">Réseau d'alignement</div>
+      <div class="arch-pills" style="margin-left:auto">
+        <span class="arch-pill terra">343 s CPU</span>
+        <span class="arch-pill terra">5 époques</span>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step terra">
+        <div class="flow-head">Jetons → 48 d</div>
+        <div class="flow-sub">Troncature 68 / 32 jetons</div>
+      </div>
+      <div class="flow-step terra">
+        <div class="flow-head">Convolution locale</div>
+        <div class="flow-sub">Fenêtre de largeur 3</div>
+      </div>
+      <div class="flow-step terra">
+        <div class="flow-head">Alignement P ↔ H</div>
+        <div class="flow-sub">Chaque mot pondère l'autre phrase</div>
+      </div>
+      <div class="flow-step terra">
+        <div class="flow-head">Pooling</div>
+        <div class="flow-sub">comparaison source / aligné / diff / produit, moyenne et max → 3 scores</div>
+      </div>
+    </div>
+    <div class="arch-foot">1 486 723 paramètres (≈ 1,49 M) · interaction explicite entre les phrases</div>
+  </div>
+
+  <div class="abs panel-soft protocol">
+    <div class="protocol-head">
+      <div class="kicker kicker-terra">PROTOCOLE VERROUILLÉ</div>
+      <div class="protocol-meta">FIT 124 952&nbsp;&nbsp;·&nbsp;&nbsp;DEV 19 470&nbsp;&nbsp;·&nbsp;&nbsp;CALIBRATION 19 905&nbsp;&nbsp;·&nbsp;&nbsp;TEST OFFICIEL NON UTILISÉ</div>
+    </div>
+    <div class="protocol-grid">
+      <div class="proto-step">
+        <div class="proto-num">01&nbsp;&nbsp;GROUPES</div>
+        <div class="proto-title">Une prémisse, un seul rôle</div>
+        <div class="proto-body">Hachage déterministe des prémisses&nbsp;: <b>32 %</b> pour le fit, <b>5 %</b> pour le développement, <b>5 %</b> pour la calibration. Le reste du train source (392 702 paires) est laissé en réserve pour le budget CPU.</div>
+      </div>
+      <div class="proto-step">
+        <div class="proto-num">02&nbsp;&nbsp;NETTOYAGE</div>
+        <div class="proto-title">V1 minimal, V2 écarté</div>
+        <div class="proto-body">V1 compacte les espaces et harmonise la typographie. V2 est agressif&nbsp;: il découpe <b>«&nbsp;8:53&nbsp;»</b> en <b>«&nbsp;8 53&nbsp;»</b> et efface des marqueurs oraux. Les deux modèles partagent donc V1.</div>
+      </div>
+      <div class="proto-step">
+        <div class="proto-num">03&nbsp;&nbsp;GEL</div>
+        <div class="proto-title">Calibrer, puis figer</div>
+        <div class="proto-body">Température et seuil visant <b>80 % de couverture</b> sont appris sur la calibration, puis gelés avant d'ouvrir matched et mismatched. Aucun réglage ne sera refait sur les validations.</div>
+      </div>
+      <div class="proto-step">
+        <div class="proto-num">04&nbsp;&nbsp;ÉVALUATION</div>
+        <div class="proto-title">Validation en aveugle</div>
+        <div class="proto-body">Le <b>test officiel MultiNLI</b> n'est jamais touché. Les intervalles à 95 % sont appariés par prémisse, avec <b>1 000 bootstraps groupés</b> et les mêmes tirages pour A et B.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="abs guardrail"><b>À retenir&nbsp;:</b> matched et mismatched diffèrent aussi par le contenu des paires&nbsp;; l'écart mesure un transfert, pas un effet causal isolé du style.</div>
+  <div class="abs footer-rule"></div>
+<div class="abs footer"><span>B01&nbsp;·&nbsp;Groupe&nbsp;2&nbsp;·&nbsp;Inférence hors genre</span><span>03&nbsp;/&nbsp;08&nbsp;&nbsp;·&nbsp;&nbsp;Protocole & architectures</span></div>
+
+</section>
+
+
+<section class="slide" id="slide-4" data-title="Résultat principal" aria-label="Diapositive 4 : Résultat principal">
+  <div class="abs kicker hdr-kicker">RÉSULTAT PRINCIPAL</div>
+<div class="abs top-meta hdr-meta">04 / 08&nbsp;&nbsp;·&nbsp;&nbsp;Inférence hors genre</div>
+<h2 class="abs headline">Un gain réel, pas une révolution.</h2>
+<p class="abs subtext">Même protocole, mêmes paires&nbsp;: B améliore la macro-F1 sur les deux validations, avec des intervalles appariés qui excluent zéro.</p>
+<div class="abs header-rule"></div>
+
+
+  <div class="abs" style="left:64px;top:172px"><svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" role="img" aria-label="Macro-F1 des modèles A et B sur matched et mismatched">
+<circle cx="10" cy="15" r="5" fill="#1F46B8"/><text x="22" y="19" class="svg-label">A · TF-IDF + logistique</text>
+<circle cx="250" cy="15" r="5" fill="#B33B1F"/><text x="262" y="19" class="svg-label">B · alignement neuronal</text>
+<line x1="486" y1="15" x2="508" y2="15" stroke="#5B6761" stroke-width="4" stroke-linecap="round" opacity=".55"/><text x="516" y="19" class="svg-label">IC 95 % apparié</text>
+<line x1="199.5" y1="48" x2="199.5" y2="340" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="199.5" y="364" class="svg-sub" text-anchor="middle">0,58</text>
+<line x1="362.6" y1="48" x2="362.6" y2="340" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="362.6" y="364" class="svg-sub" text-anchor="middle">0,60</text>
+<line x1="525.7" y1="48" x2="525.7" y2="340" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="525.7" y="364" class="svg-sub" text-anchor="middle">0,62</text>
+<line x1="118" y1="340" x2="648" y2="340" stroke="#14201C" stroke-width="1.2" opacity=".55"/>
+<text x="0" y="123" class="svg-rowtitle">MATCHED</text>
+<text x="0" y="141" class="svg-sub">genres vus</text>
+<line x1="118" y1="126" x2="648" y2="126" stroke="#DED8CC" stroke-width="1" stroke-dasharray="2 5" opacity=".8"/>
+<line x1="180.1" y1="126" x2="509.6" y2="126" stroke="#14201C" stroke-width="1.2" stroke-dasharray="3 4" opacity=".5"/>
+<line x1="102.5" y1="126" x2="256.1" y2="126" stroke="#1F46B8" stroke-width="6" stroke-linecap="round" opacity=".38"/>
+<line x1="102.5" y1="126" x2="256.1" y2="126" stroke="#1F46B8" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="180.1" cy="126" r="7.5" fill="#1F46B8" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="180.1" y="109" class="svg-val" text-anchor="middle" fill="#1F46B8">0,578</text>
+<line x1="428.8" y1="126" x2="584.0" y2="126" stroke="#B33B1F" stroke-width="6" stroke-linecap="round" opacity=".38"/>
+<line x1="428.8" y1="126" x2="584.0" y2="126" stroke="#B33B1F" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="509.6" cy="126" r="7.5" fill="#B33B1F" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="509.6" y="109" class="svg-val" text-anchor="middle" fill="#B33B1F">0,618</text>
+<rect x="558" y="92" width="90" height="24" rx="12" fill="#FAF8F2" stroke="#DED8CC" stroke-width="1"/>
+<text x="603.0" y="108.5" class="svg-pill" text-anchor="middle" fill="#B33B1F">Δ +0,040</text>
+<text x="0" y="255" class="svg-rowtitle">MISMATCHED</text>
+<text x="0" y="273" class="svg-sub">genres jamais vus</text>
+<line x1="118" y1="258" x2="648" y2="258" stroke="#DED8CC" stroke-width="1" stroke-dasharray="2 5" opacity=".8"/>
+<line x1="245.2" y1="258" x2="505.3" y2="258" stroke="#14201C" stroke-width="1.2" stroke-dasharray="3 4" opacity=".5"/>
+<line x1="168.8" y1="258" x2="319.0" y2="258" stroke="#1F46B8" stroke-width="6" stroke-linecap="round" opacity=".38"/>
+<line x1="168.8" y1="258" x2="319.0" y2="258" stroke="#1F46B8" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="245.2" cy="258" r="7.5" fill="#1F46B8" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="245.2" y="241" class="svg-val" text-anchor="middle" fill="#1F46B8">0,586</text>
+<line x1="428.1" y1="258" x2="581.5" y2="258" stroke="#B33B1F" stroke-width="6" stroke-linecap="round" opacity=".38"/>
+<line x1="428.1" y1="258" x2="581.5" y2="258" stroke="#B33B1F" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="505.3" cy="258" r="7.5" fill="#B33B1F" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="505.3" y="241" class="svg-val" text-anchor="middle" fill="#B33B1F">0,618</text>
+<rect x="558" y="224" width="90" height="24" rx="12" fill="#FAF8F2" stroke="#DED8CC" stroke-width="1"/>
+<text x="603.0" y="240.5" class="svg-pill" text-anchor="middle" fill="#B33B1F">Δ +0,032</text>
+<text x="0" y="396" class="svg-foot">Barre épaisse : IC 95 % apparié (1 000 bootstraps groupés par prémisse)</text>
+<text x="680" y="396" class="svg-foot" text-anchor="end">Macro-F1 · échelle zoomée</text>
+</svg></div>
+  <div class="abs caption" style="left:64px;top:604px;width:680px">Lecture&nbsp;: échelle resserrée entre 0,57 et 0,635 pour rendre le gain visible.</div>
+
+  <div class="abs card result-card" style="top:180px">
+    <div class="result-head">
+      <div class="kicker-sm">VALIDATION MATCHED&nbsp;·&nbsp;9 815 PAIRES</div>
+      <div class="delta-pill">Δ +0,040</div>
+    </div>
+    <div class="result-values">
+      <div class="result-model"><span class="badge blue">A</span><span class="result-val blue">0,5776</span></div>
+      <span class="result-arrow">→</span>
+      <div class="result-model"><span class="badge terra">B</span><span class="result-val terra">0,6180</span></div>
+    </div>
+    <div class="result-ci">IC 95&nbsp;% apparié&nbsp;: <b>[0,030 ; 0,051]</b>, exclut zéro.</div>
+  </div>
+
+  <div class="abs card result-card" style="top:338px">
+    <div class="result-head">
+      <div class="kicker-sm">VALIDATION MISMATCHED&nbsp;·&nbsp;9 832 PAIRES</div>
+      <div class="delta-pill">Δ +0,032</div>
+    </div>
+    <div class="result-values">
+      <div class="result-model"><span class="badge blue">A</span><span class="result-val blue">0,5856</span></div>
+      <span class="result-arrow">→</span>
+      <div class="result-model"><span class="badge terra">B</span><span class="result-val terra">0,6175</span></div>
+    </div>
+    <div class="result-ci">IC 95&nbsp;% apparié&nbsp;: <b>[0,022 ; 0,042]</b>, exclut zéro.</div>
+  </div>
+
+  <div class="abs panel-soft paired-panel">
+    <div class="kicker">OÙ SE JOUE LE GAIN&nbsp;·&nbsp;MISMATCHED</div>
+    <div class="paired-grid">
+      <div><div class="paired-val">4 570</div><div class="paired-lab">les deux justes</div></div>
+      <div><div class="paired-val">1 190</div><div class="paired-lab">A seul juste</div></div>
+      <div><div class="paired-val terra">1 513</div><div class="paired-lab">B seul juste</div></div>
+    </div>
+    <div class="paired-foot"><b>+323 paires</b> au solde net sur 9 832, mais <b>2 559</b> paires fausses pour les deux modèles.</div>
+  </div>
+  <div class="abs footer-rule"></div>
+<div class="abs footer"><span>B01&nbsp;·&nbsp;Groupe&nbsp;2&nbsp;·&nbsp;Inférence hors genre</span><span>04&nbsp;/&nbsp;08&nbsp;&nbsp;·&nbsp;&nbsp;Résultat principal</span></div>
+
+</section>
+
+
+<section class="slide" id="slide-5" data-title="Transfert par genre" aria-label="Diapositive 5 : Transfert par genre">
+  <div class="abs kicker hdr-kicker">TRANSFERT PAR GENRE</div>
+<div class="abs top-meta hdr-meta">05 / 08&nbsp;&nbsp;·&nbsp;&nbsp;Inférence hors genre</div>
+<h2 class="abs headline">B gagne, mais pas partout.</h2>
+<p class="abs subtext">Cinq genres sur dix excluent zéro après correction de Bonferroni&nbsp;; cinq autres restent compatibles avec l'absence de gain.</p>
+<div class="abs header-rule"></div>
+
+
+  <div class="abs" style="left:64px;top:176px"><svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-label="Écart de macro-F1 entre B et A par genre avec intervalles de confiance">
+<circle cx="10" cy="13" r="5.5" fill="#B33B1F"/><text x="22" y="17" class="svg-label">IC 99,5 % exclut zéro</text>
+<circle cx="168" cy="13" r="5" fill="#FFFFFF" stroke="#7C867F" stroke-width="2"/><text x="180" y="17" class="svg-label">IC 99,5 % traverse zéro</text>
+<text x="760" y="17" class="svg-foot" text-anchor="end">Écart B − A de macro-F1 · IC corrigés</text>
+<text x="300.4" y="421" class="svg-sub" text-anchor="middle">0</text>
+<line x1="405.3" y1="34" x2="405.3" y2="400" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="405.3" y="421" class="svg-sub" text-anchor="middle">+0,03</text>
+<line x1="510.1" y1="34" x2="510.1" y2="400" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="510.1" y="421" class="svg-sub" text-anchor="middle">+0,06</text>
+<line x1="615.0" y1="34" x2="615.0" y2="400" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="615.0" y="421" class="svg-sub" text-anchor="middle">+0,09</text>
+<line x1="300.4" y1="34" x2="300.4" y2="400" stroke="#14201C" stroke-width="1.5" opacity=".85"/>
+<line x1="178" y1="400" x2="650" y2="400" stroke="#14201C" stroke-width="1" opacity=".35"/>
+<text x="0" y="48" class="svg-group">GENRES VUS · MATCHED</text>
+<text x="4" y="76.5" class="svg-label">Fiction</text>
+<line x1="333.1" y1="72" x2="570.9" y2="72" stroke="#B33B1F" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+<circle cx="451.9" cy="72" r="5.6" fill="#B33B1F" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="752" y="76.5" class="svg-val" text-anchor="end" fill="#B33B1F">+0,043</text>
+<text x="4" y="107.5" class="svg-label">Téléphone</text>
+<line x1="326.4" y1="103" x2="548.5" y2="103" stroke="#B33B1F" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+<circle cx="436.9" cy="103" r="5.6" fill="#B33B1F" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="752" y="107.5" class="svg-val" text-anchor="end" fill="#B33B1F">+0,039</text>
+<text x="4" y="138.5" class="svg-label">Administration</text>
+<line x1="401.6" y1="134" x2="627.9" y2="134" stroke="#B33B1F" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+<circle cx="514.4" cy="134" r="5.6" fill="#B33B1F" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="752" y="138.5" class="svg-val" text-anchor="end" fill="#B33B1F">+0,061</text>
+<text x="4" y="169.5" class="svg-label">Presse Slate</text>
+<line x1="293.3" y1="165" x2="528.1" y2="165" stroke="#7C867F" stroke-width="3.2" stroke-linecap="round" opacity="0.78"/>
+<circle cx="410.4" cy="165" r="5.2" fill="#FFFFFF" stroke="#7C867F" stroke-width="2"/>
+<text x="752" y="169.5" class="svg-val" text-anchor="end" fill="#5B6761">+0,031</text>
+<text x="4" y="200.5" class="svg-label">Guide de voyage</text>
+<line x1="278.5" y1="196" x2="500.4" y2="196" stroke="#7C867F" stroke-width="3.2" stroke-linecap="round" opacity="0.78"/>
+<circle cx="390.8" cy="196" r="5.2" fill="#FFFFFF" stroke="#7C867F" stroke-width="2"/>
+<text x="752" y="200.5" class="svg-val" text-anchor="end" fill="#5B6761">+0,026</text>
+<text x="0" y="230" class="svg-group">GENRES JAMAIS VUS · MISMATCHED</text>
+<text x="4" y="258.5" class="svg-label">Face à face</text>
+<line x1="414.4" y1="254" x2="648.4" y2="254" stroke="#B33B1F" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+<circle cx="529.2" cy="254" r="5.6" fill="#B33B1F" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="752" y="258.5" class="svg-val" text-anchor="end" fill="#B33B1F">+0,065</text>
+<text x="4" y="289.5" class="svg-label">Lettres</text>
+<line x1="320.1" y1="285" x2="535.4" y2="285" stroke="#B33B1F" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+<circle cx="423.6" cy="285" r="5.6" fill="#B33B1F" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="752" y="289.5" class="svg-val" text-anchor="end" fill="#B33B1F">+0,035</text>
+<text x="4" y="320.5" class="svg-label">11-Septembre</text>
+<line x1="226.2" y1="316" x2="460.6" y2="316" stroke="#7C867F" stroke-width="3.2" stroke-linecap="round" opacity="0.78"/>
+<circle cx="343.8" cy="316" r="5.2" fill="#FFFFFF" stroke="#7C867F" stroke-width="2"/>
+<text x="752" y="320.5" class="svg-val" text-anchor="end" fill="#5B6761">+0,012</text>
+<text x="4" y="351.5" class="svg-label">Ouvrages OUP</text>
+<line x1="245.1" y1="347" x2="453.7" y2="347" stroke="#7C867F" stroke-width="3.2" stroke-linecap="round" opacity="0.78"/>
+<circle cx="348.6" cy="347" r="5.2" fill="#FFFFFF" stroke="#7C867F" stroke-width="2"/>
+<text x="752" y="351.5" class="svg-val" text-anchor="end" fill="#5B6761">+0,014</text>
+<text x="4" y="382.5" class="svg-label">Revue Verbatim</text>
+<line x1="291.9" y1="378" x2="530.3" y2="378" stroke="#7C867F" stroke-width="3.2" stroke-linecap="round" opacity="0.78"/>
+<circle cx="411.0" cy="378" r="5.2" fill="#FFFFFF" stroke="#7C867F" stroke-width="2"/>
+<text x="752" y="382.5" class="svg-val" text-anchor="end" fill="#5B6761">+0,032</text>
+<text x="0" y="447" class="svg-foot">IC 99,5 % corrigés pour 10 comparaisons (Bonferroni).</text>
+<text x="0" y="462" class="svg-foot">Cinq intervalles excluent zéro ; cinq traversent zéro.</text>
+</svg></div>
+
+  <div class="abs card genre-card" style="left:846px;top:180px;height:344px">
+    <div class="genre-big">
+      <div class="genre-big-num">+0,065</div>
+      <div class="genre-big-text">Face à face&nbsp;: le gain le plus net, porté par B hors genre.</div>
+    </div>
+    <div class="genre-sep"></div>
+    <div class="genre-group-title">IC 99,5&nbsp;% corrigé qui exclut zéro</div>
+    <div class="genre-row sig"><span>Face à face</span><span class="v">+0,065</span></div>
+<div class="genre-row sig"><span>Administration</span><span class="v">+0,061</span></div>
+<div class="genre-row sig"><span>Fiction</span><span class="v">+0,043</span></div>
+<div class="genre-row sig"><span>Téléphone</span><span class="v">+0,039</span></div>
+<div class="genre-row sig"><span>Lettres</span><span class="v">+0,035</span></div>
+    <div class="genre-sep"></div>
+    <div class="genre-group-title">IC 99,5&nbsp;% corrigé qui traverse zéro</div>
+    <div class="genre-row unsig"><span>Presse Slate</span><span class="v">+0,031</span></div>
+<div class="genre-row unsig"><span>Guide de voyage</span><span class="v">+0,026</span></div>
+<div class="genre-row unsig"><span>11-Septembre</span><span class="v">+0,012</span></div>
+<div class="genre-row unsig"><span>Ouvrages OUP</span><span class="v">+0,014</span></div>
+<div class="genre-row unsig"><span>Revue Verbatim</span><span class="v">+0,032</span></div>
+  </div>
+
+  <div class="abs panel-soft control-panel">
+    <div class="kicker">CONTRÔLE HORS PRÉMISSES VUES</div>
+    <div class="control-title display">Le gain ne vient pas d'un recouvrement.</div>
+    <div class="control-body">Après retrait des prémisses déjà vues au fit (100 matched, 6 mismatched), B reste à <b>0,618</b> et <b>0,617</b>.</div>
+  </div>
+  <div class="abs footer-rule"></div>
+<div class="abs footer"><span>B01&nbsp;·&nbsp;Groupe&nbsp;2&nbsp;·&nbsp;Inférence hors genre</span><span>05&nbsp;/&nbsp;08&nbsp;&nbsp;·&nbsp;&nbsp;Transfert par genre</span></div>
+
+</section>
+
+
+<section class="slide" id="slide-6" data-title="Fiabilité & rejet" aria-label="Diapositive 6 : Fiabilité et rejet">
+  <div class="abs kicker hdr-kicker">FIABILITÉ & REJET</div>
+<div class="abs top-meta hdr-meta">06 / 08&nbsp;&nbsp;·&nbsp;&nbsp;Inférence hors genre</div>
+<h2 class="abs headline">80 % de couverture, 33 % d'erreurs résiduelles.</h2>
+<p class="abs subtext">Le seuil gelé de B pour viser 80 % de couverture en calibration laisse encore un tiers d'erreurs parmi les paires conservées hors genre.</p>
+<div class="abs header-rule"></div>
+
+
+  <div class="abs" style="left:64px;top:172px"><svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" role="img" aria-label="Courbes risque-couverture des modèles A et B sur mismatched">
+<circle cx="10" cy="15" r="5" fill="#1F46B8"/><text x="22" y="19" class="svg-label">A · TF-IDF + logistique</text>
+<circle cx="240" cy="15" r="5" fill="#B33B1F"/><text x="252" y="19" class="svg-label">B · alignement neuronal</text>
+<line x1="470" y1="15" x2="492" y2="15" stroke="#5B6761" stroke-width="1.4" stroke-dasharray="3 3"/><text x="500" y="19" class="svg-label">cible 80 %</text>
+<line x1="66" y1="350.0" x2="648" y2="350.0" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="56" y="354.0" class="svg-sub" text-anchor="end">0 %</text>
+<line x1="66" y1="291.2" x2="648" y2="291.2" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="56" y="295.2" class="svg-sub" text-anchor="end">10 %</text>
+<line x1="66" y1="232.4" x2="648" y2="232.4" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="56" y="236.4" class="svg-sub" text-anchor="end">20 %</text>
+<line x1="66" y1="173.6" x2="648" y2="173.6" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="56" y="177.6" class="svg-sub" text-anchor="end">30 %</text>
+<line x1="66" y1="114.8" x2="648" y2="114.8" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="56" y="118.8" class="svg-sub" text-anchor="end">40 %</text>
+<line x1="66" y1="56.0" x2="648" y2="56.0" stroke="#DED8CC" stroke-width="1" opacity=".8"/>
+<text x="56" y="60.0" class="svg-sub" text-anchor="end">50 %</text>
+<line x1="66.0" y1="56" x2="66.0" y2="350" stroke="#DED8CC" stroke-width="1" opacity=".65"/>
+<text x="66.0" y="372" class="svg-sub" text-anchor="middle">0 %</text>
+<line x1="211.5" y1="56" x2="211.5" y2="350" stroke="#DED8CC" stroke-width="1" opacity=".65"/>
+<text x="211.5" y="372" class="svg-sub" text-anchor="middle">25 %</text>
+<line x1="357.0" y1="56" x2="357.0" y2="350" stroke="#DED8CC" stroke-width="1" opacity=".65"/>
+<text x="357.0" y="372" class="svg-sub" text-anchor="middle">50 %</text>
+<line x1="502.5" y1="56" x2="502.5" y2="350" stroke="#DED8CC" stroke-width="1" opacity=".65"/>
+<text x="502.5" y="372" class="svg-sub" text-anchor="middle">75 %</text>
+<line x1="648.0" y1="56" x2="648.0" y2="350" stroke="#DED8CC" stroke-width="1" opacity=".65"/>
+<text x="648.0" y="372" class="svg-sub" text-anchor="middle">100 %</text>
+<line x1="66" y1="350" x2="648" y2="350" stroke="#14201C" stroke-width="1.2" opacity=".6"/>
+<line x1="531.6" y1="52" x2="531.6" y2="350" stroke="#5B6761" stroke-width="1.3" stroke-dasharray="4 4" opacity=".8"/>
+<text x="537.6" y="49" class="svg-foot">couverture cible 80 %</text>
+<polyline points="66.1,350.0 71.9,278.7 77.7,272.4 83.5,268.3 89.3,263.4 95.1,250.8 100.9,249.3 106.8,245.9 112.6,248.4 118.4,245.0 124.2,245.4 130.0,246.7 135.8,246.4 141.7,247.0 147.5,243.2 153.3,240.0 159.2,236.8 165.0,234.3 170.8,232.4 176.6,231.1 182.4,229.8 188.2,229.6 194.1,225.0 199.9,223.9 205.7,224.2 211.5,222.7 217.4,220.5 223.2,217.8 229.0,216.9 234.8,213.5 240.6,209.5 246.4,208.6 252.3,209.1 258.1,206.5 263.9,203.8 269.7,201.2 275.5,197.7 281.3,196.0 287.2,193.6 293.0,191.3 298.8,189.1 304.7,186.2 310.5,184.6 316.3,182.0 322.1,181.4 327.9,180.4 333.7,178.7 339.6,176.5 345.4,175.3 351.2,173.9 357.0,171.7 362.9,170.3 368.7,169.1 374.5,167.2 380.3,166.6 386.1,165.5 391.9,164.7 397.8,162.3 403.6,160.8 409.4,159.2 415.2,157.9 421.0,156.8 426.8,154.4 432.7,153.2 438.5,152.0 444.3,151.5 450.2,150.1 456.0,148.6 461.8,147.6 467.6,146.9 473.4,144.8 479.2,143.5 485.1,141.9 490.9,140.0 496.7,138.6 502.5,137.8 508.4,136.5 514.2,135.9 520.0,135.0 525.8,134.6 531.6,133.4 537.4,132.1 543.3,130.6 549.1,129.5 554.9,128.1 560.7,126.5 566.5,125.2 572.3,124.1 578.2,122.6 584.0,121.3 589.8,120.0 595.7,118.4 601.5,117.2 607.3,116.1 613.1,114.9 618.9,113.5 624.7,112.3 630.6,110.5 636.4,109.5 642.2,107.9 648.0,106.5" fill="none" stroke="#1F46B8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="66.1,350.0 71.9,338.1 77.7,332.1 83.5,322.1 89.3,317.2 95.1,311.8 100.9,306.1 106.8,302.2 112.6,302.9 118.4,300.8 124.2,299.2 130.0,295.1 135.8,294.7 141.7,290.2 147.5,288.1 153.3,285.0 159.2,281.6 165.0,278.6 170.8,272.9 176.6,266.6 182.4,263.9 188.2,263.2 194.1,262.2 199.9,257.5 205.7,257.1 211.5,254.1 217.4,252.7 223.2,250.6 229.0,248.1 234.8,245.1 240.6,243.0 246.4,240.0 252.3,238.6 258.1,237.3 263.9,234.4 269.7,232.8 275.5,230.2 281.3,228.1 287.2,225.4 293.0,222.0 298.8,220.2 304.7,216.3 310.5,214.7 316.3,211.2 322.1,210.3 327.9,209.1 333.7,207.6 339.6,205.7 345.4,203.5 351.2,201.7 357.0,200.5 362.9,198.7 368.7,197.4 374.5,196.1 380.3,194.6 386.1,193.1 391.9,191.5 397.8,190.1 403.6,188.1 409.4,186.5 415.2,185.0 421.0,183.6 426.8,182.7 432.7,180.9 438.5,179.3 444.3,178.0 450.2,176.6 456.0,174.6 461.8,173.0 467.6,171.3 473.4,169.9 479.2,168.2 485.1,166.3 490.9,165.0 496.7,164.0 502.5,162.1 508.4,160.5 514.2,159.5 520.0,157.9 525.8,156.9 531.6,155.3 537.4,153.7 543.3,152.4 549.1,151.4 554.9,150.1 560.7,148.5 566.5,147.2 572.3,145.3 578.2,143.3 584.0,141.8 589.8,139.8 595.7,138.5 601.5,137.5 607.3,135.9 613.1,135.0 618.9,134.0 624.7,132.2 630.6,130.7 636.4,129.2 642.2,127.1 648.0,125.8" fill="none" stroke="#B33B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="534.3" cy="132.5" r="8.5" fill="#FFFFFF"/>
+<circle cx="534.3" cy="132.5" r="5.5" fill="#1F46B8"/>
+<circle cx="535.1" cy="154.3" r="8.5" fill="#FFFFFF"/>
+<circle cx="535.1" cy="154.3" r="5.5" fill="#B33B1F"/>
+<rect x="88" y="68" width="342" height="62" rx="8" fill="#FAF8F2" stroke="#DED8CC" stroke-width="1"/>
+<circle cx="103" cy="85" r="4.5" fill="#1F46B8"/>
+<text x="114" y="89" class="svg-foot" fill="#1E2B25" font-weight="600">A&nbsp;· seuil gelé : 80,5&nbsp;% couvert, 37,0&nbsp;% de risque</text>
+<circle cx="103" cy="108" r="4.5" fill="#B33B1F"/>
+<text x="114" y="112" class="svg-foot" fill="#1E2B25" font-weight="600">B&nbsp;· seuil gelé : 80,6&nbsp;% couvert, 33,3&nbsp;% de risque</text>
+<text x="357" y="397" class="svg-axis" text-anchor="middle">Couverture (paires conservées)</text>
+<text transform="translate(17,203) rotate(-90)" class="svg-axis" text-anchor="middle">Risque d'erreur</text>
+</svg></div>
+  <div class="abs caption" style="left:64px;top:604px;width:680px">Lecture&nbsp;: à couverture égale, plus la courbe est basse, mieux le modèle classe ses erreurs. Les points marquent les seuils gelés appris sur la calibration.</div>
+
+  <div class="abs panel-soft seuil-panel">
+    <div class="kicker kicker-terra">SEUIL GELÉ&nbsp;·&nbsp;MODÈLE B&nbsp;·&nbsp;MISMATCHED</div>
+    <div class="seuil-cols">
+      <div class="seuil-col">
+        <div class="seuil-num">80,6 %</div>
+        <div class="seuil-lab">des paires sont conservées<br><span style="font-size:12px">7 924 paires gardées sur 9 832</span></div>
+      </div>
+      <div class="seuil-col">
+        <div class="seuil-num terra">33,3 %</div>
+        <div class="seuil-lab">des paires gardées restent fausses<br><span style="font-size:12px">1 décision sur 3 à relire</span></div>
+      </div>
+    </div>
+    <div class="seuil-foot">Modèle A au même seuil&nbsp;: <b>80,5 %</b> de couverture, <b style="color:var(--terra)">37,0 %</b> de risque.</div>
+  </div>
+
+  <div class="abs card calib-card">
+    <div class="kicker-sm">CALIBRATION&nbsp;·&nbsp;ECE MATCHED / MISMATCHED</div>
+    <div class="calib-row"><span class="lab">A&nbsp;· TF-IDF + logistique</span><span class="calib-val"><span class="a">0,013 / 0,012</span></span></div>
+    <div class="calib-row"><span class="lab">B&nbsp;· alignement neuronal</span><span class="calib-val"><span class="b">0,016 / 0,017</span></span></div>
+    <div class="calib-note">Valeurs matched / mismatched · AURC mismatched&nbsp;: A 0,290, B 0,237.</div>
+  </div>
+
+  <div class="abs editor-callout">
+    <div class="editor-title display">Le seuil optimal dépend du coût.</div>
+    <div class="editor-text">Modèle B, mismatched&nbsp;: coûts égaux, le seuil 0,334 garde 100,0 % des paires&nbsp;; si une contradiction manquée coûte 10 fois plus cher, le seuil 0,742 ne garde que 25,0 %.</div>
+    <div class="editor-foot">Limite&nbsp;: MultiNLI ne fixe pas le coût éditorial réel.</div>
+  </div>
+  <div class="abs footer-rule"></div>
+<div class="abs footer"><span>B01&nbsp;·&nbsp;Groupe&nbsp;2&nbsp;·&nbsp;Inférence hors genre</span><span>06&nbsp;/&nbsp;08&nbsp;&nbsp;·&nbsp;&nbsp;Fiabilité & rejet</span></div>
+
+</section>
+
+
+<section class="slide" id="slide-7" data-title="Limites & robustesse" aria-label="Diapositive 7 : Quand la confiance se trompe">
+  <div class="abs kicker hdr-kicker">LIMITES & ROBUSTESSE</div>
+<div class="abs top-meta hdr-meta">07 / 08&nbsp;&nbsp;·&nbsp;&nbsp;Inférence hors genre</div>
+<h2 class="abs headline">Quand la confiance se trompe.</h2>
+<p class="abs subtext">Le cas 142643c est en matched&nbsp;: les deux modèles prédisent une implication avec assurance, alors que l'annotation est une contradiction.</p>
+<div class="abs header-rule"></div>
+
+
+  <div class="abs case-panel">
+    <div class="case-head">
+      <div class="kicker">CAS RÉEL&nbsp;·&nbsp;142643C&nbsp;·&nbsp;MATCHED</div>
+      <span class="tag-contra">VÉRITÉ&nbsp;: CONTRADICTION</span>
+    </div>
+    <div class="case-title display">Même acteur, même objet, verbe opposé.</div>
+
+    <div class="case-block">
+      <div class="case-lab">PRÉMISSE&nbsp;· TRADUCTION</div>
+      <div class="case-text">Les hypothèses technologiques standard du scénario A ont été utilisées par l'EIA pour <span class="hl-blue">développer</span> les projections de référence AEO2001.</div>
+    </div>
+    <div class="case-block">
+      <div class="case-lab">HYPOTHÈSE&nbsp;· TRADUCTION</div>
+      <div class="case-text">L'EIA a utilisé ces hypothèses standard pour <span class="hl-terra">éliminer</span> les projections de référence AEO2001.</div>
+    </div>
+
+    <div class="pred-box">
+      <div class="pred-row">
+        <span class="pred-name"><span class="badge blue" style="width:20px;height:20px;font-size:12px;border-radius:4px">A</span>&nbsp; prédit <b style="color:var(--blue)">Implication</b></span>
+        <span class="pred-val" style="color:var(--blue)">58,3 %</span>
+      </div>
+      <div class="pred-bar"><span style="width:58.3%;background:#5B7CE6"></span></div>
+      <div class="pred-row" style="margin-top:11px">
+        <span class="pred-name"><span class="badge terra" style="width:20px;height:20px;font-size:12px;border-radius:4px">B</span>&nbsp; prédit <b style="color:var(--terra)">Implication</b></span>
+        <span class="pred-val" style="color:var(--terra)">73,9 %</span>
+      </div>
+      <div class="pred-bar"><span style="width:73.9%;background:#D96A4A"></span></div>
+      <div class="pred-note">Vérité&nbsp;: Contradiction · P(Contradiction) = 22,6 % pour A, 15,8 % pour B.</div>
+    </div>
+
+    <div class="case-insight">Le piège est lexical&nbsp;: les deux verbes portent sur le même acteur et le même objet. <b>Le recouvrement de mots ne mesure pas la relation logique.</b></div>
+    <div class="case-evidence">
+      <div class="kicker kicker-terra" style="font-size:9.5px;white-space:nowrap">INDICE LOCAL&nbsp;·&nbsp;B</div>
+      <div class="case-evidence-text">Retirer <span style="color:var(--terra);font-weight:600">«&nbsp;eliminate&nbsp;»</span> augmente la probabilité de la classe prédite (Implication) de <b>+0,140</b>.</div>
+    </div>
+  </div>
+
+  <div class="abs robust-intro" style="top:180px">Huit cas artisanaux non représentatifs, complétés par des contrôles systématiques, trois graines et une mesure de latence.</div>
+
+  <div class="abs card robust-card" style="top:232px">
+    <div class="kicker-sm">TESTS CONTRÔLÉS&nbsp;·&nbsp;8 CAS ARTISANAUX</div>
+    <div class="robust-title display">Aucun modèle ne tient partout.</div>
+
+    <div class="kicker-sm" style="margin-top:14px">REFORMULATION DE STYLE</div>
+    <div class="test-row">
+      <div class="test-label"><span class="badge blue" style="width:19px;height:19px;font-size:11px;border-radius:4px">A</span> Style</div>
+      <div class="test-dots"><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span></div>
+      <div class="test-score">3/8 <span class="test-meta">corrects</span></div>
+    </div>
+    <div class="test-row">
+      <div class="test-label"><span class="badge terra" style="width:19px;height:19px;font-size:11px;border-radius:4px">B</span> Style</div>
+      <div class="test-dots"><span class="dotmark terra"></span><span class="dotmark terra"></span><span class="dotmark terra"></span><span class="dotmark terra"></span><span class="dotmark terra"></span><span class="dotmark "></span><span class="dotmark "></span><span class="dotmark "></span></div>
+      <div class="test-score">5/8 <span class="test-meta">corrects</span></div>
+    </div>
+    <div class="test-note">B réussit 5/8 formulations (2 paires stables et justes sur 4)&nbsp;; A 3/8 (1 seule paire stable et juste).</div>
+
+    <div class="genre-sep" style="margin:10px 0 8px"></div>
+    <div class="kicker-sm">CHANGEMENT DE QUANTITÉ</div>
+    <div class="test-row">
+      <div class="test-label"><span class="badge blue" style="width:19px;height:19px;font-size:11px;border-radius:4px">A</span> Quantité</div>
+      <div class="test-dots"><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span><span class="dotmark blue"></span></div>
+      <div class="test-score">5/8 <span class="test-meta">corrects</span></div>
+    </div>
+    <div class="test-row">
+      <div class="test-label"><span class="badge terra" style="width:19px;height:19px;font-size:11px;border-radius:4px">B</span> Quantité</div>
+      <div class="test-dots"><span class="dotmark terra"></span><span class="dotmark terra"></span><span class="dotmark "></span><span class="dotmark "></span><span class="dotmark "></span><span class="dotmark "></span><span class="dotmark "></span><span class="dotmark "></span></div>
+      <div class="test-score">2/8 <span class="test-meta">corrects</span></div>
+    </div>
+    <div class="test-note">A réussit 5/8, B 2/8&nbsp;: B conserve souvent la même classe quand la quantité change.</div>
+  </div>
+
+  <div class="abs caveat-card">
+    <div class="kicker kicker-terra">CONTRÔLES MESURÉS&nbsp;·&nbsp;AU-DELÀ DES 8 CAS</div>
+    <div style="margin-top:4px;font-size:12.1px;line-height:1.3;color:#3B463F">500 paires stratifiées, ponctuation retirée&nbsp;: exactitude A <b>57,2 %</b>, B <b>56,6 %</b>, stabilité B <b>92,4 %</b> (les 4 cas de quantité restent manuels).<br>3 graines&nbsp;: écart-type macro-F1 de B <b>0,0049</b> matched, <b>0,0004</b> mismatched&nbsp;; A déterministe (0,0000).<br>Latence unitaire (CPU, batch 1)&nbsp;: médiane A <b>2,2 ms</b>, B <b>1,5 ms</b>&nbsp;; p95 3,1 ms / 2,2 ms.</div>
+  </div>
+  <div class="abs footer-rule"></div>
+<div class="abs footer"><span>B01&nbsp;·&nbsp;Groupe&nbsp;2&nbsp;·&nbsp;Inférence hors genre</span><span>07&nbsp;/&nbsp;08&nbsp;&nbsp;·&nbsp;&nbsp;Limites & robustesse</span></div>
+
+</section>
+
+
+<section class="slide" id="slide-8" data-title="Démonstration & conclusion" aria-label="Diapositive 8 : Démonstration et conclusion">
+  <div class="abs kicker hdr-kicker">DÉMONSTRATION & CONCLUSION</div>
+<div class="abs top-meta hdr-meta">08 / 08&nbsp;&nbsp;·&nbsp;&nbsp;Inférence hors genre</div>
+<h2 class="abs headline">Un meilleur lecteur. Pas encore un juge.</h2>
+<p class="abs subtext">Le réseau d'alignement est un meilleur lecteur&nbsp;; le risque résiduel interdit encore d'en faire un juge automatique.</p>
+<div class="abs header-rule"></div>
+
+
+  <div class="abs shot-frame">
+    <img src="assets/interface_cas.png" alt="Capture d'écran de l'interface : onglet Cas annotés, cas 142643c, probabilités comparées de A et B." loading="eager">
+  </div>
+  <div class="abs shot-caption">Capture réelle&nbsp;· Cas annotés · 142643c, Administration, matched.</div>
+
+  <div class="abs demo-strip">
+    <div class="demo-mini">
+      <div class="demo-mini-top"><span class="n">01</span><span class="t">Comparer</span></div>
+      <div class="b">Basculer matched / mismatched et lire les IC appariés.</div>
+    </div>
+    <div class="demo-mini">
+      <div class="demo-mini-top"><span class="n">02</span><span class="t">Relire</span></div>
+      <div class="b">Ouvrir 142643c, cliquer un mot, voir varier le score.</div>
+    </div>
+    <div class="demo-mini">
+      <div class="demo-mini-top"><span class="n">03</span><span class="t">Régler</span></div>
+      <div class="b">Déplacer le seuil, lire couverture et risque.</div>
+    </div>
+  </div>
+
+  <div class="abs close-stats">
+    <div class="close-stat">
+      <div class="close-num">+0,032</div>
+      <div class="close-lab">de macro-F1 hors genre pour B, IC 95&nbsp;% [0,022 ; 0,042]</div>
+      <div class="close-sub">Seuil de gain réel</div>
+    </div>
+    <div class="close-stat">
+      <div class="close-num terra">33,3 %</div>
+      <div class="close-lab">d'erreurs parmi les 80,6 % de paires conservées par B</div>
+      <div class="close-sub">7 924 paires gardées sur 9 832</div>
+    </div>
+    <div class="close-stat">
+      <div class="close-num">5/10</div>
+      <div class="close-lab">genres où l'intervalle de l'écart B − A exclut zéro</div>
+      <div class="close-sub">IC 99,5&nbsp;% corrigé · 5 incertains</div>
+    </div>
+  </div>
+
+  <div class="abs r4-card">
+    <div class="r4-head"><span class="k">MÉTHODE&nbsp;·&nbsp;4R</span><span class="t">Ce que la présentation a démontré</span></div>
+    <div class="r4-grid">
+      <div class="r4-item"><div class="r4-letter">R</div><div><div class="r4-name">Résultat</div><div class="r4-desc">Un gain réel hors genre&nbsp;: +0,032, IC [0,022 ; 0,042].</div></div></div>
+<div class="r4-item"><div class="r4-letter">R</div><div><div class="r4-name">Répartition</div><div class="r4-desc">Cinq genres gagnent, cinq restent incertains&nbsp;; 2 559 paires fausses pour A et B.</div></div></div>
+<div class="r4-item"><div class="r4-letter">R</div><div><div class="r4-name">Réglage</div><div class="r4-desc">Calibrer et geler sur la calibration avant d'évaluer&nbsp;; 80,6 % de couverture.</div></div></div>
+<div class="r4-item"><div class="r4-letter">R</div><div><div class="r4-name">Relecture</div><div class="r4-desc">33,3 % d'erreurs résiduelles&nbsp;: le seuil alerte, l'humain décide.</div></div></div>
+    </div>
+  </div>
+
+  <div class="abs next-block">
+    <div class="kicker kicker-terra">PROCHAINES ÉTAPES</div>
+    <div class="next-lines">
+      <b>Valider sur de vrais dossiers éditoriaux</b>, avec un coût d'erreur fixé par les utilisateurs.<br>
+      <b>Étendre les contrôles systématiques</b> aux quatre cas de quantité et à d'autres genres.<br>
+      <b>Réserver le test officiel MultiNLI</b> à une évaluation finale unique.
+    </div>
+    <div class="limits-note">Limites&nbsp;: validations officielles seulement, coût éditorial non fixé par MultiNLI, 8 cas artisanaux, aucun test officiel.</div>
+  </div>
+
+  <div class="abs thanks-block">
+    <div class="thanks-big display">Merci.</div>
+    <div class="thanks-sub">Questions &amp; discussion · B01 Groupe 2</div>
+  </div>
+
+  <div class="abs footer-rule"></div>
+<div class="abs footer"><span>B01&nbsp;·&nbsp;Groupe&nbsp;2&nbsp;·&nbsp;Inférence hors genre</span><span>08&nbsp;/&nbsp;08&nbsp;&nbsp;·&nbsp;&nbsp;Fin</span></div>
+
+</section>
+
+    </div>
+  </div>
+
+  <div class="ui" role="toolbar" aria-label="Contrôles de présentation">
+    <button id="prev" type="button" aria-label="Diapositive précédente">←</button>
+    <span class="counter" id="counter">01 / 08</span>
+    <button id="next" type="button" aria-label="Diapositive suivante">→</button>
+    <span class="sep"></span>
+    <button id="notesBtn" type="button" aria-label="Afficher les notes orateur">Notes <kbd>N</kbd></button>
+    <button id="fullBtn" type="button" aria-label="Plein écran">Plein écran <kbd>F</kbd></button>
+  </div>
+
+  <div class="notes-drawer" id="notesDrawer" aria-live="polite">
+    <h3 id="noteHead"></h3>
+    <p id="noteBody"></p>
+    <p class="tr" id="noteTransition"></p>
+    <div class="hint">N ou Échap pour fermer&nbsp;·&nbsp;← → pour naviguer&nbsp;·&nbsp;F pour le plein écran</div>
+  </div>
+
+<script>
+const SLIDE_NOTES = [{"num": 1, "title": "Inférence hors genre", "kicker": "Ouverture", "duration": "0:45", "notes": "Bonjour. Tout le projet tient dans une question d'éditeur : quand une conclusion est rédigée dans un autre genre que l'extrait qu'elle résume, peut-on encore lui faire confiance ? Nous avons comparé deux systèmes sur MultiNLI, avec le même protocole. Trois chiffres : 19 647 paires évaluées, un gain de +0,032 point de macro-F1 hors genre pour le réseau d'alignement, et surtout 33,3 % d'erreurs résiduelles parmi les paires qu'il garde. C'est ce dernier chiffre qui fixe le cadre : un outil de relecture, pas un juge.", "transition": "Commençons par le problème que le système doit résoudre."}, {"num": 2, "title": "Plausible ne veut pas dire justifié", "kicker": "Le problème", "duration": "1:05", "notes": "Le système reçoit deux textes en anglais, une prémisse et une hypothèse, et doit dire quelle relation les unit. L'implication, c'est quand l'extrait garantit la conclusion. La contradiction, quand les deux ne peuvent pas être vrais ensemble. Le neutre est le cas le plus subtil : l'hypothèse est compatible avec l'extrait, mais celui-ci ne fournit pas la preuve ; il manque une information. C'est très fréquent en contexte éditorial. La difficulté n'est pas seulement de classer ces trois cas, mais de le faire quand le genre change : cinq genres à l'entraînement, cinq genres jamais vus en validation. Et comme une erreur confiante coûte cher, on ne demande pas seulement une étiquette : on veut trois probabilités et un signal de relecture.", "transition": "Pour que la comparaison ait un sens, nous avons verrouillé le protocole et choisi deux architectures complémentaires."}, {"num": 3, "title": "Un protocole verrouillé, deux architectures", "kicker": "Protocole & architectures", "duration": "2:00", "notes": "Le corpus est MultiNLI : 392 702 paires d'entraînement et deux validations. Matched contient 9 815 paires sur cinq genres présents dans le train ; mismatched 9 832 paires sur cinq genres absents : face-à-face, lettres, rapports du 11-Septembre, ouvrages OUP et revues Verbatim. Les classes sont équilibrées dans chaque genre, donc le macro-F1 est la mesure principale. Le protocole est verrouillé. Les paires sont groupées par prémisse : 32 % pour le fit, 5 % pour le développement, 5 % pour la calibration. Le reste du train source est laissé en réserve pour le budget CPU. Nous gardons le nettoyage V1 minimal et écartons V2, qui découpe « 8:53 » en « 8 53 » et efface des marqueurs oraux. La température et le seuil de rejet visant 80 % de couverture sont appris sur la calibration, puis gelés avant d'ouvrir les validations. Le test officiel n'est pas utilisé et les intervalles à 95 % sont appariés par prémisse, avec 1 000 bootstraps groupés. Sur ces mêmes partitions, deux architectures. A, notre référence rapide et inspectable, combine TF-IDF 1–2 mots, canaux prémisse / hypothèse / minimum, six variables de paire et une régression logistique L2. Coût : 120 secondes de CPU. B est un réseau d'alignement compact. Il projette chaque mot en 48 dimensions, applique une convolution locale, aligne les mots des deux phrases, compare et agrège par moyenne et maximum. 1,49 million de paramètres, 343 secondes de CPU. Le gain comparera deux chaînes complètes, pas une brique isolée.", "transition": "Voyons maintenant ce que donnent ces deux modèles sur les validations."}, {"num": 4, "title": "Un gain réel, pas une révolution", "kicker": "Résultat principal", "duration": "1:15", "notes": "Sur les genres vus, A obtient 0,5776 de macro-F1 et B 0,6180, soit un écart de +0,040, avec un intervalle de confiance à 95 % de [0,030 ; 0,051]. Sur les genres jamais vus, A obtient 0,5856 et B 0,6175, soit +0,032, avec un intervalle de [0,022 ; 0,042]. Les deux intervalles excluent zéro : le gain est réel sur ce jeu de données. Il faut quand même le lire avec mesure. Le gain est plus faible hors genre, et l'exactitude plafonne autour de 62 %. Sur mismatched, B apporte 1 513 victoires uniques, mais A en garde 1 190 : le gain net est de +323 paires sur 9 832. C'est mieux, ce n'est pas un changement de nature.", "transition": "Ce gain moyen cache cependant des situations très différentes selon les genres."}, {"num": 5, "title": "B gagne, mais pas partout", "kicker": "Transfert par genre", "duration": "1:30", "notes": "Quand on descend au niveau des genres, le tableau se fragmente. Après correction de Bonferroni pour dix comparaisons, cinq intervalles à 99,5 % excluent zéro : fiction, administration, téléphone, face-à-face et lettres. Le gain le plus net est en face-à-face, +0,065. Pour la presse Slate, les guides de voyage, le 11-Septembre, les ouvrages OUP et Verbatim, l'intervalle traverse zéro : on ne peut pas affirmer que B fait mieux. Le gain le plus faible est en 11-Septembre. C'est important pour un usage éditorial : on ne peut pas promettre un gain uniforme sur tous les types de textes. J'ai aussi vérifié que le gain ne venait pas des prémisses déjà vues pendant l'entraînement : en les retirant, B reste à 0,618 sur matched et 0,617 sur mismatched. Le résultat tient.", "transition": "Reste la question qui compte le plus pour l'éditeur : quand le modèle accepte une paire, peut-on lui faire confiance ?"}, {"num": 6, "title": "80 % de couverture, 33 % d'erreurs résiduelles", "kicker": "Fiabilité & rejet", "duration": "1:25", "notes": "Les probabilités brutes sont calibrées par température sur une partition dédiée du train. Après calibration, l'ECE descend à 0,017 pour B sur mismatched (0,012 pour A), ce qui est bas. Mais une bonne calibration ne veut pas dire zéro erreur. Le seuil de rejet de B est fixé sur la calibration pour viser 80 % de couverture, puis appliqué tel quel hors genre. Résultat : B conserve 80,6 % des paires mismatched, et parmi ces paires conservées, 33,3 % sont encore mal classées. Autrement dit, même en rejetant près d'une paire sur cinq, un tiers des décisions restantes reste faux. A fait un peu moins bien sur les deux tableaux : 80,5 % de couverture pour 37,0 % de risque. J'ai aussi fait varier le coût des erreurs sur le modèle B, en mismatched. Si toutes les erreurs coûtent pareil, le seuil optimal 0,334 garde 100,0 % des paires. Si une contradiction manquée coûte dix fois plus cher, le seuil 0,742 ne garde plus que 25,0 % des paires. Mais MultiNLI ne fixe pas le vrai coût éditorial.", "transition": "Pour comprendre ce qui résiste, regardons un cas réel et quelques cas construits."}, {"num": 7, "title": "Quand la confiance se trompe", "kicker": "Limites & robustesse", "duration": "1:30", "notes": "Voici le cas 142643c. La prémisse dit que les hypothèses ont servi à produire des projections ; l'hypothèse dit qu'elles ont servi à les éliminer. Même agent, même objet, mais la relation est une contradiction. Les deux modèles prédisent une implication, et B avec 73,9 % de probabilité. Le recouvrement lexical ne mesure pas la relation logique. J'ai construit huit cas artisanaux. Style : B réussit 5 cas sur 8, A 3 sur 8. Quantité : A 5 sur 8, B 2 sur 8. Ils ne donnent pas un taux d'erreur. J'ai ensuite mesuré 500 paires stratifiées, ponctuation retirée : A atteint 57,2 %, B 56,6 %, et B garde la même prédiction sur 92,4 % des paires ; les quatre cas de quantité restent manuels. Avec 3 graines, l'écart-type de macro-F1 de B vaut 0,0049 sur matched et 0,0004 sur mismatched ; A est déterministe. Enfin, la latence unitaire sur CPU, une paire à la fois, a une médiane de 2,2 ms pour A et 1,5 ms pour B, avec des p95 de 3,1 ms et 2,2 ms.", "transition": "Tout cela est observable dans l'interface de relecture que nous avons développée."}, {"num": 8, "title": "Un meilleur lecteur. Pas encore un juge.", "kicker": "Démonstration & conclusion", "duration": "1:15", "notes": "Cette interface React lit les résultats vérifiés ; elle n'entraîne rien. Trois gestes : comparer matched et mismatched, ouvrir un genre ; relire le cas 142643c en cliquant sur « eliminate » pour voir bouger le score ; régler le seuil et lire le compromis couverture / risque. Si la démo ne passe pas, la capture sert de secours. Trois chiffres pour conclure : +0,032 de macro-F1 hors genre, avec un intervalle qui exclut zéro ; 80,6 % de couverture, mais 33,3 % d'erreurs parmi les paires conservées ; et 5 genres sur 10 seulement où l'écart exclut zéro après correction de Bonferroni. Les trois graines et les 500 paires sans ponctuation vont dans le même sens : B varie peu, mais reste fragile. Un meilleur lecteur, pas encore un juge. La suite : de vrais dossiers éditoriaux avec un coût fixé par les utilisateurs, et le test officiel gardé pour la fin. Merci.", "transition": "Place aux questions."}];
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const wrap = document.getElementById('stageWrap');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const noteHead = document.getElementById('noteHead');
+  const noteBody = document.getElementById('noteBody');
+  const noteTransition = document.getElementById('noteTransition');
+  let current = 0;
+
+  function fromHash() {
+    const n = parseInt((location.hash || '').replace('#', ''), 10);
+    return Number.isFinite(n) ? Math.min(total - 1, Math.max(0, n - 1)) : 0;
+  }
+
+  function renderNotes() {
+    const d = SLIDE_NOTES[current];
+    if (!d) return;
+    noteHead.textContent = `Diapositive ${String(d.num).padStart(2, '0')} · ${d.title} · ${d.duration}`;
+    noteBody.textContent = d.notes;
+    noteTransition.textContent = 'Transition : ' + d.transition;
+  }
+
+  function show(index, updateHash = true) {
+    current = Math.min(total - 1, Math.max(0, index));
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === current);
+      s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+    });
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    renderNotes();
+    if (updateHash) history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function fit() {
+    if (document.body.classList.contains('capture')) return;
+    const s = Math.min((window.innerWidth - 28) / 1280, (window.innerHeight - 82) / 720);
+    wrap.style.transform = 'scale(' + Math.max(0.2, s).toFixed(4) + ')';
+  }
+
+  function toggleNotes(force) {
+    const on = typeof force === 'boolean' ? force : !document.body.classList.contains('notes-open');
+    document.body.classList.toggle('notes-open', on);
+    document.getElementById('notesBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  document.getElementById('prev').addEventListener('click', () => show(current - 1));
+  document.getElementById('next').addEventListener('click', () => show(current + 1));
+  document.getElementById('notesBtn').addEventListener('click', () => toggleNotes());
+  document.getElementById('fullBtn').addEventListener('click', toggleFullscreen);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      e.preventDefault(); show(current + 1);
+    } else if (k === 'ArrowLeft' || k === 'PageUp') {
+      e.preventDefault(); show(current - 1);
+    } else if (k === 'Home') {
+      e.preventDefault(); show(0);
+    } else if (k === 'End') {
+      e.preventDefault(); show(total - 1);
+    } else if (k === 'n' || k === 'N') {
+      e.preventDefault(); toggleNotes();
+    } else if (k === 'f' || k === 'F') {
+      e.preventDefault(); toggleFullscreen();
+    } else if (k === 'Escape') {
+      toggleNotes(false);
+    }
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => show(fromHash(), false));
+
+  if (new URLSearchParams(location.search).has('capture')) {
+    document.body.classList.add('capture');
+  }
+  show(fromHash(), false);
+  fit();
+  document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

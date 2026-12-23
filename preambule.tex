@@ -63,6 +63,8 @@
 
 \pagestyle{fancy} 
 % Active le style fancy pour toutes les pages standards du document
+\setlength{\headheight}{40pt}
+\addtolength{\topmargin}{-4.32pt}
 
 \renewcommand{\chaptermark}[1]{\markboth{\chaptername \ \thechapter.\ #1}{}} 
 % Personnalise l'entête de gauche (nom du chapitre) : "Chapitre 1. Titre", sans tout mettre en majuscule
@@ -90,9 +92,26 @@
 
 % Numerotation des sections en chapitre.section (le rapport a des chapitres)
 \renewcommand{\thesection}{\thechapter.\arabic{section}}
-% La bibliographie ne compte que deux entrees : elle reste sur la page de
-% l'annexe au lieu d'ouvrir une page presque vide.
+% La bibliographie reste à la suite de l'annexe.
 \patchcmd{\thebibliography}{\chapter*}{\section*}{}{}
-\patchcmd{\thebibliography}{\@mkboth}{\@mkboth}{}{}
+\makeatletter
+\AtBeginEnvironment{thebibliography}{\let\@mkboth\@gobbletwo}
+\patchcmd{\@makechapterhead}{\vspace*{50\p@}}{\vspace*{19\p@}}{}{}
+\patchcmd{\@makechapterhead}{\vskip 40\p@}{\vskip 24\p@}{}{}
+\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{\vspace*{19\p@}}{}{}
+\patchcmd{\@makeschapterhead}{\vskip 40\p@}{\vskip 22\p@}{}{}
+\makeatother
+\addtolength{\textheight}{.75cm}
+% Marges resserrées pour tenir en 20-22 pages (classe : bas à 5 cm)
+\geometry{left=2.5cm,right=2.5cm,top=2.8cm,bottom=1.8cm,headheight=14mm}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{7pt plus 1pt minus 1pt}
+% Structure classique : chaque chapitre commence sur sa propre page
+% (classe report, \chapter fait un saut de page). Aucune limite de pages.
+\setcounter{tocdepth}{1}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\captionsetup{font=small,skip=4pt}
+\setlength{\emergencystretch}{1.4em}
 \lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,
         rulecolor=\color{black!35},columns=fullflexible}

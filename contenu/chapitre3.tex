@@ -1,144 +1,132 @@
-\chapter{Comparer les deux variantes}
+\chapter{Résultats, erreurs et transfert}
 
-Une comparaison n'a de sens que si l'instrument de mesure est fixe. Nous utilisons
-la même sonde, le même seuil et le même tirage bootstrap pour les deux variantes et
-pour les deux splits. Seuls les textes changent.
+\section{Score principal}
 
-\section{La sonde lexicale}
-
-La sonde tient en trois règles.
-
-\begin{enumerate}
-  \item Si l'hypothèse contient une négation absente de la prémisse, répondre
-        \emph{contradiction} avec la confiance maximale.
-  \item Sinon, calculer le Jaccard des mots de contenu (les mots vides sont
-        retirés). Si le score atteint 0,5, répondre \emph{entailment}.
-  \item Sinon, répondre \emph{neutral}.
-\end{enumerate}
-
-Le seuil de 0,5 est fixé avant toute mesure. Il n'est jamais ajusté sur les
-résultats. La confiance vaut le Jaccard pour un entailment et son complément pour
-un neutral : ce n'est donc qu'une transformation linéaire du score lexical, et
-c'est précisément ce que la section 3.5 met à l'épreuve. Les intervalles de
-confiance viennent d'un bootstrap à 2\,000 tirages \cite{efron1979bootstrap}, avec
-une graine fixe (20261020). Deux exécutions donnent donc les mêmes bornes, ce qui
-rend les écarts comparables.
-
-\section{Résultats globaux}
-
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{Exactitude, macro-F1 avec intervalle bootstrap à 95 \%, et aire sous la
-  courbe risque-couverture (AURC), plus basse est meilleure.}
-  \tabfit{tables/tab_metriques_globales.tex}
+  \caption{Mesure principale, intervalle à 95\,\%, exactitude et aire risque-couverture.}
+  \nliGlobalTable
 \end{table}
 
-Trois lectures. La variante agressive gagne un point de macro-F1 sur les deux
-splits (0,411 contre 0,401, puis 0,444 contre 0,435). Le split \emph{mismatched}
-est mieux réussi que le \emph{matched}, ce qui surprend : la sonde n'apprend rien,
-donc elle ne peut pas perdre un apprentissage qui n'existe pas, et les genres
-oraux lui offrent des phrases plus longues, donc plus de mots communs.
+L'écart apparié ressort en premier. En \emph{matched}, B a devancé A de
+\nliGapMatched{}, avec un intervalle de \nliGapMatchedCI{}. En
+\emph{mismatched}, l'écart a valu \nliGapMismatch{}, avec un intervalle de
+\nliGapMismatchCI{}. Les deux intervalles ont exclu zéro sur ces validations.
+Le gain est resté plus faible sur les genres absents du train. Je
+n'ai donc pas conclu à un transfert gratuit : B est resté meilleur, mais
+l'avantage a diminué hors domaine vu.
 
-Enfin, les intervalles se recouvrent. Pour le split \emph{matched}, la variante
-minimale donne [0,391 ; 0,411] et la variante agressive [0,401 ; 0,421]. Le gain
-d'un point n'est pas établi par cette expérience. Il faudrait un test apparié sur
-les mêmes lignes pour trancher, et ce test n'est pas dans le périmètre de la
-séance.
-
-\section{Le genre pèse plus que le split}
-
-\begin{figure}[htbp]
+\begin{table}[!htbp]
   \centering
-  \includegraphics[width=0.90\linewidth]{figures/fig5_macro_f1_par_genre.pdf}
-  \caption{Macro-F1 par genre et par variante, avec intervalle bootstrap à 95 \%.
-  À gauche le split \emph{matched}, à droite le \emph{mismatched}.}
+  \caption{Mesures complémentaires à couverture totale. ROC AUC et AP sont des moyennes macro un-contre-tous.}
+  \adjustbox{max width=\linewidth}{\nliAggregateTable}
+\end{table}
+
+D'autres mesures ont complété la macro-F1, toujours à couverture totale :
+exactitude équilibrée (moyenne des rappels), précision macro, F1 pondéré
+selon les effectifs, MCC, et \(\kappa\) de Cohen, qui retire l'accord attendu
+au hasard. L'AP et l'AUC erreur ont aussi été lues. Cette dernière a dit si
+une probabilité maximale faible classait les erreurs devant les succès ;
+près de \(0{,}5\), ce signal n'a servi presque à rien.
+
+\section{Comparaison paire à paire}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Résultats appariés entre modèles. Chaque ligne partitionne toutes les paires.}
+  \adjustbox{max width=\linewidth}{\nliPairedTable}
+\end{table}
+
+Les paires où un seul modèle a eu raison ont aussi été regardées : A et B ne
+se sont pas trompés toujours au même endroit. Cette lecture a expliqué mieux
+le gain global qu'une simple différence d'exactitudes. Prudence sur ces
+effectifs, car plusieurs lignes ont partagé la même prémisse. Le bootstrap
+groupé a donc été gardé pour l'intervalle principal.
+
+\section{Erreurs par classe}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Précision, rappel, spécificité, F1 et mesures probabilistes par classe.}
+  \adjustbox{max width=\linewidth}{\nliCompleteClassTable}
+\end{table}
+
+Les trois mesures de base ont été définies avant lecture du tableau. Le
+rappel a compté la part retrouvée dans chaque classe réelle. La précision a
+compté la part juste parmi ses prédictions. La spécificité a compté les autres
+classes rejetées à juste titre. Les aires ROC et AP, en un-contre-tous, ont
+jugé le classement probabiliste et complété le F1 après décision.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=7.9cm,keepaspectratio]{nli/confusion.pdf}
+  \caption{Quatre matrices de confusion. Lignes : vérité. Colonnes : prédiction. Chaque cellule indique l'effectif puis sa part dans la classe réelle.}
 \end{figure}
 
-Les moyennes cachent l'essentiel. À l'intérieur du split \emph{matched}, la
-macro-F1 va de 0,379 (telephone) à 0,456 (government). À l'intérieur du
-\emph{mismatched}, elle va de 0,369 (verbatim) à 0,487 (letters). L'écart entre le
-genre le plus facile et le plus difficile atteint donc 0,118, alors que l'écart
-entre les deux splits n'est que de 0,034.
+Les matrices ont été lues de la même façon pour A et pour B. B a retrouvé
+davantage d'implications que A. Son gain sur la contradiction est resté plus
+faible que son gain sur l'implication. Des contradictions prédites neutres ont
+aussi été vues.
+Ce cas a compté pour une équipe éditoriale : la conclusion trompeuse est
+passée en « neutre » au lieu d'être signalée comme fausse. Ce cas-là m'a marqué.
 
-Autrement dit, la moyenne par split masque des écarts de genre trois fois et demie
-plus grands. C'est l'argument central de la mission : évaluer « hors genre » par
-une seule moyenne ne dit presque rien de la difficulté réelle.
+\section{Résultats par genre}
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{Macro-F1 par genre, split \emph{matched}.}
-  \tabfit{tables/tab_macro_f1_genre_matched.tex}
+  \caption{Macro-F1 et intervalle apparié de l'écart B-A dans les dix genres. Intervalles à 99,5\,\% après correction de Bonferroni pour dix comparaisons.}
+  \nliGenreTable
 \end{table}
 
-\begin{table}[H]
+\begin{figure}[!htbp]
   \centering
-  \caption{Macro-F1 par genre, split \emph{mismatched}.}
-  \tabfit{tables/tab_macro_f1_genre_mismatched.tex}
-\end{table}
-
-Deux effets se cumulent. Les genres longs et bien formés (letters, government)
-donnent beaucoup de mots de contenu, donc un Jaccard plus stable. Les genres oraux
-(telephone, verbatim) répètent des mots mais changent de référent en cours de
-phrase, ce qui fait grimper le recouvrement sans que la relation logique suive.
-
-\section{Où la sonde se trompe}
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.66\linewidth]{figures/fig7_matrices_confusion.pdf}
-  \caption{Matrices de confusion des deux variantes, en nombre de lignes.
-  Lignes : vérité ; colonnes : prédiction.}
+  \includegraphics[width=\linewidth]{nli/genres.pdf}
+  \caption{Écart de macro-F1 par genre. À droite de zéro, l'estimation ponctuelle favorise B.}
 \end{figure}
 
-Sur le split \emph{matched}, la sonde prédit \emph{neutral} 7\,542 fois sur
-9\,815, soit 77 \% des cas. Le rappel de \emph{neutral} atteint 86 \%, celui de
-\emph{entailment} 17 \%, celui de \emph{contradiction} 30 \%. La classe
-\emph{neutral} sert de refuge : elle absorbe 2\,731 entailments et 2\,117
-contradictions.
+En \emph{mismatched}, le gain le plus net a concerné le face-à-face
+(\nliAlignFaceGain{} pour B). Sur Verbatim, les deux modèles ont donné presque
+le même score. Ils se sont presque rejoints. Sur plusieurs genres, l'intervalle a croisé zéro : aucun gain
+affirmé dans chaque genre. Ces dix intervalles ont été corrigés par
+Bonferroni, à 99,5\,\% par genre (niveau familial de 5\,\%).
 
-Ce comportement n'est pas un défaut d'implémentation. C'est la conséquence directe
-d'un seuil unique appliqué à un score de recouvrement dont la distribution dépend
-du genre et de la longueur. Les trois classes ont des distributions largement
-superposées : la médiane du Jaccard vaut 0,25 pour \emph{entailment}, 0,14 pour
-\emph{neutral} et 0,16 pour \emph{contradiction}.
+\subsection{Contrôle hors prémisses vues}
+Le calcul a été refait après retrait des paires dont la prémisse normalisée
+égalait une prémisse du fit. 100 paires ont été retirées en \emph{matched},
+six en \emph{mismatched}. Les quatre scores obtenus figurent dans la
+dernière colonne du tableau ci-dessous. Ce contrôle a vérifié que mon score
+ne tenait pas à des prémisses déjà vues.
 
-\section{La confiance ne permet pas de rejeter}
-
-Un système utile doit savoir dire « je ne sais pas ». On mesure cette capacité
-avec la courbe risque-couverture : on trie les exemples par confiance décroissante,
-on ne garde que les plus sûrs et on regarde le risque moyen sur la partie gardée.
-
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{Risque conditionnel pour différentes couvertures.}
-  {\small\tabfit{tables/tab_risque_couverture.tex}}
+  \caption{Synthèse des F1 par classe et macro-F1 sur le sous-ensemble hors prémisses vues.}
+  \nliClassTable
 \end{table}
 
-\begin{figure}[htbp]
+\section{Longueur des textes}
+
+\begin{table}[!htbp]
   \centering
-  \includegraphics[width=0.53\linewidth]{figures/fig6_risque_couverture.pdf}
-  \caption{Risque conditionnel selon la couverture. Une courbe plate signifie
-  que la confiance ne trie rien.}
-\end{figure}
+  \caption{Résultats selon le nombre de mots de la prémisse après V1. Les valeurs ne sont pas ajustées sur les longueurs.}
+  \nliLengthTable
+\end{table}
 
-Le résultat est net. Sur le split \emph{matched}, le risque passe de 0,566 à
-couverture totale à 0,537 quand on abandonne la moitié des exemples : quarante
-points de couverture pour trois points de risque. L'AURC le confirme (0,542 et
-0,510), à peine mieux qu'un tri aléatoire.
+Les paires ont été groupées par nombre de mots de la prémisse après V1, sans
+correction par la longueur. Un texte long a pu contenir plus de preuves, ou
+du contexte inutile, des pronoms en chaîne, des propositions contradictoires
+en apparence. Le comptage a porté sur les mots séparés par des espaces, quand
+B a tronqué ses jetons. Ces chiffres ont montré une association descriptive,
+sans effet propre isolé.
 
-Le cas 142643c explique pourquoi. La sonde lui donne la confiance maximale (1,00)
-parce que le Jaccard vaut 0,75, alors que c'est le seul exemple du lot où elle se
-trompe lourdement. La confiance mesure la densité lexicale, pas la certitude
-logique.
-
-\section{Ce que la comparaison établit}
-
-Quatre résultats tiennent.
-
-\begin{itemize}
-  \item La variante minimale est la seule qui préserve quantités et négations.
-  \item Le gain de la variante agressive n'est pas séparé statistiquement.
-  \item L'écart entre genres (0,118) dépasse l'écart entre splits (0,034) :
-        l'analyse doit se lire par genre, pas en moyenne.
-  \item La confiance heuristique ne permet pas de rejeter les cas douteux.
-\end{itemize}
+\subsection{Deux cas à garder sous surveillance}
+\begin{description}
+  \item[142643c.] La prémisse a expliqué comment des projections ont été
+  construites. L'hypothèse a parlé de leur élimination. A et B ont répondu
+  « implication », alors que le verbe a changé. Ce cas a été gardé comme
+  exemple d'erreur confiante.
+  \item[50830c.] La transcription a distingué les pays et les gouvernements
+  qui reçoivent des prêts. Elle n'a pas donné le montant prêté. L'annotation
+  est restée neutre pour l'hypothèse. Ce cas a été gardé pour le rappel
+  suivant : sans montant dans la prémisse, je n'ai pas dû conclure à un
+  chiffre précis.
+\end{description}

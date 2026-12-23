@@ -14,12 +14,17 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
+
+from generate_nli_tex import main as generate_tables
 
 
 def main():
+    os.chdir(Path(__file__).resolve().parent)
     if not os.path.exists("RAPPORT.tex"):
         print("RAPPORT.tex absent : rien a compiler")
         return 1
+    generate_tables()
     cmd = ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
            "RAPPORT.tex"]
     proc = subprocess.run(cmd, capture_output=True, text=True, errors="replace")

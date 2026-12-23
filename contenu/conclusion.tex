@@ -1,22 +1,45 @@
-﻿\chapter*{Conclusion générale}
-\label{chapter:conclusion}
+\section*{Conclusion générale}
 \addcontentsline{toc}{chapter}{Conclusion générale}
 
-Cette première séance a produit une base de comparaison, pas un système. Le
-corpus est décrit, ses défauts sont comptés, le prétraitement est mesuré et la
-sonde est évaluée par genre. Les chiffres tiennent en trois lignes.
+Une conclusion reste-t-elle justifiée quand le genre du texte change ? C'est
+la question de départ de ce projet. Le corpus a d'abord été contrôlé :
+39\,294 lignes vérifiées, 27 collisions de \texttt{pairID} en
+\emph{mismatched} et 83 groupes d'annotations divergentes dans le train.
+Deux nettoyages ont ensuite été comparés, puis V1 a été gardé pour les deux
+modèles.
 
-La variante minimale conserve l'information et sert de référence. La variante
-agressive gagne un point de macro-F1, un gain que les intervalles de confiance ne
-séparent pas, au prix de 1\,242 et 1\,362 lignes de quantités déformées. L'écart
-entre genres (0,118) domine l'écart entre splits (0,034), ce qui confirme que
-l'analyse doit se faire genre par genre.
+Côté modèles, A a reposé sur TF-IDF et une régression logistique, B sur un
+alignement de jetons entre les deux phrases. Les deux systèmes ont été
+entraînés sur le même découpage du train, avec calibration séparée. Sur les \nliTotal{} paires de
+validation, la macro-F1 de A a été de \nliLinearMatched{} en \emph{matched}
+et de \nliLinearMismatch{} en \emph{mismatched}. Pour B, elle a atteint
+\nliAlignMatched{} et \nliAlignMismatch{}. L'écart en faveur de B a donc valu
+\nliGapMatched{} en \emph{matched} et \nliGapMismatch{} en \emph{mismatched}.
+Hors genre, le gain a été plus faible qu'en matched. Le face-à-face a
+montré le gain le plus net, avec \nliAlignFaceGain{}. Un contrôle a aussi
+retiré 100 paires en \emph{matched} et six paires en \emph{mismatched}
+(prémisses déjà vues au fit). Les intervalles par
+genre ont été corrigés par Bonferroni, à 99,5\,\%.
 
-Le résultat le plus utile est négatif. La confiance heuristique ne permet pas de
-rejeter : le risque baisse de trois points quand on abandonne la moitié des
-exemples. Un score calibré devient donc le prérequis de la séance suivante, avant
-même le choix d'une méthode d'inférence.
+La calibration, elle, a baissé l'ECE des deux modèles. Un seuil de rejet,
+visé à 80\,\% de couverture, a ensuite été figé sur la calibration, avant les
+validations. Au seuil
+gelé, B a conservé \nliAlignCoverage{} des paires \emph{mismatched}, avec
+\nliAlignRisk{} d'erreurs parmi les paires gardées. Ce niveau de risque a
+imposé un usage prudent : B a été limité à l'aide à la relecture. Concrètement,
+l'interface a affiché la classe, les probabilités et les intervalles, puis
+a signalé les paires incertaines.
 
-Le travail reste reproductible. Huit étapes journalisées, un manifeste qui couvre
-chaque artefact produit, un historique qui garde aussi les échecs, et un contrôle
-automatique qui relit le rapport pour vérifier ses chiffres.
+Pour les limites, elles restent simples à énoncer. Trois graines seulement
+ont été entraînées : l'écart-type inter-graines de B a valu
+\nliSeedSdAlignMatched{} en \emph{matched} et \nliSeedSdAlignMismatch{} en
+\emph{mismatched}. Les cas de quantité sont restés construits à la main. La
+charge concurrente n'a pas été mesurée. Le coût d'une erreur, enfin, n'est
+pas donné par MultiNLI : sa variation a déplacé la couverture optimale de
+\nliCostCovRatioOne{} à \nliCostCovRatioTen{}.
+
+Reste une piste claire pour la suite : tester le système sur des dossiers
+éditoriaux réels, avec des coûts fixés par les utilisateurs. Le gain de
+l'alignement a été mesuré et borné. Face à ce risque résiduel, il ne suffit
+pas, à lui seul, pour remplacer une relecture humaine sur les décisions
+sensibles.

@@ -1,15 +1,108 @@
-﻿\thispagestyle{plain}
+\thispagestyle{plain}
 \vspace*{0.2cm}
 \begin{center}
   {\Large\bfseries Résumé}
 \end{center}
 \vspace{0.3cm}
 
-Ce rapport rend compte de la première séance du projet B01 : analyser l'inférence hors genre sur le corpus MultiNLI. Il n'y a ni entraînement de modèle ni méthode avancée. Nous reformulons le besoin, examinons cinq entrées dont deux pièges, décrivons un pipeline en huit étapes, puis comparons deux prétraitements sur les mêmes exemples. La variante minimale ne touche ni aux mots, ni aux quantités, ni aux négations. La variante agressive gagne un point de macro-F1, mais déforme 1\,242 et 1\,362 lignes de quantités et casse 821 lignes du split \emph{mismatched}. La sonde lexicale atteint 0,401 et 0,435 de macro-F1. L'écart entre genres (0,118) vaut trois fois et demie l'écart entre splits (0,034). Sur le split \emph{matched}, le risque passe de 0,566 à 0,537 quand on abandonne la moitié des exemples : la confiance heuristique ne permet pas de rejeter. Le prochain obstacle est un score de confiance calibré.
+Dans ce projet, j'ai vérifié si une conclusion restait justifiée quand le
+genre du texte changeait. Le corpus de départ a été MultiNLI, avec
+\nliFit{} paires pour l'entraînement. La validation \emph{matched} a compté
+les genres déjà vus dans le train, et la validation \emph{mismatched} a
+compté cinq genres absents du train. Les textes ont été nettoyés avec la
+version minimale V1, après un contrôle des identifiants et des recouvrements
+avec le train.
 
-\par\medskip
-\noindent\rule{\linewidth}{0.4pt}
-\par\medskip
-\begin{center}\textbf{Abstract}\end{center}
-\smallskip
-This report covers the first session of project B01: inference across genres on MultiNLI. No model is trained and no advanced method is used. We restate the need, inspect five examples including two traps, describe an eight-step pipeline, and compare two preprocessings on the same examples. The minimal variant changes no word, quantity or negation. The aggressive variant gains about one macro-F1 point, but distorts 1,242 and 1,362 quantity lines and breaks 821 lines of the mismatched split. The lexical probe reaches 0.401 and 0.435 macro-F1. The genre gap (0.118) is three and a half times the split gap (0.034). On the matched split, risk moves from 0.566 to 0.537 when half the examples are dropped, so heuristic confidence cannot support rejection. The next obstacle is a calibrated confidence score.
+Deux modèles ont été entraînés sur le même découpage du train, construit par
+groupes de prémisses hachées. Un groupe a servi à l'entraînement, un second
+au choix de l'époque du réseau, un troisième à la calibration. Le modèle A a reposé sur TF-IDF et une régression logistique.
+Le modèle B a aligné les jetons de la prémisse et de l'hypothèse, puis a
+comparé chaque jeton à son alignement avant de classer. Les deux validations
+officielles sont restées intactes jusqu'au score final.
+
+Sur les \nliTotal{} paires de validation, j'ai mesuré une macro-F1 de
+\nliLinearMatched{} pour A en \emph{matched} et \nliLinearMismatch{} en
+\emph{mismatched}, contre \nliAlignMatched{} et \nliAlignMismatch{} pour B.
+L'écart B moins A a valu \nliGapMatched{} (IC à 95\,\% :
+\nliGapMatchedCI) en \emph{matched} et \nliGapMismatch{} (\nliGapMismatchCI)
+en \emph{mismatched}. Le détail par classe et par genre a ensuite été lu. Le
+gain a été le plus net sur les implications et sur le face-à-face, avec
+\nliAlignFaceGain{} en \emph{mismatched}. Les dix intervalles par genre ont
+été corrigés avec Bonferroni, à 99,5\,\% par genre.
+
+Côté probabilités, la calibration par température a été faite sur les paires
+réservées. Un seuil de rejet a ensuite été figé, avant de toucher aux
+validations. Au seuil gelé, B a gardé \nliAlignCoverage{} des paires
+\emph{mismatched} avec \nliAlignRisk{} d'erreurs parmi les paires conservées.
+Des cas contrôlés ont complété ce résultat, dont un contrôle systématique sur
+\nliSysN{} paires stratifiées par genre. Chaque modèle a aussi été entraîné avec \nliSeedCount{}
+graines : l'écart-type inter-graines de B a valu \nliSeedSdAlignMatched{} en
+\emph{matched} et \nliSeedSdAlignMismatch{} en \emph{mismatched}. En latence
+unitaire, la médiane a été de \nliLatencyMedLinear{} pour A et de
+\nliLatencyMedAlign{} pour B.
+
+Ce taux d'erreur resté élevé après rejet a limité B à un rôle d'aide à la
+relecture. L'interface construite a affiché scores, probabilités, intervalles
+et signal de relecture. Les paires incertaines ont été signalées, sans
+remplacer la décision éditoriale sur les cas sensibles.
+
+\vspace{1cm}
+\begin{center}\textbf{Mots-clés}\end{center}
+\noindent Inférence en langage naturel, MultiNLI, macro-F1, calibration,
+risque-couverture, transfert hors genre, variation inter-graines.
+
+\clearpage
+\thispagestyle{plain}
+\vspace*{0.2cm}
+\begin{center}
+  {\Large\bfseries Abstract}
+\end{center}
+\vspace{0.3cm}
+
+In this project, I checked whether a conclusion remained justified when the
+genre of the text changed. The starting corpus was MultiNLI, with \nliFit{}
+training pairs. The \emph{matched} validation contained genres already seen
+in training, while the \emph{mismatched} validation contained five unseen
+genres. The texts were cleaned with the minimal V1 pipeline, after checking
+identifiers and overlaps with the training partition.
+
+Two models were trained on the same training split. Pairs were not shuffled
+at random: premises were grouped by hashing. One group was reserved for
+training, a second group served epoch selection, and a third group was kept
+for calibration. Model A used TF-IDF with logistic regression. Model B
+aligned the tokens of the premise and the hypothesis, then compared each
+token with its alignment before classifying. Both official validation splits
+stayed untouched until the final score.
+
+On the \nliTotal{} validation pairs, I measured a macro-F1 of
+\nliLinearMatched{} for A on \emph{matched} and \nliLinearMismatch{} on
+\emph{mismatched}, against \nliAlignMatched{} and \nliAlignMismatch{} for B.
+The B-minus-A gap was \nliGapMatched{} (95\% CI: \nliGapMatchedCI) on
+\emph{matched} and \nliGapMismatch{} (\nliGapMismatchCI) on \emph{mismatched}.
+The breakdown by class and by genre came next. The gain was largest on
+entailments and on face-to-face speech, with \nliAlignFaceGain{} on
+\emph{mismatched}. The ten genre intervals were corrected with Bonferroni, at
+99.5\% per genre.
+
+Probability calibration used temperature scaling on the reserved calibration
+pairs. A rejection threshold was then frozen, before touching the
+validations. At the frozen threshold, B kept \nliAlignCoverage{} of the
+\emph{mismatched} pairs with \nliAlignRisk{} errors among the kept pairs.
+Controlled cases completed the picture: four style rewrites, four quantity
+cases, then a systematic control on \nliSysN{} genre-stratified pairs. Each
+model was also trained with \nliSeedCount{} seeds: the inter-seed standard
+deviation of B was \nliSeedSdAlignMatched{} on \emph{matched} and
+\nliSeedSdAlignMismatch{} on \emph{mismatched}. For single-pair latency, the
+median was \nliLatencyMedLinear{} for A and \nliLatencyMedAlign{} for B.
+
+This error rate, which stayed high after rejection, led me to limit B to a
+review-assistance role. The interface I built therefore displays scores,
+probabilities, intervals, and the review signal. The system flagged
+uncertain pairs. It did not replace editorial judgement on sensitive cases.
+
+\vspace{1cm}
+\begin{center}\textbf{Keywords}\end{center}
+\noindent Natural language inference, MultiNLI, macro-F1, calibration,
+risk-coverage, out-of-genre transfer, inter-seed variation.
+
+\clearpage

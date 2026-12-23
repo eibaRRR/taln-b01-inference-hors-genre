@@ -1,0 +1,69 @@
+{
+  "n": 500,
+  "perGenre": 100,
+  "punctuation": {
+    "linear": {
+      "accuracyOriginal": 0.594,
+      "accuracy": 0.572,
+      "stability": 0.93
+    },
+    "alignment": {
+      "accuracyOriginal": 0.576,
+      "accuracy": 0.566,
+      "stability": 0.924
+    }
+  },
+  "byGenre": {
+    "facetoface": {
+      "linear": {
+        "accuracy": 0.52,
+        "stability": 0.91
+      },
+      "alignment": {
+        "accuracy": 0.51,
+        "stability": 0.86
+      }
+    },
+    "letters": {
+      "linear": {
+        "accuracy": 0.68,
+        "stability": 0.92
+      },
+      "alignment": {
+        "accuracy": 0.63,
+        "stability": 0.92
+      }
+    },
+    "nineeleven": {
+      "linear": {
+        "accuracy": 0.6,
+        "stability": 0.95
+      },
+      "alignment": {
+        "accuracy": 0.59,
+        "stability": 0.92
+      }
+    },
+    "oup": {
+      "linear": {
+        "accuracy": 0.55,
+        "stability": 0.92
+      },
+      "alignment": {
+        "accuracy": 0.62,
+        "stability": 0.97
+      }
+    },
+    "verbatim": {
+      "linear": {
+        "accuracy": 0.51,
+        "stability": 0.95
+      },
+      "alignment": {
+        "accuracy": 0.48,
+        "stability": 0.95
+      }
+    }
+  },
+  "artefacts": "evaluation\\models_seed37411"
+}

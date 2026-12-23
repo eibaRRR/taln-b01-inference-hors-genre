@@ -14,8 +14,8 @@ import re
 import statistics
 import collections
 from datasets import load_dataset
+from multinli_source import DATASET as DS_NAME, REVISION
 
-DS_NAME = "nyu-mll/multi_nli"
 LABELS = {0: "entailment", 1: "neutral", 2: "contradiction"}
 CLASSES = ["entailment", "neutral", "contradiction"]
 
@@ -64,7 +64,7 @@ def describe_lengths(values):
 
 
 def main():
-    ds = load_dataset(DS_NAME)
+    ds = load_dataset(DS_NAME, revision=REVISION)
     stats = {
         "dataset": DS_NAME,
         "licence_indiquee": "cc-by-3.0 (a verifier sur la page source)",

@@ -1,6 +1,9 @@
 # Donnees derivees volumineuses : regenerees par 02_preprocess.py
 cleaned/
 
+# Artefacts de modeles entraines (regeneres par evaluate_nli.py --save-models)
+evaluation/models_seed*/
+
 # Python
 __pycache__/
 *.pyc
@@ -26,3 +29,9 @@ _block.py
 _splice.py
 _.py
 _pdf.txt
+
+# React / Playwright
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/

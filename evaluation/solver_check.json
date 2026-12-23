@@ -1,0 +1,17 @@
+{
+  "maxIterBound": 1000,
+  "iterationsUsed": 429,
+  "trainSeconds": 100.90229110000655,
+  "splits": {
+    "validation_matched": {
+      "macroF1_maxiter1000": 0.5776218015606426,
+      "macroF1_canon120": 0.5776218015606426,
+      "delta": 0.0
+    },
+    "validation_mismatched": {
+      "macroF1_maxiter1000": 0.585597261983939,
+      "macroF1_canon120": 0.585597261983939,
+      "delta": 0.0
+    }
+  }
+}

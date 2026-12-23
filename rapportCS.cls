@@ -87,7 +87,7 @@
 \fancyheadoffset{0.5cm} 
 % Décale un peu les en-têtes
 
-\lhead{\includegraphics[scale=0.1]{logos/emsi.png}} 
+\lhead{\includegraphics[height=1.1cm]{logos/emsi.png}} 
 % Logo à gauche de l’en-tête
 
 \rhead{\nouppercase{\leftmark}} 
@@ -125,10 +125,6 @@
 {\huge\bfseries \titre \par} \
 \rule{\linewidth}{0.2 mm} \\[0.7 cm]
 
-% --- Étudiant ---
-{\scshape\Large \eleve \par} 
-\vspace{0.6cm}
-
 % --- Formation ---
 {\scshape \mention \\ \filiere \\ \master \par} 
 \vspace{0.6cm}
@@ -137,24 +133,19 @@
 {\large \dates \par} 
 \vspace{1.2cm}
 
+% --- Réalisé par (juste au-dessus du tuteur, meme format italique noir) ---
+\begin{center}
+{\large\itshape \eleve\par}
+\end{center}
+\vspace{0.5cm}
+
 % --- Tuteur universitaire ---
-\begin{minipage}{0.5\textwidth}
+\begin{minipage}{\textwidth}
     \centering
     \large
 	\begin{center} 
 	\emph{\textbf{Tuteur(s) EMSI :}}\\ 
     \tuteuruniv \\ 
-	\end{center}
-\end{minipage}
-
-% --- Membres du jury ---
-\begin{minipage}{0.5\textwidth}
-    \centering
-    \large
-	\begin{center} 
-        \vspace{0.3cm}
-	\emph{\textbf{Membres du jury :}} \\
-	 \membresjury \\
 	\end{center}
 \end{minipage}\\[0.4cm]
 

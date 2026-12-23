@@ -1,0 +1,34 @@
+[
+  {
+    "id": "STYLE-01",
+    "relation": "entailment",
+    "premise": "The agency shall submit an annual report to Congress no later than March 31 each year.",
+    "hypothesis": "The agency must send Congress a report every year.",
+    "variante_style": "Every year, the agency has to send Congress a report by March 31.",
+    "note": "Le registre s’allège. L’obligation, le destinataire et l’échéance restent les mêmes."
+  },
+  {
+    "id": "STYLE-02",
+    "relation": "contradiction",
+    "premise": "Yeah, I mean, I never actually read the whole thing. I just skimmed it.",
+    "hypothesis": "The speaker read the entire document carefully.",
+    "variante_style": "I did not read the document in full. I only skimmed it.",
+    "note": "Les hésitations disparaissent. La négation et la portée de document entier sont conservées."
+  },
+  {
+    "id": "STYLE-03",
+    "relation": "neutral",
+    "premise": "The film was released in 1994 and went on to win three Academy Awards.",
+    "hypothesis": "The film was directed by Steven Spielberg.",
+    "variante_style": "It came out in 1994 and ended up winning three Oscars.",
+    "note": "La conclusion ajoute le nom du réalisateur. Les deux prémisses donnent la même date et le même palmarès."
+  },
+  {
+    "id": "STYLE-04",
+    "relation": "entailment",
+    "premise": "The museum is closed on Mondays, but its garden remains open to visitors until dusk.",
+    "hypothesis": "Visitors can enter the museum garden on Mondays before dusk.",
+    "variante_style": "The museum’s shut on Mondays, but you can still go into its garden until dusk.",
+    "note": "La version familière conserve l’accès au jardin et son horaire."
+  }
+]

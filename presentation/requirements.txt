@@ -1,0 +1,8 @@
+# Dependances Python du deck de presentation (build_deck.py, build_pptx.py,
+# charts.py, check_pptx.py). Versions epinglees : celles de l'environnement
+# qui a genere le deck livre. Playwright requiert en plus un navigateur
+# installe (python -m playwright install chromium).
+playwright==1.66.0
+python-pptx==1.0.2
+Pillow==13.0.0
+PyMuPDF==2.1

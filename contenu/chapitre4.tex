@@ -1,107 +1,86 @@
-\chapter{Limites, audit et prochaine étape}
+\chapter{Probabilités, classement et rejet}
 
-Un rapport de première séance ne prouve pas qu'un système fonctionne. Il prouve
-qu'on sait ce qu'on mesure, et qu'on peut le refaire. Ce chapitre sépare les
-limites du travail de celles du dispositif, puis désigne l'obstacle suivant.
+\section{Calibration par température}
 
-\section{Ce que cette séance ne montre pas}
+Chaque modèle a reçu une seule température, appliquée par
+\(p_T(y\mid x)=\operatorname{softmax}(z/T)_y\) (\(z\) : scores avant
+probabilité). \(T\), positive, a été choisie par minimisation de la perte
+logarithmique sur les \nliCal{} paires réservées \cite{guo2017calibration}.
+Les probabilités ont basculé, sans changer la classe maximisante. Aucun
+réajustement sur les validations ensuite. Le gel a tenu jusqu'au bout.
 
-Quatre limites bornent la portée des chiffres.
-
-\paragraph{La sonde n'apprend rien.} Elle applique trois règles. Ses scores disent
-ce qu'un recouvrement lexical peut faire seul, pas ce qu'un modèle d'inférence
-peut faire. Les comparer plus tard à un modèle entraîné sera utile ; les prendre
-pour une référence de l'état de l'art serait faux.
-
-\paragraph{Les moyennes par split cachent le genre.} Nous l'avons mesuré : l'écart
-entre genres (0,118) dépasse l'écart entre splits (0,034). Toute conclusion tirée
-d'une seule moyenne annulerait le bénéfice de MultiNLI.
-
-\paragraph{Le prétraitement n'a pas été testé sur l'entraînement.} Les mesures
-portent sur les deux splits de validation. Appliquer la variante agressive à
-392\,702 lignes d'entraînement demanderait une passe complète et un contrôle de
-qualité que la séance n'a pas prévu.
-
-\paragraph{La qualité du corpus reste partielle.} Nous comptons les doublons et le
-mojibake, nous ne les corrigeons pas. Une prémisse tronquée comme 50830c reste
-tronquée. Ces défauts pèseront sur les mesures d'apprentissage, pas sur celles
-d'aujourd'hui.
-
-Le tableau suivant rassemble les risques et la parade retenue.
-
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{Risques identifiés et réponses apportées.}
-  \begin{tabular}{p{3.8cm}p{5.3cm}p{4.5cm}}
-    \toprule
-    Risque & Effet attendu & Réponse \\
-    \midrule
-    Fuite de données & Scores gonflés & splits de validation seuls, aucun réglage
-    sur le test \\
-    Doublons d'entraînement & Mémorisation, gain illusoire & 125 doublons
-    comptés, à retirer avant le premier entraînement \\
-    Biais de genre & Moyenne trompeuse & macro-F1 par genre, intervalles
-    bootstrap \\
-    Confiance non calibrée & Rejet inefficace & courbe risque-couverture,
-    AURC \\
-    Prétraitement destructeur & Indices logiques perdus & variante minimale
-    retenue, variante agressive en test \\
-    Environnement non figé & Résultats non reproductibles & versions figées,
-    manifeste SHA-256 \\
-    \bottomrule
-  \end{tabular}
+  \caption{Températures et mesures probabilistes après ajustement. L'ECE est aussi donnée avant ajustement.}
+  \nliCalTable
 \end{table}
 
-\section{Une chaîne d'audit}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{nli/calibration.pdf}
+  \caption{Diagrammes de fiabilité. Un point représente une tranche de score et sa taille indique le support relatif. La diagonale représente une calibration idéale.}
+\end{figure}
 
-Chaque exécution laisse une trace complète. Les journaux sont dans
-\code{logs/<identifiant>/}, un fichier par étape, plus un résumé
-\texttt{run.json} et un historique cumulé dans
-\code{audit/HISTORY.jsonl}. Le manifeste \code{audit/MANIFEST.json} donne la
-taille, la date et l'empreinte SHA-256 de chaque artefact produit.
+Trois mesures ont ensuite été lues. La perte logarithmique a très fort
+pénalisé une probabilité presque nulle sur la bonne classe. Le score de Brier
+a sommé les carrés des écarts avec le vecteur de référence. L'ECE a moyenné
+l'écart confiance-exactitude sur dix intervalles. Une ECE basse reste une moyenne.
 
-Cette chaîne a un intérêt pratique : elle a déjà attrapé une erreur. Une
-compilation du 7 décembre 2026 a échoué sur une séquence UTF-8 invalide dans un
-tableau. L'échec est resté dans l'historique, avec son journal, et la correction
-est datée. Un rapport qui ne garde que les succès n'est pas auditable.
+\paragraph{Ce que j'ai retenu.}
+La calibration a baissé l'ECE des deux modèles sur les validations observées.
+J'ai gardé une réserve : un modèle confiant a pu reprendre le vocabulaire de
+la prémisse et conclure à tort. Je n'ai pas présenté le score comme une
+preuve.
 
-L'empreinte des métriques vaut
-\texttt{6c1d8fdb8b6d52a064f31d1e\ldots}. Elle ne dépend que du contenu des trois
-fichiers de résultats. Si une exécution ultérieure la change sans qu'aucun
-paramètre n'ait bougé, c'est qu'un calcul a dérivé.
+\section{Risque à couverture contrôlée}
 
-L'audit vérifie aussi le rapport lui-même. Un contrôle relit les sources LaTeX et
-cherche les valeurs clés calculées dans les fichiers JSON : tailles de splits,
-macro-F1, intervalles, quantités déformées, écarts entre genres. Si une valeur du
-texte ne correspond plus aux données, l'exécution s'arrête en erreur. Le principe
-est simple : aucun chiffre du PDF ne doit venir d'une saisie manuelle.
+La couverture a désigné la part des paires conservées après rejet. Le risque
+a désigné le taux d'erreur parmi ces paires conservées. Pour chaque modèle,
+le seuil visant 80\,\% de couverture a été cherché sur la calibration. Je
+l'ai figé. Le seuil n'a plus bougé ensuite. Il a été appliqué tel quel à
+\emph{matched} et à \emph{mismatched}. L'AURC a intégré le risque sur toutes
+les couvertures. Les scores ex aequo ont été gardés ensemble dans ce calcul.
 
-\section{Le prochain obstacle}
+\begin{table}[!htbp]
+  \centering
+  \caption{Risque et couverture au seuil gelé, avec effectif conservé.}
+  \nliRiskTable
+\end{table}
 
-La séance 1 s'arrête sur un constat net : la confiance de la sonde ne trie pas les
-exemples. Or sans score de confiance fiable, ni le rejet, ni la courbe
-risque-couverture, ni le choix d'un seuil ne peuvent être défendus. C'est
-l'obstacle à lever avant de comparer deux approches d'inférence.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{nli/rejet.pdf}
+  \caption{Courbes risque-couverture. Les points correspondent aux seuils appris sur la calibration issue du train.}
+\end{figure}
 
-Trois chantiers en découlent.
+\begin{table}[!htbp]
+  \centering
+  \caption{Risque à couvertures cibles comparables, à titre descriptif. Les égalités peuvent porter la couverture réelle au-dessus de la cible.}
+  \nliCoverageTable
+\end{table}
 
-\begin{enumerate}
-  \item Construire un score calibré. La méthode standard est de réserver une
-        partie des données pour ajuster une probabilité (calibration de Platt ou
-        température), puis de mesurer l'écart entre confiance annoncée et
-        exactitude observée. Sans modèle entraîné, on peut au minimum transformer
-        le Jaccard en probabilité par une régression logistique sur un jeu de
-        développement.
-  \item Choisir deux approches d'inférence à comparer. La première est un
-        classifieur NLI entraîné, de type Transformer. La seconde est une ligne de
-        base symbolique enrichie : négations, antonymes, quantités, rôles
-        syntaxiques.
-  \item Étendre les tests de style et de quantité. Le corpus contient des paires
-        qui ne diffèrent que par un nombre ou par un temps verbal. Une sonde qui
-        les rate ne peut pas être considérée comme une base sérieuse.
-\end{enumerate}
+Le dernier tableau se lit autrement : la couverture y a été forcée après
+coup, pour comparer les classements à couverture proche. Ce réglage n'a pas
+remplacé le seuil opérationnel, figé avant évaluation. Au seuil gelé, B a
+conservé \nliAlignCoverage{} des paires hors genre, avec \nliAlignRisk{}
+d'erreurs parmi les gardées. Un tiers d'erreurs a suffi à écarter
+l'automatisation.
 
-Un obstacle matériel double le premier. La machine ne dispose ni de
-transformers, ni de torch. Installer ces bibliothèques suppose
-un choix d'environnement (CPU ou GPU) et une connexion, deux décisions qui
-dépassent la séance 1 et qu'il faut prendre explicitement.
+\section{Classement et confiance des erreurs}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=7.05cm,keepaspectratio]{nli/classement.pdf}
+  \caption{Courbes ROC et précision-rappel micro un-contre-tous. Les points regroupent les trois décisions par paire. En précision-rappel, la ligne de référence vaut un tiers.}
+\end{figure}
+
+Ces courbes ont servi de contrôle du classement. ROC a opposé vrais
+positifs et faux positifs quand le seuil a varié. Précision-rappel a lu la
+même idée côté prédictions positives, avec un tiers comme hasard pour trois
+classes. Le classement seul ne suffit pas.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=7.05cm,keepaspectratio]{nli/confiance.pdf}
+  \caption{Probabilité maximale des bonnes prédictions et des erreurs, normalisée par groupe. Le chevauchement explique pourquoi le rejet laisse subsister des erreurs confiantes.}
+\end{figure}

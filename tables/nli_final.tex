@@ -1,0 +1,254 @@
+% Généré par generate_nli_tex.py. Source : evaluation/results.json.
+
+\newcommand{\nliFit}{124\,952}
+
+\newcommand{\nliCal}{19\,905}
+
+\newcommand{\nliTotal}{19\,647}
+
+\newcommand{\nliBoot}{1\,000}
+
+\newcommand{\nliLinearMatched}{0,5776}
+
+\newcommand{\nliLinearMismatch}{0,5856}
+
+\newcommand{\nliAlignMatched}{0,6180}
+
+\newcommand{\nliAlignMismatch}{0,6175}
+
+\newcommand{\nliGapMatched}{+0,040}
+
+\newcommand{\nliGapMismatch}{+0,032}
+
+\newcommand{\nliGapMatchedCI}{[0,030 ; 0,051]}
+
+\newcommand{\nliGapMismatchCI}{[0,022 ; 0,042]}
+
+\newcommand{\nliAlignCoverage}{80,6\,\%}
+
+\newcommand{\nliAlignRisk}{33,3\,\%}
+
+\newcommand{\nliEpoch}{5}
+
+\newcommand{\nliModelParams}{1\,486\,723}
+
+\newcommand{\nliLinearIterations}{429}
+
+\newcommand{\nliLinearSeconds}{120,1}
+
+\newcommand{\nliAlignSeconds}{343,4}
+
+\newcommand{\nliAlignFaceGain}{+0,065}
+
+\newcommand{\nliSeedCount}{3}
+
+\newcommand{\nliSeedSdLinearMatched}{0,0000}
+
+\newcommand{\nliSeedSdAlignMatched}{0,0049}
+
+\newcommand{\nliSeedSdLinearMismatch}{0,0000}
+
+\newcommand{\nliSeedSdAlignMismatch}{0,0004}
+
+\newcommand{\nliLatencyMedLinear}{2,2\,\text{ms}}
+
+\newcommand{\nliLatencyTopLinear}{3,1\,\text{ms}}
+
+\newcommand{\nliLatencyMedAlign}{1,5\,\text{ms}}
+
+\newcommand{\nliLatencyTopAlign}{2,2\,\text{ms}}
+
+\newcommand{\nliSysN}{500}
+
+\newcommand{\nliSysPunctAccLinear}{57,2\,\%}
+
+\newcommand{\nliSysPunctAccAlign}{56,6\,\%}
+
+\newcommand{\nliSysPunctStableAlign}{92,4\,\%}
+
+\newcommand{\nliCostCovRatioOne}{100,0\,\%}
+
+\newcommand{\nliCostCovRatioTen}{25,0\,\%}
+
+\newcommand{\nliProtocolTable}{{\small\begin{tabular}{llrr}
+\toprule
+Origine & Usage & Paires & Prémisses \\
+\midrule
+Train & Apprentissage & 124\,952 & 40\,783 \\
+Train & Choix de l'époque B & 19\,470 & 6\,345 \\
+Train & Calibration et rejet & 19\,905 & 6\,488 \\
+Matched & Évaluation & 9\,815 & 3\,334 \\
+Mismatched & Évaluation & 9\,832 & 3\,335 \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliGlobalTable}{{\small\begin{tabular}{lcrlrr}
+\toprule
+Jeu & Modèle & Macro-F1 & IC 95\,\% & Exactitude & AURC \\
+\midrule
+Matched & A & 0,5776 & [0,568 ; 0,587] & 57,8\,\% & 0,292 \\
+Matched & B & 0,6180 & [0,608 ; 0,627] & 61,9\,\% & 0,237 \\
+Mismatched & A & 0,5856 & [0,576 ; 0,595] & 58,6\,\% & 0,290 \\
+Mismatched & B & 0,6175 & [0,608 ; 0,627] & 61,9\,\% & 0,237 \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliClassTable}{{\small\begin{tabular}{lcrrrr}
+\toprule
+Jeu & Modèle & Implication & Neutre & Contrad. & F1 hors vues \\
+\midrule
+Matched & A & 0,596 & 0,557 & 0,580 & 0,577 \\
+Matched & B & 0,653 & 0,590 & 0,611 & 0,618 \\
+Mismatched & A & 0,599 & 0,559 & 0,598 & 0,586 \\
+Mismatched & B & 0,655 & 0,581 & 0,616 & 0,617 \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliGenreTable}{{\small\begin{tabular}{llrrrl}
+\toprule
+Jeu & Genre & $n$ & A & B & IC 99,5\,\% B--A \\
+\midrule
+Matched & Fiction & 1\,973 & 0,575 & 0,619 & [0,009 ; 0,077] \\
+Matched & Administration & 1\,945 & 0,605 & 0,666 & [0,029 ; 0,094] \\
+Matched & Presse Slate & 1\,955 & 0,534 & 0,565 & [-0,002 ; 0,065] \\
+Matched & Téléphone & 1\,966 & 0,592 & 0,632 & [0,007 ; 0,071] \\
+Matched & Guide de voyage & 1\,976 & 0,582 & 0,608 & [-0,006 ; 0,057] \\
+Mismatched & Face à face & 1\,974 & 0,574 & 0,639 & [0,033 ; 0,100] \\
+Mismatched & Lettres & 1\,977 & 0,627 & 0,662 & [0,006 ; 0,067] \\
+Mismatched & Rapport du 11-Septembre & 1\,974 & 0,581 & 0,594 & [-0,021 ; 0,046] \\
+Mismatched & Ouvrages OUP & 1\,961 & 0,587 & 0,601 & [-0,016 ; 0,044] \\
+Mismatched & Revue Verbatim & 1\,946 & 0,558 & 0,590 & [-0,002 ; 0,066] \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliCalTable}{{\small\begin{tabular}{lcrrrrr}
+\toprule
+Jeu & Modèle & $T$ & NLL & Brier & ECE avant & ECE après \\
+\midrule
+Matched & A & 1,865 & 0,906 & 0,537 & 0,130 & 0,013 \\
+Matched & B & 1,228 & 0,849 & 0,498 & 0,032 & 0,016 \\
+Mismatched & A & 1,865 & 0,905 & 0,534 & 0,128 & 0,012 \\
+Mismatched & B & 1,228 & 0,845 & 0,497 & 0,031 & 0,017 \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliRiskTable}{{\small\begin{tabular}{lcrrrr}
+\toprule
+Jeu & Modèle & Seuil & Gardées & Couverture & Risque \\
+\midrule
+Matched & A & 0,452 & 7\,818 & 79,7\,\% & 37,9\,\% \\
+Matched & B & 0,445 & 7\,880 & 80,3\,\% & 33,2\,\% \\
+Mismatched & A & 0,452 & 7\,911 & 80,5\,\% & 37,0\,\% \\
+Mismatched & B & 0,445 & 7\,924 & 80,6\,\% & 33,3\,\% \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliControlTable}{{\small\begin{tabular}{l>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{3.8cm}}
+\toprule
+Cas & Attendu & A & B \\
+\midrule
+STYLE-01 & Implication $\to$ Implication & Contradiction $\to$ Implication & Implication $\to$ Implication \\
+STYLE-02 & Contradiction $\to$ Contradiction & Neutre $\to$ Neutre & Neutre $\to$ Contradiction \\
+STYLE-03 & Neutre $\to$ Neutre & Contradiction $\to$ Contradiction & Neutre $\to$ Neutre \\
+STYLE-04 & Implication $\to$ Implication & Implication $\to$ Implication & Neutre $\to$ Neutre \\
+NUM-01 & Implication $\to$ Contradiction & Implication $\to$ Implication & Contradiction $\to$ Implication \\
+NUM-02 & Implication $\to$ Contradiction & Contradiction $\to$ Contradiction & Contradiction $\to$ Implication \\
+NUM-03 & Implication $\to$ Neutre & Implication $\to$ Implication & Implication $\to$ Implication \\
+NUM-04 & Implication $\to$ Contradiction & Implication $\to$ Contradiction & Implication $\to$ Implication \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliCaseTable}{{\small\begin{tabular}{lllrlr}
+\toprule
+Cas & Annotation & A & Prob. A & B & Prob. B \\
+\midrule
+117487n & Neutre & Neutre & 60,6\,\% & Contradiction & 56,7\,\% \\
+9616c & Contradiction & Contradiction & 45,6\,\% & Neutre & 43,1\,\% \\
+50830c & Neutre & Implication & 61,7\,\% & Contradiction & 87,5\,\% \\
+522e & Implication & Implication & 59,7\,\% & Contradiction & 68,1\,\% \\
+142643c & Contradiction & Implication & 58,3\,\% & Implication & 73,9\,\% \\
+86825n & Neutre & Neutre & 86,5\,\% & Implication & 82,1\,\% \\
+64611n & Neutre & Implication & 77,2\,\% & Neutre & 78,8\,\% \\
+57775c & Neutre & Contradiction & 96,4\,\% & Contradiction & 92,5\,\% \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliAggregateTable}{{\small\begin{tabular}{lcrrrrrrrr}
+\toprule
+Jeu & Mod. & Acc. équil. & Préc. M. & F1 pond. & MCC & $\kappa$ & ROC AUC & AP & AUC err. \\
+\midrule
+Matched & A & 0,577 & 0,579 & 0,578 & 0,367 & 0,366 & 0,760 & 0,622 & 0,662 \\
+Matched & B & 0,618 & 0,623 & 0,619 & 0,430 & 0,428 & 0,796 & 0,677 & 0,691 \\
+Mismatched & A & 0,585 & 0,587 & 0,586 & 0,379 & 0,378 & 0,763 & 0,624 & 0,661 \\
+Mismatched & B & 0,617 & 0,625 & 0,619 & 0,429 & 0,427 & 0,797 & 0,678 & 0,689 \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliCostsTable}{{\small\begin{tabular}{lcrrrr}
+\toprule
+Jeu & Modèle & Inférence (s) & s / 1\,000 paires & Prémisses tronquées & Hypothèses tronquées \\
+\midrule
+Matched & A & 0,96 & 0,10 & -- & -- \\
+Matched & B & 1,45 & 0,15 & 119 & 21 \\
+Mismatched & A & 1,24 & 0,13 & -- & -- \\
+Mismatched & B & 1,25 & 0,13 & 132 & 47 \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliCompleteClassTable}{{\small\begin{tabular}{lclrrrrrrr}
+\toprule
+Jeu & Mod. & Classe & N & Préc. & Rappel & Spéc. & F1 & ROC AUC & AP \\
+\midrule
+Matched & A & Implication & 3\,479 & 0,587 & 0,604 & 0,767 & 0,596 & 0,764 & 0,634 \\
+Matched & A & Neutre & 3\,123 & 0,543 & 0,572 & 0,776 & 0,557 & 0,748 & 0,583 \\
+Matched & A & Contradiction & 3\,213 & 0,606 & 0,556 & 0,824 & 0,580 & 0,770 & 0,650 \\
+Matched & B & Implication & 3\,479 & 0,639 & 0,667 & 0,793 & 0,653 & 0,810 & 0,710 \\
+Matched & B & Neutre & 3\,123 & 0,558 & 0,626 & 0,769 & 0,590 & 0,779 & 0,618 \\
+Matched & B & Contradiction & 3\,213 & 0,672 & 0,560 & 0,867 & 0,611 & 0,800 & 0,702 \\
+Mismatched & A & Implication & 3\,463 & 0,590 & 0,608 & 0,771 & 0,599 & 0,767 & 0,627 \\
+Mismatched & A & Neutre & 3\,129 & 0,544 & 0,576 & 0,775 & 0,559 & 0,747 & 0,572 \\
+Mismatched & A & Contradiction & 3\,240 & 0,627 & 0,572 & 0,833 & 0,598 & 0,775 & 0,672 \\
+Mismatched & B & Implication & 3\,463 & 0,630 & 0,682 & 0,782 & 0,655 & 0,814 & 0,706 \\
+Mismatched & B & Neutre & 3\,129 & 0,551 & 0,615 & 0,767 & 0,581 & 0,770 & 0,610 \\
+Mismatched & B & Contradiction & 3\,240 & 0,693 & 0,555 & 0,879 & 0,616 & 0,808 & 0,719 \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliCoverageTable}{{\small\begin{tabular}{lcrrrr}
+\toprule
+Jeu & Modèle & 50\,\% & 80\,\% & 90\,\% & 100\,\% \\
+\midrule
+Matched & A & 30,8\,\% & 37,9\,\% & 40,0\,\% & 42,2\,\% \\
+Matched & B & 25,2\,\% & 33,2\,\% & 35,7\,\% & 38,1\,\% \\
+Mismatched & A & 30,3\,\% & 36,8\,\% & 39,1\,\% & 41,4\,\% \\
+Mismatched & B & 25,4\,\% & 33,1\,\% & 35,8\,\% & 38,1\,\% \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliPairedTable}{{\small\begin{tabular}{lrrrr}
+\toprule
+Jeu & Les deux justes & A seul juste & B seul juste & Les deux en erreur \\
+\midrule
+Matched & 4\,510 & 1\,165 & 1\,567 & 2\,573 \\
+Mismatched & 4\,570 & 1\,190 & 1\,513 & 2\,559 \\
+\bottomrule
+\end{tabular}}}
+
+\newcommand{\nliLengthTable}{{\small\begin{tabular}{lclrrr}
+\toprule
+Jeu & Modèle & Longueur prémisse & N & Macro-F1 & Exactitude \\
+\midrule
+Matched & A & 1 à 12 mots & 3\,568 & 0,581 & 58,2\,\% \\
+Matched & A & 13 à 24 mots & 3\,551 & 0,584 & 58,5\,\% \\
+Matched & A & 25 mots et plus & 2\,696 & 0,565 & 56,5\,\% \\
+Matched & B & 1 à 12 mots & 3\,568 & 0,628 & 62,8\,\% \\
+Matched & B & 13 à 24 mots & 3\,551 & 0,629 & 63,1\,\% \\
+Matched & B & 25 mots et plus & 2\,696 & 0,590 & 59,2\,\% \\
+Mismatched & A & 1 à 12 mots & 3\,217 & 0,579 & 58,0\,\% \\
+Mismatched & A & 13 à 24 mots & 3\,895 & 0,602 & 60,2\,\% \\
+Mismatched & A & 25 mots et plus & 2\,720 & 0,570 & 57,0\,\% \\
+Mismatched & B & 1 à 12 mots & 3\,217 & 0,635 & 63,5\,\% \\
+Mismatched & B & 13 à 24 mots & 3\,895 & 0,619 & 62,1\,\% \\
+Mismatched & B & 25 mots et plus & 2\,720 & 0,594 & 59,6\,\% \\
+\bottomrule
+\end{tabular}}}

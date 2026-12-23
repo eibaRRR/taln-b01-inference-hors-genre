@@ -17,6 +17,7 @@ import os
 import re
 import collections
 from datasets import load_dataset
+from multinli_source import DATASET, REVISION
 
 LABELS = {0: "entailment", 1: "neutral", 2: "contradiction"}
 SPLITS_OUT = ["validation_matched", "validation_mismatched"]
@@ -93,9 +94,9 @@ def measure(texts):
 
 
 def main():
-    ds = load_dataset("nyu-mll/multi_nli")
+    ds = load_dataset(DATASET, revision=REVISION)
     os.makedirs("cleaned", exist_ok=True)
-    stats = {"dataset": "nyu-mll/multi_nli", "variantes": {}}
+    stats = {"dataset": DATASET, "variantes": {}}
 
     for vname, fn in VARIANTS.items():
         stats["variantes"][vname] = {}

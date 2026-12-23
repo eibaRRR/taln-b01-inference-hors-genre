@@ -1,105 +1,135 @@
-﻿\chapter{Pipeline et prétraitement}
+\chapter{Protocole, modèles et coût}
 
-Le prétraitement est la seule étape de cette séance où nous prenons une décision
-qui engage la suite. Ce chapitre décrit la chaîne, les deux variantes testées et
-ce que chacune change réellement dans les textes.
+\section{Découpage du train}
 
-\section{Une chaîne en huit étapes}
+Les paires n'ont pas été mélangées au hasard. Chaque prémisse normalisée a
+été affectée à un groupe par hachage déterministe. Les groupes ont ensuite servi
+à trois usages séparés. J'ai réservé 32\,\% des groupes à l'entraînement des
+modèles. J'ai mis de côté 5\,\% pour choisir la meilleure époque du réseau B.
+Un troisième groupe de 5\,\% a servi à la calibration des probabilités et au
+seuil de rejet.
+Les autres groupes sont restés de côté. Ce reste n'a pas servi au fit, et il a
+limité le temps CPU. Aucune validation officielle n'a servi à ces réglages.
 
-Le travail est découpé en huit étapes exécutables séparément. Chacune écrit un
-journal horodaté, et l'orchestrateur refuse de continuer si une étape échoue. Ce
-découpage n'est pas décoratif : il permet de rejouer une seule étape, de comparer
-deux exécutions et de retrouver quel fichier a produit quel chiffre.
-
-\begin{figure}[htbp]
+\begin{table}[!htbp]
   \centering
-  \begin{tikzpicture}[node distance=0.26cm]
-    \tikzset{
-      etape/.style={draw, rounded corners=2pt, fill=black!4, minimum width=9.2cm,
-                    minimum height=0.72cm, align=center, font=\small},
-      fleche/.style={-{Latex[length=1.8mm]}, semithick, black!55}
-    }
-    \node[etape] (e1) {\textbf{1}. Acquisition et exploration \texttt{01\_exploration.py}};
-    \node[etape, below=of e1] (e2) {\textbf{2}. Prétraitement \texttt{02\_preprocess.py} (v1, v2)};
-    \node[etape, below=of e2] (e3) {\textbf{3}. Sonde et métriques \texttt{03\_compare\_variants.py}};
-    \node[etape, below=of e3] (e4) {\textbf{4}. Figures \texttt{04\_figures.py}};
-    \node[etape, below=of e4] (e5) {\textbf{5}. Captures des journaux \texttt{05\_captures.py}};
-    \node[etape, below=of e5] (e6) {\textbf{6}. Audit et manifeste \texttt{06\_audit.py}};
-    \node[etape, below=of e6] (e7) {\textbf{7}. Tableaux LaTeX \texttt{07\_tables.py}};
-    \node[etape, below=of e7] (e8) {\textbf{8}. Compilation du PDF \texttt{08\_compile\_report.py}};
-    \foreach \a/\b in {e1/e2,e2/e3,e3/e4,e4/e5,e5/e6,e6/e7,e7/e8}
-      \draw[fleche] (\a) -- (\b);
-    \begin{scope}[on background layer]
-      \node[draw, dashed, rounded corners=4pt, inner sep=6pt,
-            fit=(e2)(e3)(e4)(e5)(e6)(e7)(e8)] {};
-    \end{scope}
-  \end{tikzpicture}
-  \caption{Chaîne d'exécution. Le cadre en pointillés marque les étapes qui
-  écrivent dans le même journal d'audit.}
-\end{figure}
-
-Les trois premières étapes portent le raisonnement. L'exploration compte, décrit
-et sélectionne. Le prétraitement produit deux jeux de fichiers à partir du même
-corpus. La comparaison applique la même sonde aux deux jeux. Les cinq suivantes
-produisent les preuves : figures, captures, manifeste, tableaux et PDF.
-
-\section{Deux variantes, deux philosophies}
-
-La variante \texttt{v1\_minimal} corrige ce qui relève de la typographie et de
-l'encodage, rien de plus. Elle normalise les espaces, remplace les apostrophes
-typographiques par des apostrophes droites et supprime les caractères invisibles
-(traits d'union conditionnels, espaces de largeur nulle). Aucun mot n'est
-supprimé, aucune quantité n'est réécrite, aucune négation ne disparaît.
-
-La variante \texttt{v2\_agressif} applique la recette classique des didacticiels
-de classification de texte : minuscules, ponctuation supprimée, nombres écrits en
-chiffres (\emph{three} devient 3), hésitations de l'oral retirées. Sur le papier,
-elle réduit le bruit. En pratique, elle détruit des informations dont l'inférence a
-besoin.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig4_effet_pretraitement.pdf}
-  \caption{Part de lignes modifiées et de quantités déformées, par variante et par
-  split.}
-\end{figure}
-\begin{table}[H]
-  \centering
-  \caption{Effet mesuré des deux variantes sur les splits de validation. Un
-  $\Delta$ négatif de vocabulaire signale des formes fusionnées ou supprimées.}
-  \tabfit{tables/tab_pretraitement.tex}
+  \caption{Volumes, rôles et tailles des groupes de prémisses.}
+  \nliProtocolTable
 \end{table}
 
-Les chiffres sont sans ambiguïté. La variante minimale touche 21,3 \% des lignes
-du split \emph{matched} et 23,9 \% de celles du \emph{mismatched}, sans modifier un
-seul mot de contenu : elle ne change que la surface. La variante agressive touche
-presque toutes les lignes (99,8 \% et 100 \%) et déforme 1\,242 puis 1\,362
-lignes de quantités.
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[node distance=0.42cm, box/.style={draw,rounded corners=2pt,fill=green!4!white,minimum height=0.9cm,text width=3.45cm,align=center,font=\footnotesize}, arr/.style={-{Latex[length=1.8mm]},semithick}]
+  \node[box] (a) {Corpus versionné\\Nettoyage minimal V1};
+  \node[box,right=of a] (b) {Train source\\Groupement des prémisses};
+  \node[box,right=of b] (c) {A et B : même fit\\Sélection sur développement};
+  \node[box,below=of c] (d) {Calibration séparée\\Températures et seuils figés};
+  \node[box,left=of d] (e) {Matched / mismatched\\Probabilités et identifiants};
+  \node[box,left=of e] (f) {Recalcul indépendant\\Figures, PDF et React};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \draw[arr] (d)--(e); \draw[arr] (e)--(f);
+  \end{tikzpicture}
+  \caption{Flux des artefacts. Les validations n'interviennent qu'après le gel.}
+\end{figure}
 
+\paragraph{Identité d'une ligne.}
+A et B ont été calculés sur la même ligne, avec la même clé : révision,
+partition, indice. Le genre, le label de référence et les trois probabilités
+ont été archivés. Chaque score par partition et par sous-groupe a alors pu
+être recalculé, sans relancer les modèles.
 
-Le détail le plus gênant n'est pas le nombre de lignes touchées, mais la forme du
-dégât. Dans le split \emph{mismatched}, 821 lignes voient leur nombre de mots
-\emph{augmenter} après un prétraitement censé simplifier. La raison est
-mécanique : \emph{U.S.} devient \emph{u s}, \emph{one of three gates} devient
-\emph{1 of 3 gates}, et les abréviations se coupent en morceaux. Le vocabulaire
-perd 30 \% de ses formes (20\,607 à 14\,382 en \emph{matched}).
+\paragraph{Mesure principale.}
+La macro-F1 a été retenue comme mesure principale, car elle donne le même
+poids aux trois classes. L'exactitude, la calibration, le risque sélectif et
+le temps de calcul ont aussi été lus. Chaque mesure a répondu à une question
+différente. Les deux validations sont restées intactes pour comparer A et B
+dans les mêmes conditions.
 
-\section{Quelle variante garder}
+\section{Les deux modèles}
 
-Nous gardons \texttt{v1\_minimal} comme variante de référence, et
-\texttt{v2\_agressif} comme test de résistance. Ce choix se justifie par trois
-observations.
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[node distance=.26cm, box/.style={draw,rounded corners=2pt,text width=2.84cm,inner sep=3pt,minimum height=1.08cm,align=center,font=\footnotesize},
+    arr/.style={-{Latex[length=1.7mm]},semithick}]
+  \node[box,fill=blue!5] (a) {Prémisse et hypothèse\\TF-IDF 1--2 mots};
+  \node[box,right=of a,fill=blue!5] (b) {Canaux P, H et minimum\\Six variables de paire};
+  \node[box,right=of b,fill=blue!5] (c) {Régression logistique\\Régularisation L2};
+  \node[box,right=of c,fill=blue!5] (d) {Trois scores\\de classe};
+  \node[box,below=of a,fill=red!5] (e) {Jetons et vecteurs\\Convolution locale};
+  \node[box,right=of e,fill=red!5] (f) {Alignements P vers H\\et H vers P};
+  \node[box,right=of f,fill=red!5] (g) {Comparaisons par jeton\\Moyenne et maximum};
+  \node[box,right=of g,fill=red!5] (h) {Réseau dense\\Trois scores de classe};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \draw[arr] (e)--(f); \draw[arr] (f)--(g); \draw[arr] (g)--(h);
+  \end{tikzpicture}
+  \caption{Chaînes de décision. Haut : A, TF-IDF. Bas : B, réseau d'alignement.}
+\end{figure}
 
-La variante minimale est réversible. Ses transformations se décrivent en une
-phrase, et un humain peut vérifier ligne par ligne qu'aucun mot de contenu n'a
-bougé. La variante agressive, elle, demande de relire 9\,815 lignes pour savoir ce
-qui a été perdu.
+\subsection{Modèle A : TF-IDF et régression logistique}
+Le vocabulaire partagé a compté jusqu'à 65\,000 unigrammes et bigrammes.
+Prémisse et hypothèse ont traversé deux canaux TF-IDF distincts, avec un
+minimum terme à terme pour le recouvrement lexical. Six variables de paire
+ont été ajoutées : similarité cosinus, deux longueurs, deux marqueurs de
+négation, recouvrement numérique. Une régression logistique multiclasse
+(L2, \(C=4\)) a produit les trois scores.
+Le solveur a convergé en \nliLinearIterations{} itérations, sous la borne de
+1000 fixée dans le code. L'arrêt à 120 itérations avant convergence donnait
+un A légèrement meilleur en validation : l'arrêt précoce avait joué un rôle de
+régularisation (détail dans \texttt{solver\_check.py}). Le run canonique
+garde le solveur convergé.
 
-La variante minimale préserve les négations et les quantités. Or ce sont
-précisément les indices qui distinguent \emph{entailment} et
-\emph{contradiction} dans des cas comme 142643c ou 9616c.
+\subsection{Modèle B : alignement entre les phrases}
+B est parti de vecteurs de mots de dimension 48, traités par une convolution
+locale de largeur trois. Pour chaque jeton, les jetons les plus proches de
+l'autre phrase ont été cherchés. Quatre comparaisons ont suivi : vecteur
+source, vecteur aligné, différence, produit. Leur agrégation par moyenne et
+maximum a alimenté le réseau dense final. Le principe a repris l'attention
+décomposable de Parikh et al. \cite{parikh2016attention}. B a compté
+\nliModelParams{} paramètres, avec troncature à 68 jetons pour la prémisse
+et 32 pour l'hypothèse.
 
-La variante agressive n'apporte qu'un gain marginal, analysé au chapitre suivant.
-Un gain d'un point de macro-F1 ne compense pas la perte d'information, surtout
-quand il est obtenu en écrasant les différences de genre que la mission veut
-justement étudier.
+\paragraph{Pourquoi ces deux modèles.}
+A a servi de base simple et rapide : ses traits se lisent vite, et le pipeline
+a pu être vérifié tôt. B a ajouté une interaction explicite entre les deux
+phrases, pour un coût CPU encore tenable. Un grand modèle déjà ajusté sur
+MultiNLI a été écarté, faute de pouvoir vérifier son exposition aux données.
+La comparaison a donc porté sur deux chaînes complètes, entraînées ici. Le
+gain de B ne prouve pas, à lui seul, l'effet de l'attention.
+
+\section{Entraînement, temps et incertitude}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{nli/apprentissage.pdf}
+  \caption{Réseau B : perte d'apprentissage et macro-F1 de développement sur cinq époques.}
+\end{figure}
+
+B a été entraîné avec AdamW, sur l'entropie croisée. L'état gardé a été
+celui du réseau à la meilleure macro-F1 de développement, à l'époque
+\nliEpoch{}. Sur ma machine CPU, A a pris \nliLinearSeconds{} s et B a pris
+\nliAlignSeconds{} s. Le temps de B a inclus les évaluations de
+développement entre les époques. Je ne l'ai donc pas comparé à A comme un
+simple temps d'entraînement pur.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Temps mesurés de prédiction par validation et troncatures du réseau.}
+  \adjustbox{max width=\linewidth}{\nliCostsTable}
+\end{table}
+
+Mon temps d'inférence a couvert le prétraitement des entrées et le calcul des
+scores, avant calibration. Un coût pour 1\,000 paires, en lot CPU, a aussi
+été rapporté. La latence d'une paire seule a été mesurée en batch de 1 : médiane
+\nliLatencyMedLinear{} pour A et \nliLatencyMedAlign{} pour B, avec un p95 à
+\nliLatencyTopLinear{} et \nliLatencyTopAlign{}. Je n'ai pas mesuré le travail
+à charge concurrente. Le lot reste le chiffre utile pour comparer A et B.
+
+\subsection{Macro-F1 et intervalle apparié}
+Pour une classe \(c\), j'ai calculé
+\(F1_c=2\,\mathrm{Precision}_c\,\mathrm{Rappel}_c/(\mathrm{Precision}_c+\mathrm{Rappel}_c)\).
+La macro-F1 est la moyenne des trois \(F1_c\). Pour l'incertitude,
+\nliBoot{} rééchantillonnages des groupes de prémisses normalisées ont été
+tirés, les mêmes pour A et pour B, pour un intervalle à 95 \% sur l'écart B
+moins A, pas seulement deux scores séparés \cite{efron1979bootstrap}. Cet
+intervalle a décrit la variation d'échantillonnage à modèles fixés. Ni une
+nouvelle graine, ni un autre domaine n'a été couvert.
