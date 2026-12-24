@@ -1,88 +1,80 @@
-<section class="slide" data-notes="Diapositive 4 · Compter ou mettre en regard&#10;A lit les mots, B met les phrases en regard. Le seuil désigne les paires à relire.">
+<section class="slide" data-notes="Diapositive 4 · Hors genre, B obtient le meilleur score&#10;Macro-F1 : A 0,5856, B 0,6175, gain +0,032 après arrondi. Un score, pas un taux de bonnes réponses.">
+  <div class="canvas">
+    <svg class="art" viewBox="0 0 1920 1080" aria-hidden="true">
+      <line x1="800" y1="350" x2="800" y2="584" stroke="#C9C2B3" stroke-width="3"/>
+      <rect x="800" y="386" width="586" height="48" rx="24" fill="#C9C2B3"/>
+      <rect x="800" y="502" width="618" height="48" rx="24" fill="#2D6B4F"/>
+    </svg>
+    <div class="txt label" style="left:136px;top:34px;width:900px;font-size:21px;letter-spacing:.09em">RÉSULTAT</div>
+    <div class="txt title" style="left:128px;top:76px;width:1664px;font-size:92px">Hors genre, B obtient le meilleur score</div>
+    <div class="txt display accent" style="left:128px;top:300px;width:620px;font-size:148px">+0,032</div>
+    <div class="txt label" style="left:136px;top:476px;width:620px;font-size:23px;letter-spacing:.02em">point de macro-F1 après arrondi</div>
+    <div class="txt display" style="left:714px;top:380px;width:60px;font-size:46px">A</div>
+    <div class="txt" style="left:1434px;top:392px;width:260px;font-size:38px;font-weight:600">0,5856</div>
+    <div class="txt display" style="left:714px;top:496px;width:60px;font-size:46px">B</div>
+    <div class="txt" style="left:1466px;top:508px;width:260px;font-size:38px;font-weight:600">0,6175</div>
+    <div class="txt label" style="left:800px;top:590px;width:620px;font-size:22px;letter-spacing:.03em">macro-F1</div>
+    <div class="txt" style="left:800px;top:646px;width:900px;font-size:30px;font-weight:500;color:#4C5D54">Macro-F1 : même poids pour les trois classes.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Diapositive 5 · Que signifie ce gain sur une phrase réelle ?&#10;Cas 142643c, validation sur genres connus. Bonne réponse contradiction, B prédit implication.">
   <div class="canvas">
     <svg class="art" viewBox="0 0 1920 1080" aria-hidden="true">
       <defs>
-        <marker id="arr4" viewBox="0 0 16 16" refX="12" refY="8" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <marker id="arr5" viewBox="0 0 16 16" refX="12" refY="8" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
           <path d="M 3 3 L 12 8 L 3 13" fill="none" stroke="#2D6B4F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         </marker>
       </defs>
-      <!-- A : la loupe sur les mots -->
-      <circle cx="340" cy="420" r="136" fill="none" stroke="#2D6B4F" stroke-width="9"/>
-      <path d="M 438 518 L 506 586" fill="none" stroke="#2D6B4F" stroke-width="14" stroke-linecap="round"/>
-      <path d="M 282 420 H 398 M 340 362 V 478" fill="none" stroke="#C9C2B3" stroke-width="4" stroke-linecap="round"/>
-      <line x1="960" y1="248" x2="960" y2="584" stroke="#C9C2B3" stroke-width="3"/>
-      <!-- B : les deux phrases en regard -->
-      <rect x="1080" y="332" width="280" height="80" rx="18" fill="#EBE5D8"/>
-      <rect x="1500" y="332" width="280" height="80" rx="18" fill="#EBE5D8"/>
-      <path d="M 1372 356 C 1390 338 1438 338 1456 356" fill="none" stroke="#2D6B4F" stroke-width="6" stroke-linecap="round" marker-end="url(#arr4)"/>
-      <path d="M 1456 388 C 1438 406 1390 406 1372 388" fill="none" stroke="#2D6B4F" stroke-width="6" stroke-linecap="round" marker-end="url(#arr4)"/>
-      <line x1="1430" y1="424" x2="1430" y2="478" stroke="#2D6B4F" stroke-width="5" stroke-linecap="round" marker-end="url(#arr4)"/>
-      <rect x="1150" y="492" width="560" height="80" rx="18" fill="#EBE5D8"/>
-      <!-- Signal d'alerte : chaîne de décision -->
-      <rect x="150" y="704" width="380" height="80" rx="18" fill="#EBE5D8"/>
-      <rect x="620" y="704" width="280" height="80" rx="18" fill="#EBE5D8"/>
-      <rect x="990" y="704" width="420" height="80" rx="18" fill="#EBE5D8" stroke="#2D6B4F" stroke-width="4"/>
-      <rect x="1500" y="704" width="270" height="80" rx="18" fill="#EBE5D8"/>
-      <path d="M 530 744 H 606" fill="none" stroke="#2D6B4F" stroke-width="5" stroke-linecap="round" marker-end="url(#arr4)"/>
-      <path d="M 900 744 H 976" fill="none" stroke="#2D6B4F" stroke-width="5" stroke-linecap="round" marker-end="url(#arr4)"/>
-      <path d="M 1410 744 H 1486" fill="none" stroke="#2D6B4F" stroke-width="5" stroke-linecap="round" marker-end="url(#arr4)"/>
-      <g fill="none" stroke="#2D6B4F" stroke-width="6" stroke-linecap="round">
-        <path d="M 1182 660 L 1170 682"/>
-        <path d="M 1200 652 L 1200 678"/>
-        <path d="M 1218 660 L 1230 682"/>
-      </g>
+      <rect x="128" y="250" width="780" height="340" rx="22" fill="#EBE5D8"/>
+      <rect x="1012" y="250" width="780" height="340" rx="22" fill="#EBE5D8"/>
+      <line x1="918" y1="420" x2="1002" y2="420" stroke="#2D6B4F" stroke-width="6" stroke-linecap="round" marker-end="url(#arr5)"/>
     </svg>
-    <div class="txt label" style="left:136px;top:34px;width:980px;font-size:21px;letter-spacing:.09em">DÉCISION ET INTERPRÉTATION</div>
-    <div class="txt title" style="left:128px;top:82px;width:1664px;font-size:96px">Compter ou mettre en regard</div>
-    <div class="txt label" style="left:150px;top:220px;width:380px;font-size:24px;letter-spacing:.05em">A · LOUPE</div>
-    <div class="txt" style="left:150px;top:596px;width:400px;text-align:center;font-size:34px;font-weight:600">A lit les mots</div>
-    <div class="txt label" style="left:900px;top:396px;width:120px;text-align:center;font-size:23px;letter-spacing:.05em">contre</div>
-    <div class="txt label" style="left:1080px;top:220px;width:700px;font-size:24px;letter-spacing:.05em">B · VA-ET-VIENT</div>
-    <div class="txt" style="left:1080px;top:354px;width:280px;text-align:center;font-size:30px;font-weight:600">prémisse</div>
-    <div class="txt" style="left:1500px;top:354px;width:280px;text-align:center;font-size:30px;font-weight:600">hypothèse</div>
-    <div class="txt" style="left:1150px;top:516px;width:560px;text-align:center;font-size:32px;font-weight:600">en regard</div>
-    <div class="txt" style="left:1080px;top:596px;width:700px;text-align:center;font-size:34px;font-weight:600">B met les phrases en regard</div>
-    <div class="txt label" style="left:150px;top:656px;width:520px;font-size:22px;letter-spacing:.04em">SIGNAL D'ALERTE</div>
-    <div class="txt" style="left:150px;top:730px;width:380px;text-align:center;font-size:26px;font-weight:600">probabilités calibrées</div>
-    <div class="txt" style="left:620px;top:730px;width:280px;text-align:center;font-size:26px;font-weight:600">seuil gelé</div>
-    <div class="txt" style="left:990px;top:730px;width:420px;text-align:center;font-size:26px;font-weight:600;color:#2D6B4F">paires incertaines</div>
-    <div class="txt" style="left:1500px;top:730px;width:270px;text-align:center;font-size:26px;font-weight:600">relecture</div>
-    <div class="txt support" style="left:0;top:890px;width:1920px;text-align:center;font-size:42px;font-weight:600">Le seuil désigne les paires à relire.</div>
+    <div class="txt label" style="left:136px;top:34px;width:900px;font-size:21px;letter-spacing:.09em">INTERPRÉTATION</div>
+    <div class="txt title" style="left:128px;top:76px;width:1664px;font-size:78px">Que signifie ce gain sur une phrase réelle&nbsp;?</div>
+    <div class="txt label" style="left:168px;top:286px;width:700px;font-size:23px;letter-spacing:.04em">EXTRAIT · CAS 142643c · GENRES CONNUS</div>
+    <div class="txt" style="left:168px;top:348px;width:700px;font-size:32px;line-height:1.38">
+      <span class="ln">The standard technology assumptions</span>
+      <span class="ln">of scenario A were used by EIA in the</span>
+      <span class="ln"><span class="accent bold">development</span> of the AEO2001 reference</span>
+      <span class="ln">case projections.</span>
+    </div>
+    <div class="txt label" style="left:1052px;top:286px;width:520px;font-size:23px;letter-spacing:.04em">CONCLUSION</div>
+    <div class="txt" style="left:1052px;top:348px;width:700px;font-size:32px;line-height:1.38">
+      <span class="ln">EIA used the standard technology</span>
+      <span class="ln">assumptions to <span class="accent bold">eliminate</span> the</span>
+      <span class="ln">AEO2001 reference case projections.</span>
+    </div>
+    <div class="txt" style="left:128px;top:668px;width:780px;text-align:center;font-size:36px;font-weight:600">B prédit : <span class="accent">implication</span></div>
+    <div class="txt" style="left:1012px;top:668px;width:780px;text-align:center;font-size:36px;font-weight:600">Bonne réponse : <span class="accent">contradiction</span></div>
+    <div class="txt support" style="left:0;top:848px;width:1920px;text-align:center;font-size:38px;font-weight:600">B fait mieux en moyenne, pourtant il peut manquer un changement de sens décisif.</div>
   </div>
 </section>
 
-<section class="slide" data-notes="Diapositive 5 · Le gain passe aussi ailleurs&#10;Hors genre : A 0,5856, B 0,6175, gain +0,032.">
+<section class="slide" data-notes="Diapositive 6 · Quel usage retenir ?&#10;Retenir B comme aide à la relecture. 33,3 % d'erreurs subsistent parmi les paires conservées.">
   <div class="canvas">
     <svg class="art" viewBox="0 0 1920 1080" aria-hidden="true">
-      <line x1="780" y1="360" x2="780" y2="590" stroke="#C9C2B3" stroke-width="3"/>
-      <rect x="780" y="390" width="586" height="48" rx="24" fill="#C9C2B3"/>
-      <rect x="780" y="506" width="618" height="48" rx="24" fill="#2D6B4F"/>
+      <defs>
+        <marker id="arr6" viewBox="0 0 16 16" refX="12" refY="8" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M 3 3 L 12 8 L 3 13" fill="none" stroke="#2D6B4F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="128" y="610" width="500" height="124" rx="20" fill="#EBE5D8"/>
+      <rect x="728" y="610" width="500" height="124" rx="20" fill="#EBE5D8" stroke="#2D6B4F" stroke-width="4"/>
+      <rect x="1328" y="610" width="464" height="124" rx="20" fill="#EBE5D8"/>
+      <path d="M 628 672 H 714" fill="none" stroke="#2D6B4F" stroke-width="5" stroke-linecap="round" marker-end="url(#arr6)"/>
+      <path d="M 1228 672 H 1314" fill="none" stroke="#2D6B4F" stroke-width="5" stroke-linecap="round" marker-end="url(#arr6)"/>
     </svg>
-    <div class="txt label" style="left:136px;top:36px;width:900px;font-size:21px;letter-spacing:.09em">RÉSULTAT</div>
-    <div class="txt title" style="left:128px;top:88px;width:1664px;font-size:100px">Le gain passe aussi <span class="accent">ailleurs</span></div>
-    <div class="txt display accent" style="left:128px;top:292px;width:620px;font-size:150px">+0,032</div>
-    <div class="txt label" style="left:136px;top:468px;width:600px;font-size:24px;letter-spacing:.05em">HORS GENRE</div>
-    <div class="txt display" style="left:700px;top:384px;width:60px;font-size:46px">A</div>
-    <div class="txt" style="left:1410px;top:392px;width:260px;font-size:38px;font-weight:600">0,5856</div>
-    <div class="txt display" style="left:700px;top:500px;width:60px;font-size:46px">B</div>
-    <div class="txt" style="left:1442px;top:508px;width:260px;font-size:38px;font-weight:600">0,6175</div>
-    <div class="txt label" style="left:780px;top:590px;width:620px;font-size:22px;letter-spacing:.03em">macro-F1</div>
-    <div class="txt support" style="left:0;top:860px;width:1920px;text-align:center;font-size:42px;font-weight:600">B devance A sur les textes jamais vus.</div>
-  </div>
-</section>
-
-<section class="slide" data-notes="Diapositive 6 · Garder la main sur la décision&#10;Capture réelle du tableau de bord, cas 142643c. 33,3 % d'erreurs survivent au filtre.">
-  <div class="canvas">
-    <svg class="art" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
-    <div class="txt label" style="left:136px;top:34px;width:900px;font-size:21px;letter-spacing:.09em">CHOIX DE DÉCISION</div>
-    <div class="txt title" style="left:128px;top:70px;width:1664px;font-size:92px">Garder la main sur la décision</div>
-    <img class="capture" src="__IMG_INTERFACE__" alt="Capture réelle du tableau de bord, onglet Cas annotés, cas 142643c" style="left:128px;top:200px;width:880px;height:642px">
-    <div class="txt label" style="left:128px;top:858px;width:880px;text-align:center;font-size:24px;letter-spacing:.03em">Capture réelle · Cas annotés · 142643c</div>
-    <div class="txt display accent" style="left:1064px;top:246px;width:728px;font-size:140px">33,3&nbsp;%</div>
-    <div class="txt support" style="left:1064px;top:420px;width:728px;font-size:38px;font-weight:600;line-height:1.32">
-      <span class="ln">d'erreurs survivent au filtre :</span>
-      <span class="ln">la relecture reste obligatoire.</span>
+    <div class="txt label" style="left:136px;top:34px;width:900px;font-size:21px;letter-spacing:.09em">DÉCISION FINALE</div>
+    <div class="txt title" style="left:128px;top:76px;width:1664px;font-size:100px">Quel usage retenir&nbsp;?</div>
+    <div class="txt display accent" style="left:128px;top:250px;width:620px;font-size:148px">33,3&nbsp;%</div>
+    <div class="txt support" style="left:800px;top:286px;width:900px;font-size:40px;font-weight:600;line-height:1.32">
+      <span class="ln">des paires conservées sur les genres nouveaux</span>
+      <span class="ln">restent fausses après filtrage</span>
     </div>
-    <div class="txt label" style="left:0;top:978px;width:1920px;text-align:center;font-size:24px;letter-spacing:.02em">Livrables : rapport · tableau de bord web · pipeline reproductible</div>
+    <div class="txt" style="left:128px;top:642px;width:500px;text-align:center;font-size:34px;font-weight:600">B aide à repérer</div>
+    <div class="txt" style="left:728px;top:642px;width:500px;text-align:center;font-size:34px;font-weight:600;color:#2D6B4F">les cas incertains</div>
+    <div class="txt" style="left:1328px;top:642px;width:464px;text-align:center;font-size:34px;font-weight:600">la personne relit</div>
+    <div class="txt support" style="left:0;top:850px;width:1920px;text-align:center;font-size:40px;font-weight:600">Le modèle signale les conclusions à vérifier. La personne qui relit décide.</div>
   </div>
 </section>

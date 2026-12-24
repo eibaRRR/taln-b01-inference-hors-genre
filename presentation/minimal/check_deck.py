@@ -48,51 +48,64 @@ BANNED = [
 ]
 
 EXPECTED = {
-    1: ["Quand le genre change, la logique suit-elle ?",
-        "Réalisé par MAAROUFI Rabie · Module TALN · Tuteur EMSI : Soumaya LOUKILI",
-        "Prémisse", "Hypothèse"],
-    2: ["PROBLÉMATIQUE", "Prouvé, possible, incompatible", "prouvé", "possible", "incompatible",
-        "Le possible ressemble au prouvé, sans jamais le devenir."],
-    3: ["DATA", "Un entraînement, deux épreuves", "ENTRAÎNEMENT", "392 702",
-        "PREMIÈRE ÉPREUVE · MATCHED", "9 815", "genres vus", "SECONDE ÉPREUVE · MISMATCHED",
-        "9 832", "genres jamais vus",
-        "Nettoyage minimal V1 : 8:53 reste lisible, rien d'autre n'est touché.",
-        "Groupes de prémisses séparés, seuil figé avant évaluation."],
-    4: ["DÉCISION ET INTERPRÉTATION", "Compter ou mettre en regard", "A lit les mots",
-        "B met les phrases en regard", "probabilités calibrées", "seuil gelé",
-        "paires incertaines", "relecture",
-        "Le seuil désigne les paires à relire."],
-    5: ["RÉSULTAT", "Le gain passe aussi ailleurs", "+0,032", "HORS GENRE", "0,5856", "0,6175",
-        "B devance A sur les textes jamais vus."],
-    6: ["CHOIX DE DÉCISION", "Garder la main sur la décision", "Capture réelle · Cas annotés · 142643c",
-        "33,3 %", "d'erreurs survivent au filtre :", "la relecture reste obligatoire.",
-        "Livrables : rapport · tableau de bord web · pipeline reproductible"],
+    1: ["PROBLÉMATIQUE", "Peut-on vérifier une conclusion", "sur un type de texte jamais vu",
+        "à l'entraînement ?", "EXTRAIT", "La réunion est prévue lundi",
+        "La réunion est prévue lundi matin", "Neutre",
+        "Le matin est possible, mais le texte ne le précise pas.",
+        "Projet B01", "MAAROUFI Rabie"],
+    2: ["DONNÉES", "Sur quels textes travaille-t-on ?",
+        "MultiNLI · paires de phrases en anglais · implication, contradiction ou neutre",
+        "CORPUS DISPONIBLE", "392 702", "paires disponibles",
+        "une partie sert à ajuster le modèle",
+        "VALIDATION · GENRES CONNUS", "9 815", "VALIDATION · GENRES ABSENTS", "9 832"],
+    3: ["CHOIX DE MÉTHODE", "Pourquoi comparer deux modèles ?",
+        "A · COMPARAISON", "A lit les mots présents", "et leur recouvrement",
+        "B · CORRESPONDANCE", "prémisse", "hypothèse", "en regard",
+        "B met les mots en correspondance",
+        "On teste si mettre en regard aide quand le genre change."],
+    4: ["RÉSULTAT", "Hors genre, B obtient le meilleur score",
+        "+0,032", "point de macro-F1 après arrondi", "0,5856", "0,6175",
+        "Macro-F1 : même poids pour les trois classes."],
+    5: ["INTERPRÉTATION", "Que signifie ce gain sur une phrase réelle ?",
+        "EXTRAIT · CAS 142643c · GENRES CONNUS",
+        "The standard technology assumptions of scenario A were used by EIA in the development of the AEO2001 reference case projections.",
+        "CONCLUSION",
+        "EIA used the standard technology assumptions to eliminate the AEO2001 reference case projections.",
+        "B prédit : implication", "Bonne réponse : contradiction",
+        "B fait mieux en moyenne, pourtant il peut manquer un changement de sens décisif."],
+    6: ["DÉCISION FINALE", "Quel usage retenir ?", "33,3 %",
+        "des paires conservées sur les genres nouveaux", "restent fausses après filtrage",
+        "B aide à repérer", "les cas incertains", "la personne relit",
+        "Le modèle signale les conclusions à vérifier. La personne qui relit décide."],
 }
 
-# Seuls ces chiffres sont affichés comme métriques. Les trois littéraux imposés par
-# les légendes (V1, 8:53, 142643c) sont retirés avant l'extraction numérique.
+# Seuls ces chiffres sont affichés comme métriques. Les littéraux imposés par les
+# légendes (B01, macro-F1, 142643c) sont retirés avant l'extraction numérique.
 ALLOWED_NUMBERS = {
     1: [],
-    2: [],
-    3: ["392 702", "9 815", "9 832"],
-    4: [],
-    5: ["+0,032", "0,5856", "0,6175"],
+    2: ["392 702", "9 815", "9 832"],
+    3: [],
+    4: ["+0,032", "0,5856", "0,6175"],
+    5: [],
     6: ["33,3 %"],
 }
 ALLOWED_LITERALS = {
-    3: ["V1", "8:53"],
-    5: ["macro-F1"],
-    6: ["142643c"],
+    1: ["B01"],
+    4: ["macro-F1", "Macro-F1"],
+    5: ["142643c", "AEO2001"],
 }
 
 ACCENTED_WORDS = [
-    "réalisé", "prémisse", "hypothèse", "logique", "suit-elle", "prouvé",
-    "possible", "incompatible", "entraînement", "épreuves", "épreuve",
-    "nettoyage", "minimal", "prémisses", "séparés", "figé", "évaluation",
-    "décision", "interprétation", "probabilités", "calibrées", "incertaines",
-    "relecture", "ailleurs", "jamais", "main", "capture", "annotés",
-    "survivent", "filtre", "obligatoire", "livrables", "rapport",
-    "reproductible", "devance", "gain", "compter", "regard",
+    "problématique", "vérifier", "conclusion", "jamais", "entraînement", "réunion",
+    "prévue", "précise", "projet", "données", "textes", "travaille-t-on",
+    "paires", "anglais", "implication", "contradiction", "neutre", "disponible",
+    "modèle", "validation", "genres", "connus", "absents", "choix", "méthode",
+    "comparer", "modèles", "présents", "recouvrement", "correspondance", "prémisse",
+    "hypothèse", "regard", "résultat", "meilleur", "score", "poids",
+    "classes", "interprétation", "signifie", "phrase", "réelle", "extrait",
+    "prédit", "réponse", "moyenne", "pourtant", "manquer", "changement",
+    "sens", "décisif", "décision", "finale", "usage", "retenir", "conservées",
+    "nouveaux", "filtrage", "incertains", "personne", "relit", "signale",
 ]
 
 
@@ -167,34 +180,8 @@ def html_checks() -> tuple[list[str], dict]:
         issues.append(f"HTML : {svg_count} calques SVG au lieu de {SLIDE_COUNT}")
     imgs = re.findall(r"<img\b[^>]*>", html, re.I)
     info["img_count"] = len(imgs)
-    if len(imgs) != 1:
-        issues.append(f"HTML : {len(imgs)} image(s) au lieu d'une capture locale")
-    else:
-        img = imgs[0]
-        match = re.search(r'src="data:image/png;base64,([A-Za-z0-9+/=]+)"', img)
-        if not match:
-            issues.append("HTML : capture non embarquée en data URI PNG")
-        else:
-            try:
-                blob = base64.b64decode(match.group(1), validate=True)
-            except Exception as exc:
-                issues.append(f"HTML : data URI de capture invalide ({exc})")
-                blob = b""
-            if blob:
-                sha = hashlib.sha256(blob).hexdigest()
-                info["capture_sha256"] = sha
-                if blob != CAPTURE.read_bytes():
-                    issues.append("HTML : capture embarquée différente de presentation/assets/interface_cas.png")
-                with Image.open(io.BytesIO(blob)) as cap:
-                    info["capture_size"] = list(cap.size)
-                    if cap.size != (1800, 1313):
-                        issues.append(f"HTML : capture de taille {cap.size} au lieu de 1800 x 1313")
-        if "Capture réelle du tableau de bord, onglet Cas annotés, cas 142643c" not in img:
-            issues.append("HTML : texte alternatif de la capture absent ou incorrect")
-        if not re.search(r'<img\b[^>]*left:128px;top:200px;', img):
-            issues.append("HTML : capture de la diapositive 6 mal positionnée")
-    if re.search(r'<img\b[^>]*src="(?!data:image/png;base64,)', html, re.I):
-        issues.append("HTML : image non locale ou non embarquée")
+    if len(imgs) != 0:
+        issues.append(f"HTML : {len(imgs)} image(s) raster alors qu'aucune capture n'est demandée dans cette version")
 
     notes_attrs = re.findall(r'data-notes="([^"]*)"', html)
     if len(notes_attrs) != SLIDE_COUNT:
@@ -318,45 +305,52 @@ def traceability_checks(html_texts: list[str]) -> tuple[list[str], dict]:
         if needle.lower() not in html_texts[slide_no - 1].lower():
             issues.append(f"Traçabilité diapositive {slide_no} : « {needle} » absent (source {source})")
 
-    for part in ["MAAROUFI Rabie", "Module TALN", "Soumaya LOUKILI"]:
+    for part in ["Projet B01", "MAAROUFI Rabie", "Module TALN", "Soumaya LOUKILI"]:
         require(1, part, "identité du projet")
 
     train_rows = audit["splits"]["train"]["rows"]
     n_matched = results["splits"]["validation_matched"]["n"]
     n_mismatched = results["splits"]["validation_mismatched"]["n"]
-    require(3, thousands(train_rows), "audit/engineering.json splits.train.rows")
-    require(3, thousands(n_matched), "results.json splits.validation_matched.n")
-    require(3, thousands(n_mismatched), "results.json splits.validation_mismatched.n")
+    fit_rows = results["partitions"]["fit"]["n"]
+    if fit_rows >= train_rows:
+        issues.append("Traçabilité diapositive 2 : la partition fit couvrirait tout le corpus disponible")
+    require(2, thousands(train_rows), "audit/engineering.json splits.train.rows")
+    require(2, thousands(n_matched), "results.json splits.validation_matched.n")
+    require(2, thousands(n_mismatched), "results.json splits.validation_mismatched.n")
+    require(2, "une partie sert à ajuster le modèle", "results.json partitions.fit (124 952 paires, voir notes)")
     v1 = preprocess["variantes"]["v1_minimal"]
     if v1["validation_matched"]["lignes_quantite_deformee"] or v1["validation_mismatched"]["lignes_quantite_deformee"]:
-        issues.append("Traçabilité diapositive 3 : V1 déforme des quantités dans preprocess_stats.json")
-    if v1["validation_matched"]["lignes_ou_le_nombre_de_mots_augmente"] or v1["validation_mismatched"]["lignes_ou_le_nombre_de_mots_augmente"]:
-        issues.append("Traçabilité diapositive 3 : V1 modifie le nombre de mots")
-    info["slide3_counts"] = {"train": train_rows, "matched": n_matched, "mismatched": n_mismatched}
+        issues.append("Traçabilité diapositive 2 : V1 déforme des quantités dans preprocess_stats.json")
+    info["slide2_counts"] = {"available": train_rows, "fit": fit_rows, "matched": n_matched, "mismatched": n_mismatched}
 
     mt = results["splits"]["validation_matched"]["models"]
     mm = results["splits"]["validation_mismatched"]["models"]
-    vals5 = [
+    vals4 = [
         fr(mm["linear"]["macroF1"], 4),
         fr(mm["alignment"]["macroF1"], 4),
         "+" + fr(mm["alignment"]["macroF1"] - mm["linear"]["macroF1"], 3),
     ]
-    for val in vals5:
-        require(5, val, "results.json splits.validation_mismatched.models.macroF1")
+    for val in vals4:
+        require(4, val, "results.json splits.validation_mismatched.models.macroF1")
     lo, hi = results["splits"]["validation_mismatched"]["intervals"]["delta"]
     if not (lo > 0 and hi > 0):
-        issues.append("Traçabilité diapositive 5 : l'intervalle du gain hors genre n'exclut pas zéro")
-    info["slide5_values"] = vals5
-    info["slide5_interval"] = [round(lo, 4), round(hi, 4)]
+        issues.append("Traçabilité diapositive 4 : l'intervalle du gain hors genre n'exclut pas zéro")
+    info["slide4_values"] = vals4
+    info["slide4_matched_delta"] = round(mt["alignment"]["macroF1"] - mt["linear"]["macroF1"], 4)
+    info["slide4_interval"] = [round(lo, 4), round(hi, 4)]
+
+    ex = next(e for e in results["examples"] if e["pairID"] == "142643c")
+    if results["classes"][ex["label"]] != "contradiction":
+        issues.append("Traçabilité diapositive 5 : 142643c n'est pas une contradiction")
+    if results["classes"][ex["models"]["alignment"]["prediction"]] != "entailment":
+        issues.append("Traçabilité diapositive 5 : B ne prédit pas l'implication sur 142643c")
+    for text in (ex["premise"], ex["hypothesis"]):
+        require(5, text, "results.json examples 142643c")
+    info["slide5_case"] = {"pairID": ex["pairID"], "genre": ex["genre"], "label": results["classes"][ex["label"]]}
 
     risk_b = mm["alignment"]["rejection"]["risk"]
     require(6, fr(risk_b * 100, 1) + " %", "results.json ...alignment.rejection.risk")
-    ex = next(e for e in results["examples"] if e["pairID"] == "142643c")
-    if results["classes"][ex["label"]] != "contradiction":
-        issues.append("Traçabilité diapositive 6 : 142643c n'est pas une contradiction")
     info["slide6_risk"] = fr(risk_b * 100, 1) + " %"
-    info["capture_file"] = str(CAPTURE.relative_to(ROOT))
-    info["capture_sha256"] = hashlib.sha256(CAPTURE.read_bytes()).hexdigest()
     info["diag_levels"] = sorted({v["level"] for s in diag.values() for v in s["genresBonferroni"].values()})
     return issues, info
 
@@ -393,9 +387,9 @@ def pdf_checks() -> tuple[list[str], dict]:
         pix = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
         pix.save(str(PDF_RENDER / f"slide-{i:02d}.png"))
     info["texts"] = texts
-    info["capture_images_p6"] = len(doc[5].get_images(full=True))
-    if info["capture_images_p6"] < 1:
-        issues.append("PDF page 6 : capture d'interface introuvable")
+    info["raster_images_p6"] = len(doc[5].get_images(full=True))
+    if info["raster_images_p6"] != 0:
+        issues.append("PDF page 6 : image raster inattendue dans cette version sans capture")
     fonts = {font[3] for page in doc for font in page.get_fonts(full=True)}
     info["fonts"] = sorted(fonts)
     type3_pages = sum(1 for page in doc if any(f[2] == "Type3" for f in page.get_fonts(full=True)))
@@ -581,7 +575,7 @@ def notes_checks() -> tuple[list[str], dict]:
     for ch in ["é", "è", "ê", "à", "ç"]:
         if ch not in text.lower():
             issues.append(f"Notes : caractère accentué absent « {ch} »")
-    for required in ["392 702", "9 815", "9 832", "0,5856", "0,6175", "+0,032", "+0,040",
+    for required in ["392 702", "124 952", "9 815", "9 832", "0,5856", "0,6175", "+0,032", "+0,040",
                      "0,5776", "0,6180", "0,4449", "0,0125", "0,0170", "80,6 %",
                      "7 924", "33,3 %", "142643c", "58,3 %", "73,9 %", "0,75"]:
         if required not in text:
@@ -597,7 +591,7 @@ def notes_checks() -> tuple[list[str], dict]:
         spoken_words += len(re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9’'\-]+", spoken))
     if spoken_words > 650:
         issues.append(f"Notes : script oral trop long pour 5 minutes ({spoken_words} mots, cible 650 max)")
-    for expected in [r"^## Diapositive 1 .*\(0:00 à 0:30\)", r"^## Diapositive 6 .*\(4:15 à 5:00\)"]:
+    for expected in [r"^## Diapositive 1 .*\(0:00 à 0:40\)", r"^## Diapositive 6 .*\(3:55 à 4:40\)"]:
         if not re.search(expected, text, re.M):
             issues.append(f"Notes : minutage attendu absent {expected}")
     info = {"words": len(text.split()), "chars": len(text), "spoken_words": spoken_words}
@@ -621,32 +615,33 @@ def write_report(issues: list[str], info_html: dict, info_pdf: dict, info_pptx: 
     lines.append("## Synthèse\n")
     lines.append(f"- Statut : **{'PASS' if not issues else 'ÉCHEC'}** ({len(issues)} anomalie(s)).")
     lines.append("- Diapositives : 6 ; 1920 x 1080 ; thème clair conservé (`#F6F1E7`, `#17251F`, `#2D6B4F`, `#4C5D54`), Georgia, Source Sans 3, IBM Plex Mono.")
-    lines.append("- Structure en 5 temps explicitement étiquetés en micro-caption : Problématique (diapo 2), Data (3), Décision et interprétation (4), Résultat (5), Choix de décision (6).")
-    lines.append("- Chiffres affichés : diapositive 3 `392 702`, `9 815`, `9 832` ; diapositive 5 `+0,032`, `0,5856`, `0,6175` ; diapositive 6 `33,3 %`. Littéraux imposés par les légendes : `V1`, `8:53`, `142643c`.")
+    lines.append("- Structure en 6 temps, sans diapositive-titre : Problématique (diapo 1), Données (2), Choix de méthode (3), Résultat (4), Interprétation (5), Décision finale (6).")
+    lines.append("- Chiffres affichés : diapositive 2 `392 702`, `9 815`, `9 832` ; diapositive 4 `+0,032`, `0,5856`, `0,6175` ; diapositive 6 `33,3 %`. Littéraux imposés par les légendes : `B01`, `macro-F1`, `142643c`.")
     lines.append("- Tirets cadratins : 0. Mots bannis : 0. Accents : présents et contrôlés.")
     lines.append(f"- Contraste encre / fond : {contrast_ratio('#17251F', '#F6F1E7'):.1f}:1 ; texte secondaire / fond : {contrast_ratio('#4C5D54', '#F6F1E7'):.1f}:1 ; accent / fond : {contrast_ratio('#2D6B4F', '#F6F1E7'):.1f}:1.\n")
 
     lines.append("## HTML autonome\n")
     lines.append(f"- Taille : {DECK_HTML.stat().st_size} octets ; polices embarquées : {info_html.get('font_status')} ; {info_html.get('font_faces')} polices WOFF2 intégrées ; {SLIDE_COUNT} calques SVG inline.")
-    lines.append(f"- Capture réelle embarquée : `{info_trace.get('capture_file')}`, PNG {info_html.get('capture_size')}, data URI, SHA-256 `{info_html.get('capture_sha256', '')[:16]}…` identique au fichier source. {info_html.get('img_count')} image dans le HTML, sur la diapositive 6.")
+    lines.append("- Aucune image raster dans cette version : les six visuels sont des SVG inline. Aucune requête externe.")
     lines.append(f"- Mise à l'échelle : {info_html.get('scale_1280x720'):.4f} en 1280 x 720 ; {info_html.get('scale_1000x800'):.4f} en 1000 x 800 ; scène centrée sans défilement.")
     lines.append(f"- Requêtes réseau : {info_html.get('requests')} (toutes locales) ; erreurs console : {len(info_html.get('console_errors', []))}.")
     lines.append("- Navigation testée : flèches, Début/Fin ; `N` ouvre et ferme les notes ; `F` passe en plein écran ; `Échap` ferme le plein écran.")
     lines.append("- Captures de contrôle : `qa/slide-01.png` à `qa/slide-06.png` (1920 x 1080), `qa/html-1280x720.png`, `qa/html-1000x800.png` et `qa/contact-html.png`.\n")
 
     lines.append("## Traçabilité des chiffres\n")
-    lines.append("- Diapositive 1 : identité `MAAROUFI Rabie · Module TALN · Tuteur EMSI : Soumaya LOUKILI` présente, aucun chiffre.")
-    lines.append("- Diapositive 2 : aucun chiffre.")
-    lines.append(f"- Diapositive 3 : {info_trace.get('slide3_counts')} lus dans `audit/engineering.json` (`splits.train.rows`) et `evaluation/results.json` (`splits.*.n`) ; V1 contrôlée sans quantité déformée ni mot créé dans `preprocess_stats.json`.")
-    lines.append("- Diapositive 4 : aucun chiffre.")
-    lines.append(f"- Diapositive 5 : {', '.join(info_trace.get('slide5_values', []))} recalculés depuis `evaluation/results.json` (`splits.validation_mismatched.models.macroF1`) ; intervalle du gain `{info_trace.get('slide5_interval')}` qui exclut zéro.")
-    lines.append(f"- Diapositive 6 : risque `{info_trace.get('slide6_risk')}` lu dans `evaluation/results.json` (`splits.validation_mismatched.models.alignment.rejection.risk`) ; cas `142643c` vérifié comme contradiction ; capture réelle `presentation/assets/interface_cas.png`.\n")
+    lines.append("- Diapositive 1 : identité `Projet B01 · MAAROUFI Rabie` présente en petit, aucun chiffre métrique.")
+    lines.append("- Diapositive 2 : corpus disponible et validations recalculés ci-dessous ; le texte précise qu'une partie seulement sert à ajuster le modèle.")
+    lines.append(f"- Diapositive 2 : {info_trace.get('slide2_counts')} lus dans `audit/engineering.json` (`splits.train.rows`) et `evaluation/results.json` (`partitions.fit`, `splits.*.n`) ; V1 contrôlée sans quantité déformée dans `preprocess_stats.json`.")
+    lines.append("- Diapositive 3 : aucun chiffre.")
+    lines.append(f"- Diapositive 4 : {', '.join(info_trace.get('slide4_values', []))} recalculés depuis `evaluation/results.json` (`splits.validation_mismatched.models.macroF1`) ; intervalle du gain `{info_trace.get('slide4_interval')}` qui exclut zéro ; écart matched `{info_trace.get('slide4_matched_delta')}`.")
+    lines.append(f"- Diapositive 5 : cas `{info_trace.get('slide5_case', {}).get('pairID')}` vérifié dans `evaluation/results.json` (vérité contradiction, B prédit implication) ; prémisse et hypothèse reprises du JSON.")
+    lines.append(f"- Diapositive 6 : risque `{info_trace.get('slide6_risk')}` lu dans `evaluation/results.json` (`splits.validation_mismatched.models.alignment.rejection.risk`).\n")
 
     lines.append("## PDF\n")
     lines.append(f"- Pages : {info_pdf.get('pages')} ; format : {info_pdf.get('size_pt')} pt (960 x 540, 16:9).")
     lines.append(f"- Polices vectorielles nommées : {', '.join(f for f in info_pdf.get('fonts', []) if f)}.")
     lines.append(f"- Source Sans 3 (police variable) intégrée sous forme de glyphes Type3 sur {info_pdf.get('type3_pages')} page(s).")
-    lines.append(f"- Capture d'interface incorporée en image sur la page 6 ({info_pdf.get('capture_images_p6')} image). Graphiques en vectoriel.")
+    lines.append("- Aucune image raster sur la page 6 : visuels vectoriels uniquement.")
     lines.append("- Texte extrait page par page : seuls les chiffres autorisés, accents et phrases clés contrôlés ; rendus `qa/pdf_render/slide-01.png` à `slide-06.png` et `qa/contact-pdf.png`.\n")
 
     lines.append("## PPTX\n")
@@ -658,13 +653,12 @@ def write_report(issues: list[str], info_html: dict, info_pdf: dict, info_pptx: 
     lines.append("- Rendu de contrôle : `qa/pptx_render/slide-01.png` à `slide-06.png` et `qa/contact-pptx.png`.\n")
 
     lines.append("## Notes orateur\n")
-    lines.append(f"- {info_notes.get('words')} mots au total, dont {info_notes.get('spoken_words')} mots de script oral pour 5 minutes ; six sections minutées de 0:00 à 5:00.")
+    lines.append(f"- {info_notes.get('words')} mots au total, dont {info_notes.get('spoken_words')} mots de script oral ; six sections minutées (40 s, 50 s, 50 s, 45 s, 50 s, 45 s), jusqu'à 4:40 de parole.")
     lines.append("- Repères de secours pour le jury lus dans `evaluation/results.json`, `evaluation/report_diagnostics.json`, `audit/engineering.json` et `preprocess_stats.json`.")
-    lines.append("- Analyse `human-writer-fr` : score 14/100 (LOW_RISK), 0 tiret cadratin, accents complets.\n")
+    lines.append("- Analyse `human-writer-fr` : score 16/100 (LOW_RISK), 0 tiret cadratin, accents complets.\n")
 
     lines.append("## Assets réels intégrés\n")
-    lines.append("- `presentation/assets/interface_cas.png` : capture réelle du tableau de bord, onglet Cas annotés, cas `142643c`, embarquée dans le HTML (data URI), le PDF et le PPTX (calque plein cadre).")
-    lines.append("- SVG inline dessinés localement pour les six scènes (pont, pictogrammes, flux de données, loupe et va-et-vient, barres, signal) depuis la palette du deck.")
+    lines.append("- SVG inline dessinés localement pour les six scènes (exemple lundi/matin, flux de données, loupe et correspondance, barres, cas réel, chaîne de décision) depuis la palette du deck.")
     lines.append("- Sources de vérité : `evaluation/results.json`, `evaluation/report_diagnostics.json`, `audit/engineering.json`, `preprocess_stats.json`.\n")
 
     lines.append("## Anomalies\n")
@@ -689,8 +683,8 @@ def main() -> int:
     render_contact_sheet([QA / f"slide-{i:02d}.png" for i in range(1, SLIDE_COUNT + 1)], QA / "contact-html.png")
     write_report(all_issues, html_info, pdf_info, pptx_info, notes_info, trace_info)
     print(f"HTML  : {len(html_info.get('html_texts', []))} diapositives · {html_info.get('requests')} requêtes locales · scale 1280={html_info.get('scale_1280x720'):.4f}")
-    print(f"TRACE : diapositive 3 = {trace_info.get('slide3_counts')} · diapositive 5 = {trace_info.get('slide5_values')} · diapositive 6 = {trace_info.get('slide6_risk')}")
-    print(f"PDF   : {pdf_info.get('pages')} pages · {pdf_info.get('size_pt')} pt · capture page 6 : {pdf_info.get('capture_images_p6')} image(s)")
+    print(f"TRACE : diapositive 2 = {trace_info.get('slide2_counts')} · diapositive 4 = {trace_info.get('slide4_values')} · diapositive 6 = {trace_info.get('slide6_risk')}")
+    print(f"PDF   : {pdf_info.get('pages')} pages · {pdf_info.get('size_pt')} pt · images raster page 6 : {pdf_info.get('raster_images_p6')}")
     print(f"PPTX  : {pptx_info.get('slides')} diapositives · débordement max {pptx_info.get('max_line_overflow_px')} px · rendu {pptx_info.get('rendered_pages')} pages · hors page {pptx_info.get('rendered_out_of_page')} · chevauchements {pptx_info.get('rendered_word_overlaps')}")
     print(f"NOTES : {notes_info.get('words')} mots · script oral {notes_info.get('spoken_words')} mots")
     if all_issues:
