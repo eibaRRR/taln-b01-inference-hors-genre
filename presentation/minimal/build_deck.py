@@ -16,8 +16,6 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.util import Emu, Inches, Pt
 
-import make_assets
-
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 QA = HERE / "qa"
@@ -31,6 +29,7 @@ DECK_PPTX = HERE / "deck.pptx"
 LAYOUT_JSON = QA / "text_layout.json"
 
 VIEW_W, VIEW_H = 1920, 1080
+SLIDE_COUNT = 6
 SLIDE_W_EMU = 12192000
 SLIDE_H_EMU = 6858000
 PX_EMU = 6350  # 144 px par pouce sur une diapositive 13,333 x 7,5 in
@@ -98,14 +97,11 @@ def b64_font(name: str) -> str:
 
 
 def assemble_html() -> None:
-    make_assets.generate()
     css = (SRC / "styles.css").read_text(encoding="utf-8")
     css = css.replace("__FONT_SANS__", b64_font("source-sans-3-latin-wght-normal.woff2"))
     css = css.replace("__FONT_MONO__", b64_font("ibm-plex-mono-latin-500-normal.woff2"))
     slides = (SRC / "slides_a.html").read_text(encoding="utf-8").strip()
     slides += "\n\n" + (SRC / "slides_b.html").read_text(encoding="utf-8").strip()
-    slides = slides.replace("<!--__FOREST__-->", (SRC / "gen_forest.svg").read_text(encoding="utf-8").strip())
-    slides = slides.replace("<!--__REJET__-->", (SRC / "gen_rejet.svg").read_text(encoding="utf-8").strip())
     img_b64 = base64.b64encode(INTERFACE_CAS.read_bytes()).decode("ascii")
     slides = slides.replace("__IMG_INTERFACE__", "data:image/png;base64," + img_b64)
     slides = inject_html_notes(slides, parse_notes())
@@ -119,6 +115,11 @@ def assemble_html() -> None:
 def render_outputs() -> list[dict]:
     QA.mkdir(parents=True, exist_ok=True)
     ART.mkdir(parents=True, exist_ok=True)
+    for folder in (QA, ART):
+        for stale in folder.glob("slide-*.png"):
+            m = re.fullmatch(r"slide-(\d+)\.png", stale.name)
+            if m and int(m.group(1)) > SLIDE_COUNT:
+                stale.unlink()
     url = DECK_HTML.resolve().as_uri() + "?capture=1"
     errors: list[str] = []
 
@@ -132,7 +133,7 @@ def render_outputs() -> list[dict]:
         page.goto(url)
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(350)
-        for i in range(8):
+        for i in range(SLIDE_COUNT):
             page.evaluate("(i) => window.deck.show(i, {silent: true})", i)
             page.wait_for_timeout(80)
             page.screenshot(path=str(QA / f"slide-{i + 1:02d}.png"))
@@ -154,7 +155,7 @@ def render_outputs() -> list[dict]:
         art_page.evaluate("document.fonts.ready")
         art_page.wait_for_timeout(300)
         art_page.evaluate("document.documentElement.classList.add('art-only')")
-        for i in range(8):
+        for i in range(SLIDE_COUNT):
             art_page.evaluate("(i) => window.deck.show(i, {silent: true})", i)
             art_page.wait_for_timeout(80)
             path = ART / f"slide-{i + 1:02d}.png"
@@ -171,8 +172,8 @@ def render_outputs() -> list[dict]:
         raise RuntimeError("Erreurs navigateur :\n" + "\n".join(errors))
 
     doc = pymupdf.open(DECK_PDF)
-    if doc.page_count != 8:
-        raise RuntimeError(f"PDF : {doc.page_count} pages au lieu de 8")
+    if doc.page_count != SLIDE_COUNT:
+        raise RuntimeError(f"PDF : {doc.page_count} pages au lieu de {SLIDE_COUNT}")
     for pg in doc:
         if round(pg.rect.width) != 960 or round(pg.rect.height) != 540:
             raise RuntimeError(f"PDF : format inattendu {pg.rect}")
@@ -204,22 +205,22 @@ def parse_notes() -> list[str]:
     pat = re.compile(r"^## Diapositive\s+\d+\s*·\s*(.+)$", re.M)
     matches = list(pat.finditer(text))
     blocks: list[str] = []
-    for idx, m in enumerate(matches[:8]):
+    for idx, m in enumerate(matches[:SLIDE_COUNT]):
         start = m.end()
         next_heading = re.search(r"^## ", text[start:], re.M)
         end = start + next_heading.start() if next_heading else len(text)
         body = text[start:end].strip().replace("**", "").replace("`", "")
         blocks.append("Diapositive " + str(idx + 1) + " · " + m.group(1).strip() + "\n\n" + body)
-    if len(blocks) != 8:
-        raise RuntimeError(f"Notes orateur : {len(blocks)} sections trouvées au lieu de 8")
+    if len(blocks) != SLIDE_COUNT:
+        raise RuntimeError(f"Notes orateur : {len(blocks)} sections trouvées au lieu de {SLIDE_COUNT}")
     return blocks
 
 
 def inject_html_notes(slides: str, notes: list[str]) -> str:
-    """Remplace les data-notes des huit diapositives par le script de notes-orateur.md."""
+    """Remplace les data-notes des six diapositives par le script de notes-orateur.md."""
     pat = re.compile(r'<section class="slide" data-notes="[^"]*">')
     matches = list(pat.finditer(slides))
-    if len(matches) != 8 or len(notes) != 8:
+    if len(matches) != SLIDE_COUNT or len(notes) != SLIDE_COUNT:
         raise RuntimeError(f"Injection des notes : {len(matches)} diapositives, {len(notes)} notes")
     pieces: list[str] = []
     last = 0
@@ -297,7 +298,7 @@ def build_pptx(specs: list[dict]) -> None:
     prs.slide_height = Emu(SLIDE_H_EMU)
     notes = parse_notes()
 
-    for idx in range(8):
+    for idx in range(SLIDE_COUNT):
         slide = prs.slides.add_slide(prs.slide_layouts[6])
         slide.background.fill.solid()
         slide.background.fill.fore_color.rgb = BG
@@ -321,9 +322,9 @@ def main() -> None:
     specs = render_outputs()
     build_pptx(specs)
     print(f"HTML : {DECK_HTML.name} ({DECK_HTML.stat().st_size} octets)")
-    print(f"PDF  : {DECK_PDF.name} (8 pages, 960 x 540 pt)")
-    print(f"PPTX : {DECK_PPTX.name} (8 diapositives, {DECK_PPTX.stat().st_size} octets)")
-    print("Captures : qa/slide-01.png à qa/slide-08.png · calques : qa/art/")
+    print(f"PDF  : {DECK_PDF.name} ({SLIDE_COUNT} pages, 960 x 540 pt)")
+    print(f"PPTX : {DECK_PPTX.name} ({SLIDE_COUNT} diapositives, {DECK_PPTX.stat().st_size} octets)")
+    print(f"Captures : qa/slide-01.png à qa/slide-{SLIDE_COUNT:02d}.png · calques : qa/art/")
 
 
 if __name__ == "__main__":
